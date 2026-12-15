@@ -452,6 +452,90 @@
       border-color: var(--accent);
       color: var(--accent);
     }
+
+    /* Editor's Pick (Affiliate) */
+    .picks-section {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .picks-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+
+    .picks-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .picks-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .picks-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .picks-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .pick-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s;
+    }
+
+    .pick-card:hover {
+      border-color: var(--accent);
+    }
+
+    .pick-name {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .pick-desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pick-arrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 10px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .affiliate-notice {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -484,6 +568,30 @@
     </div>
 
     <div class="grid" id="list"></div>
+
+    <section class="picks-section">
+      <div class="picks-header">
+        <span class="picks-title">EDITOR'S PICK · 오늘의 생활 꿀템</span>
+        <span class="picks-sub">잠깐 들른 김에 챙겨두기</span>
+      </div>
+      <div class="picks-grid">
+        <a class="pick-card" href="https://link.coupang.com/a/juw3o2HkNo" target="_blank" rel="noopener sponsored">
+          <div>
+            <div class="pick-name">☕ 데일리 커피 특가</div>
+            <div class="pick-desc">집·사무실 쟁여두기 좋은 커피</div>
+          </div>
+          <span class="pick-arrow">보기 ↗</span>
+        </a>
+        <a class="pick-card" href="https://link.coupang.com/a/juw4MRWgsC" target="_blank" rel="noopener sponsored">
+          <div>
+            <div class="pick-name">🧻 대용량 물티슈 특가</div>
+            <div class="pick-desc">떨어지기 전에 미리 챙기는 필수템</div>
+          </div>
+          <span class="pick-arrow">보기 ↗</span>
+        </a>
+      </div>
+      <p class="affiliate-notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </section>
   </div>
   <div class="toast" id="toast"></div>
 
