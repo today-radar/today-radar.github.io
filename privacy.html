@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>개인정보처리방침 · 오늘의 공짜 레이더</title>
+  <meta name="description" content="오늘의 공짜 레이더의 개인정보처리방침입니다. 수집하는 개인정보, 브라우저에만 저장되는 정보, Google 및 제3자 공급업체의 쿠키와 맞춤 광고, 광고 설정에서 맞춤 광고를 끄는 방법, 쿠팡 파트너스 제휴 링크 안내를 담았습니다." />
+  <meta name="theme-color" content="#121316" />
+  <link rel="canonical" href="https://today-radar.github.io/privacy.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="오늘의 공짜 레이더" />
+  <meta property="og:title" content="개인정보처리방침 · 오늘의 공짜 레이더" />
+  <meta property="og:description" content="수집하는 개인정보, 쿠키와 맞춤 광고, 제휴 링크에 대한 안내." />
+  <meta property="og:url" content="https://today-radar.github.io/privacy.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-2: #f1efe9;
+      --charcoal: #121316;
+      --text: #121316;
+      --muted: #6b6e76;
+      --border: #e6e3dc;
+      --accent: #f94e1f;
+      --accent-soft: rgba(249, 78, 31, 0.1);
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e0f12;
+        --surface: #16181d;
+        --surface-2: #20232a;
+        --charcoal: #1a1c22;
+        --text: #f5f5f4;
+        --muted: #9ca3af;
+        --border: #262932;
+        --accent: #ff6b42;
+        --accent-soft: rgba(255, 107, 66, 0.14);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 16px 18px calc(40px + env(safe-area-inset-bottom));
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 760px; margin: 0 auto; }
+
+    .site-nav {
+      max-width: 960px; margin: 0 auto 18px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
+      padding: 12px 2px; border-bottom: 1px solid var(--border);
+    }
+    .nav-brand {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 14px; font-weight: 800; letter-spacing: -0.01em;
+      text-decoration: none; color: var(--text);
+    }
+    .nav-brand .ndot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .nav-links {
+      display: flex; flex-wrap: wrap; gap: 4px 15px;
+      margin-left: auto; font-size: 13px; font-weight: 600; color: var(--muted);
+    }
+    .nav-links a { text-decoration: none; padding: 2px 0; border-bottom: 1.5px solid transparent; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); }
+    @media (max-width: 600px) {
+      .nav-links { margin-left: 0; width: 100%; font-size: 12.5px; gap: 2px 13px; }
+      .site-nav { gap: 8px; }
+    }
+
+    .page-head { padding: 14px 0 8px; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em;
+      color: var(--accent); background: var(--accent-soft);
+      padding: 5px 11px; border-radius: 999px; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(25px, 6vw, 36px); line-height: 1.24; letter-spacing: -0.04em; font-weight: 800; }
+    .dek { font-size: 14.5px; color: var(--muted); margin-top: 14px; }
+    .meta {
+      font-size: 12px; color: var(--muted);
+      margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border);
+    }
+
+    .summary {
+      background: var(--charcoal); color: #ffffff;
+      border-radius: 16px; padding: 18px 20px; margin: 24px 0 8px;
+    }
+    .summary .sl {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em;
+      color: #ff7a55; margin-bottom: 8px;
+    }
+    .summary p { font-size: 14px; margin: 0 0 8px; color: #e6e5e1; line-height: 1.7; }
+    .summary p:last-child { margin-bottom: 0; }
+    .summary strong { color: #ffffff; font-weight: 800; }
+
+    .toc {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 16px; margin: 18px 0 30px;
+    }
+    .toc-t {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em;
+      color: var(--muted); margin-bottom: 9px;
+    }
+    .toc ol { list-style: none; display: grid; gap: 6px; font-size: 13.5px; padding: 0; }
+    .toc ol a { text-decoration: none; display: flex; gap: 9px; align-items: baseline; }
+    .toc ol a:hover { color: var(--accent); }
+    .toc .num { color: var(--accent); font-weight: 800; flex-shrink: 0; font-size: 12px; font-variant-numeric: tabular-nums; }
+
+    section { margin-top: 30px; scroll-margin-top: 20px; }
+    h2 {
+      font-size: clamp(17.5px, 4.2vw, 21px); line-height: 1.36;
+      letter-spacing: -0.025em; font-weight: 800; margin-bottom: 11px;
+      padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    h2 .idx {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12px; color: var(--accent); margin-right: 8px; vertical-align: 2px;
+    }
+    h3 { font-size: 15px; font-weight: 800; margin: 20px 0 7px; letter-spacing: -0.01em; }
+    p { margin: 0 0 13px; font-size: 14.5px; }
+    ul, ol { margin: 0 0 15px; padding-left: 20px; font-size: 14.5px; }
+    li { margin-bottom: 6px; }
+    li::marker { color: var(--accent); }
+    strong { font-weight: 800; background: linear-gradient(transparent 60%, var(--accent-soft) 60%); }
+    code {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12.2px; background: var(--surface-2);
+      padding: 2px 6px; border-radius: 5px; border: 1px solid var(--border);
+      word-break: break-all;
+    }
+    a.inline { text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--border); }
+    a.inline:hover { text-decoration-color: var(--accent); }
+
+    .callout {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 3px solid var(--accent); border-radius: 12px;
+      padding: 14px 16px; margin: 18px 0; font-size: 13.5px;
+    }
+    .callout .ct { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 6px; }
+    .callout p:last-child { margin-bottom: 0; }
+
+    .table-wrap {
+      overflow-x: auto; margin: 18px 0;
+      border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 420px; }
+    th, td { padding: 11px 13px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); line-height: 1.62; }
+    th { font-size: 11.5px; font-weight: 800; color: var(--muted); background: var(--surface-2); letter-spacing: 0.02em; }
+    tr:last-child td { border-bottom: none; }
+
+    .site-footer {
+      max-width: 960px; margin: 46px auto 0; padding-top: 22px;
+      border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted);
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-weight: 700; margin-bottom: 13px; }
+    .foot-links a { text-decoration: none; color: var(--text); }
+    .site-footer p { margin-bottom: 7px; line-height: 1.62; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="주요 메뉴">
+    <a class="nav-brand" href="index.html"><span class="ndot"></span>오늘의 공짜 레이더</a>
+    <div class="nav-links">
+      <a href="index.html">오늘의 이벤트</a>
+      <a href="guide.html">당첨 가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html" aria-current="page">개인정보처리방침</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="page-head">
+      <span class="kicker">PRIVACY</span>
+      <h1>개인정보처리방침</h1>
+      <p class="dek">오늘의 공짜 레이더(이하 “사이트”)가 어떤 정보를 다루고, 어떤 정보를 다루지 않는지 정리한 문서입니다.</p>
+      <div class="meta">시행일 2026년 12월 15일 · 최종 개정일 2026년 12월 15일</div>
+    </header>
+
+    <div class="summary">
+      <div class="sl">한눈에 보기</div>
+      <p><strong>사이트는 이용자의 개인정보를 수집하지 않습니다.</strong> 회원가입, 로그인, 댓글, 게시판이 없고 이름·전화번호·이메일을 입력받는 칸도 없습니다.</p>
+      <p>이용자가 카드의 <strong>체크 상태</strong>만 이용자 브라우저(로컬 저장소)에 저장되며, 이 값은 서버로 전송되지 않습니다.</p>
+      <p>사이트에 게재되는 <strong>Google 광고</strong>는 Google 및 제3자 공급업체가 쿠키를 사용해 맞춤 광고를 게재할 수 있으며, 이용자는 <a class="inline" href="https://adssettings.google.com" target="_blank" rel="noopener" style="color:#ff9a7a;">Google 광고 설정</a>에서 맞춤 광고를 사용 중지할 수 있습니다.</p>
+    </div>
+
+    <nav class="toc" aria-label="목차">
+      <div class="toc-t">CONTENTS</div>
+      <ol>
+        <li><a href="#p1"><span class="num">01</span>수집하는 개인정보 항목</a></li>
+        <li><a href="#p2"><span class="num">02</span>브라우저에 저장되는 정보(로컬 저장소)</a></li>
+        <li><a href="#p3"><span class="num">03</span>쿠키와 맞춤 광고(Google 및 제3자 공급업체)</a></li>
+        <li><a href="#p4"><span class="num">04</span>맞춤 광고를 사용 중지하는 방법</a></li>
+        <li><a href="#p5"><span class="num">05</span>쿠팡 파트너스 제휴 링크</a></li>
+        <li><a href="#p6"><span class="num">06</span>외부 링크(응모 폼)로 이동한 경우</a></li>
+        <li><a href="#p7"><span class="num">07</span>개인정보의 제3자 제공 및 보유 기간</a></li>
+        <li><a href="#p8"><span class="num">08</span>이용자의 권리</a></li>
+        <li><a href="#p9"><span class="num">09</span>아동의 개인정보</a></li>
+        <li><a href="#p10"><span class="num">10</span>문의처</a></li>
+        <li><a href="#p11"><span class="num">11</span>방침의 변경</a></li>
+      </ol>
+    </nav>
+
+    <section id="p1">
+      <h2><span class="idx">01</span>수집하는 개인정보 항목</h2>
+      <p>사이트는 <strong>이용자의 개인정보를 수집하지 않습니다.</strong> 구체적으로 다음과 같습니다.</p>
+      <ul>
+        <li>회원가입 절차가 없으며, 아이디·비밀번호를 받지 않습니다.</li>
+        <li>이름, 휴대폰 번호, 이메일 주소, 주소를 입력받는 칸이 없습니다.</li>
+        <li>댓글, 게시판, 후기 작성 기능이 없습니다.</li>
+        <li>응모를 대행하지 않으므로, 응모에 필요한 개인정보를 사이트가 전달받지 않습니다.</li>
+        <li>별도의 회원 데이터베이스나 이용자 식별 수단을 운영하지 않습니다.</li>
+      </ul>
+      <p>따라서 사이트가 보유한 이용자의 개인정보는 없으며, 보유하지 않은 정보를 제3자에게 제공하거나 판매하지 않습니다.</p>
+    </section>
+
+    <section id="p2">
+      <h2><span class="idx">02</span>브라우저에 저장되는 정보(로컬 저장소)</h2>
+      <p>사이트는 이용자가 카드에서 <strong>“체크”</strong> 버튼을 눌렀을 때, 어느 이벤트를 완료했는지 기억하기 위해 브라우저의 <strong>로컬 저장소(localStorage)</strong>에 값을 저장합니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>저장 항목</th><th>형태</th><th>용도</th><th>전송 여부</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>이벤트 체크 상태</td>
+              <td><code>done_이벤트ID = 1</code></td>
+              <td>완료한 이벤트를 흐리게 표시하고, 남은 이벤트 수를 세는 용도</td>
+              <td>전송되지 않음 (이용자 기기 안에만 존재)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>이 값에는 이름, 전화번호 같은 개인정보가 포함되지 않으며, 이벤트를 식별하는 값과 “완료했다”는 표시뿐입니다. 사이트 운영자는 이 값을 조회할 수 없습니다. 삭제하고 싶으시면 브라우저 설정에서 해당 사이트의 <strong>사이트 데이터(쿠키 및 저장소) 삭제</strong>를 실행하시면 되고, 삭제하면 체크 표시가 초기화됩니다.</p>
+    </section>
+
+    <section id="p3">
+      <h2><span class="idx">03</span>쿠키와 맞춤 광고(Google 및 제3자 공급업체)</h2>
+      <p>사이트에는 <strong>Google AdSense</strong>를 통한 광고가 게재될 수 있습니다. 이와 관련해 다음 사항을 알려드립니다.</p>
+      <ul>
+        <li><strong>Google을 비롯한 제3자 공급업체는 쿠키를 사용하여, 이용자가 이 사이트 또는 다른 사이트를 이전에 방문한 기록에 기반한 광고를 게재할 수 있습니다.</strong></li>
+        <li>Google은 광고 쿠키를 사용함으로써 Google 및 그 파트너가 이용자의 사이트 방문 기록을 바탕으로 광고를 게재할 수 있도록 합니다.</li>
+        <li>제3자 공급업체(광고 사업자)는 자사의 쿠키를 사용해 광고를 게재할 수 있으며, 이러한 쿠키 사용은 각 사업자의 개인정보처리방침을 따릅니다.</li>
+        <li>이용자는 <strong>Google 광고 설정(<a class="inline" href="https://adssettings.google.com" target="_blank" rel="noopener">https://adssettings.google.com</a>)</strong>에서 <strong>맞춤 광고를 사용 중지</strong>할 수 있습니다. 사용을 중지하면 방문 기록에 기반하지 않는 광고(비맞춤 광고)가 게재되며, 광고 자체가 표시되지 않는 것은 아닙니다.</li>
+        <li>Google이 파트너 사이트의 정보를 어떻게 사용하는지에 대한 자세한 내용은 <a class="inline" href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google의 광고 기술 정책</a>에서 확인하실 수 있습니다.</li>
+        <li>쿠키 저장을 거부하거나 삭제하려면 브라우저 설정에서 쿠키 차단을 선택하시면 됩니다. 다만 이 경우 일부 화면이 정상적으로 표시되지 않을 수 있습니다.</li>
+      </ul>
+      <p>사이트 운영자는 광고 사업자가 수집하는 정보를 직접 열람하거나 보관하지 않으며, 게재되는 광고의 내용을 개별적으로 선택하지 않습니다.</p>
+      <div class="callout">
+        <div class="ct">참고</div>
+        <p>사이트는 현재 자체 제작한 방문자 분석 도구나 별도의 추적 스크립트를 두지 않습니다. 향후 분석 도구를 도입하게 되면 이 방침에 먼저 반영하고 개정일을 갱신합니다.</p>
+      </div>
+    </section>
+
+    <section id="p4">
+      <h2><span class="idx">04</span>맞춤 광고를 사용 중지하는 방법</h2>
+      <p>맞춤 광고를 원하지 않으시면 아래 방법 중 하나를 쓰시면 됩니다.</p>
+      <ol>
+        <li><strong>Google 광고 설정</strong> — <a class="inline" href="https://adssettings.google.com" target="_blank" rel="noopener">adssettings.google.com</a> 에 접속해 ‘맞춤 광고’를 끕니다. 이 설정은 Google 계정이 연결된 브라우저에 적용됩니다.</li>
+        <li><strong>광고 사업자 공통 차단</strong> — <a class="inline" href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info/choices</a> 또는 <a class="inline" href="https://www.youronlinechoices.com/kr/" target="_blank" rel="noopener">youronlinechoices.com</a> 에서 참여 사업자의 맞춤 광고를 한 번에 해제할 수 있습니다.</li>
+        <li><strong>브라우저 쿠키 설정</strong> — 모바일 브라우저 설정에서 제3자 쿠키 차단을 켭니다.</li>
+        <li><strong>기기 광고 식별자 재설정</strong> — 휴대폰 설정에서 광고 ID를 재설정하거나 맞춤 광고를 끕니다.</li>
+      </ol>
+    </section>
+
+    <section id="p5">
+      <h2><span class="idx">05</span>쿠팡 파트너스 제휴 링크</h2>
+      <p>사이트의 일부 섹션(‘에디터 픽’ 등)에는 <strong>쿠팡 파트너스</strong> 제휴 링크가 포함되어 있습니다.</p>
+      <ul>
+        <li>사이트는 쿠팡 파트너스 활동의 일환으로, 제휴 링크를 통한 구매가 이루어질 경우 <strong>일정액의 수수료를 제공받습니다.</strong></li>
+        <li>이 수수료는 판매자 또는 쿠팡이 지급하는 것으로, <strong>이용자가 지불하는 상품 가격에는 영향을 주지 않습니다.</strong></li>
+        <li>제휴 링크에는 구매 실적 집계를 위해 쿠팡의 쿠키가 사용될 수 있습니다. 이 쿠키는 쿠팡의 개인정보처리방침을 따릅니다.</li>
+        <li>제휴 링크 여부는 사이트에 수록되는 이벤트의 선별 기준에 영향을 주지 않습니다.</li>
+      </ul>
+    </section>
+
+    <section id="p6">
+      <h2><span class="idx">06</span>외부 링크(응모 폼)로 이동한 경우</h2>
+      <p>사이트의 카드에는 응모 폼으로 이동하는 외부 링크가 있습니다. 링크를 누르면 네이버폼, Google Forms, 공공기관 홈페이지 등 <strong>다른 사업자가 운영하는 페이지</strong>로 이동합니다.</p>
+      <p>이동한 페이지에서 입력하는 이름, 휴대폰 번호 등의 정보는 <strong>해당 페이지의 운영자에게 직접 제공되는 것</strong>이며, 사이트는 그 정보를 받지도 보관하지도 않습니다. 각 페이지의 개인정보처리방침과 수집 항목을 확인한 뒤 입력해 주세요. 응모 전 확인할 점은 <a class="inline" href="guide.html">당첨 가이드</a>에 정리해 두었습니다.</p>
+    </section>
+
+    <section id="p7">
+      <h2><span class="idx">07</span>개인정보의 제3자 제공 및 보유 기간</h2>
+      <p>사이트는 이용자의 개인정보를 수집하지 않으므로 <strong>제3자에게 제공하거나 위탁하는 개인정보가 없습니다.</strong> 처리 위탁, 국외 이전 역시 해당 사항이 없습니다.</p>
+      <p>보유 기간도 해당하지 않습니다. 다만 02항의 로컬 저장소 값은 이용자의 브라우저에 남아 있다가, 이용자가 직접 삭제하거나 브라우저 데이터를 정리할 때 함께 사라집니다.</p>
+    </section>
+
+    <section id="p8">
+      <h2><span class="idx">08</span>이용자의 권리</h2>
+      <p>사이트가 보유한 개인정보가 없기 때문에 열람·정정·삭제를 요청할 대상이 없습니다. 대신 이용자는 다음을 직접 하실 수 있습니다.</p>
+      <ul>
+        <li>브라우저의 사이트 데이터 삭제로 체크 상태를 초기화</li>
+        <li>브라우저 설정에서 쿠키 차단 또는 삭제</li>
+        <li>Google 광고 설정에서 맞춤 광고 사용 중지</li>
+        <li>광고 차단 도구 사용 (사이트 이용에는 제한이 없습니다)</li>
+      </ul>
+    </section>
+
+    <section id="p9">
+      <h2><span class="idx">09</span>아동의 개인정보</h2>
+      <p>사이트는 만 14세 미만 아동을 대상으로 하지 않으며, 아동으로부터 개인정보를 수집하지 않습니다. 만 14세 미만 아동이 외부 응모 폼에 정보를 입력하려는 경우 보호자의 확인을 권장합니다.</p>
+    </section>
+
+    <section id="p10">
+      <h2><span class="idx">10</span>문의처</h2>
+      <p>이 방침이나 사이트의 정보 처리에 대해 문의하실 내용은 아래 창구로 보내주세요.</p>
+      <ul>
+        <li><strong>운영자</strong>: 닝디 (today-radar)</li>
+        <li><strong>문의</strong>: <a class="inline" href="https://github.com/today-radar/today-radar.github.io/issues" target="_blank" rel="noopener">GitHub 이슈</a></li>
+      </ul>
+      <p>개인정보 침해와 관련한 상담이 필요하시면 한국인터넷진흥원 개인정보침해 신고센터(<strong>국번 없이 118</strong>, <a class="inline" href="https://privacy.kisa.or.kr" target="_blank" rel="noopener">privacy.kisa.or.kr</a>)를 이용하실 수 있습니다.</p>
+    </section>
+
+    <section id="p11">
+      <h2><span class="idx">11</span>방침의 변경</h2>
+      <p>이 개인정보처리방침의 내용이 바뀌면 <strong>이 페이지에 변경 내용과 시행일을 게시</strong>합니다. 광고 사업자의 변경, 분석 도구 도입 등 이용자에게 영향을 주는 변경이 있는 경우 개정일을 갱신해 안내합니다.</p>
+      <p>공고일 2026년 12월 15일 · 시행일 2026년 12월 15일</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="foot-links">
+      <a href="index.html">오늘의 이벤트</a>
+      <a href="guide.html">당첨 가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+    <p>오늘의 공짜 레이더는 공공기관과 공식 채널의 무료 이벤트를 매일 18:30에 정리해 안내합니다. 당첨을 보장하지 않으며, 이벤트 조건과 결과는 각 원문 공지를 따릅니다.</p>
+    <p>이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p>© 2026 오늘의 공짜 레이더 · 운영 닝디</p>
+  </footer>
+</body>
+</html>
