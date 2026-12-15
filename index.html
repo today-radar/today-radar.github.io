@@ -539,6 +539,100 @@
       text-align: center;
     }
 
+    /* Today-only toggle */
+    .today-toggle {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 13px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .today-toggle input {
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .today-toggle .today-count {
+      margin-left: auto;
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .today-toggle.on {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+    .today-toggle.on .today-count {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Card meta row + NEW badge */
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .new-badge {
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      color: #ffffff;
+      background: var(--accent);
+      padding: 4px 6px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+    .card.is-new {
+      border-color: rgba(249, 78, 31, 0.4);
+    }
+    @media (prefers-color-scheme: dark) {
+      .card.is-new {
+        border-color: rgba(255, 107, 66, 0.45);
+      }
+    }
+
+    .empty {
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 22px 16px;
+      text-align: center;
+    }
+
+    .modal-count {
+      display: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
     /* Site navigation */
     .site-nav {
       display: flex;
@@ -650,6 +744,12 @@
       <button class="chip" data-filter="todo">미완료만</button>
     </div>
 
+    <label class="today-toggle" id="today-toggle">
+      <input type="checkbox" id="today-only" />
+      <span>오늘 새로 추가된 것만 보기</span>
+      <span class="today-count" id="today-count">11건</span>
+    </label>
+
     <div class="grid" id="list"></div>
 
     <section class="picks-section">
@@ -697,6 +797,7 @@
         <button class="modal-close" onclick="closeModal()">닫기</button>
       </div>
       <div class="modal-hint" id="modal-hint">아래 글을 꾹 눌러 복사한 뒤 AI 채팅창에 붙여넣으세요!</div>
+      <div class="modal-count" id="modal-count"></div>
       <div class="copy-box" id="copy-box"></div>
     </div>
   </div>
@@ -705,6 +806,7 @@
     const EVENTS = [
       {
         id: "ev_bpa",
+        addedAt: "2026-12-15",
         title: "부산항만공사 2026 부산항 10대 성과 투표",
         source: "부산항만공사 · Google Form",
         prize: "☕ 커피 상품권 100명",
@@ -716,6 +818,7 @@
       },
       {
         id: "ev_tp",
+        addedAt: "2026-12-14",
         title: "사학연금 2026 홍보성과측정 설문",
         source: "사학연금 · Google Form",
         prize: "☕ 투썸 아메리카노 300명",
@@ -727,6 +830,7 @@
       },
       {
         id: "ev_kiet",
+        addedAt: "2026-12-14",
         title: "산업연구원(KIET) 홈페이지 만족도 조사",
         source: "산업연구원 · Google Form",
         prize: "🥤 음료 모바일쿠폰 50명",
@@ -738,6 +842,7 @@
       },
       {
         id: "ev_nps_onair",
+        addedAt: "2026-12-15",
         title: "국민연금 새 단장 기념 초성 퀴즈",
         source: "국민연금공단 · 네이버폼",
         prize: "🛍️ 다이소 5천원권 60명",
@@ -750,6 +855,7 @@
       },
       {
         id: "ev_tt",
+        addedAt: "2026-12-14",
         title: "조세심판원 2026 우수심판례 대국민 투표",
         source: "조세심판원 · 네이버폼",
         prize: "💰 50만 원 · 교보 5만 · 네이버페이 1만",
@@ -761,6 +867,7 @@
       },
       {
         id: "ev_vk",
+        addedAt: "2026-12-15",
         title: "영상물등급위원회 「우리 가족 미디어 서약」 설문",
         source: "영상물등급위원회 · Google Form",
         prize: "💳 네이버페이 1만원 206명",
@@ -772,6 +879,7 @@
       },
       {
         id: "ev_seoul10",
+        addedAt: "2026-12-15",
         title: "서울시 10대 뉴스 투표",
         source: "서울시 · 다음 캠페인",
         prize: "🍗 치킨·커피 기프티콘 350명",
@@ -783,6 +891,7 @@
       },
       {
         id: "ev_kinac",
+        addedAt: "2026-12-15",
         title: "KINAC 뉴스레터 만족도 설문",
         source: "한국원자력통제기술원 · 네이버폼",
         prize: "🎁 BHC·교보·네이버페이 70명",
@@ -794,6 +903,7 @@
       },
       {
         id: "ev_arte",
+        addedAt: "2026-12-14",
         title: "arte라이브러리 디지털도서관 만족도 조사",
         source: "한국문화예술위원회 · 네이버폼",
         prize: "☕ 메가커피 · 네이버페이 165명",
@@ -805,6 +915,7 @@
       },
       {
         id: "ev_jobworld",
+        addedAt: "2026-12-14",
         title: "한국잡월드 2026 누리집 만족도 조사",
         source: "한국잡월드 · Google Form",
         prize: "🛍️ 올리브영 2만 원권 30명",
@@ -816,6 +927,7 @@
       },
       {
         id: "ev_gangwon",
+        addedAt: "2026-12-15",
         title: "강원도 「2027 정미년, 강원도에 바란다」",
         source: "강원특별자치도 · 네이버폼",
         prize: "🎫 강원더몰 3만·1만·치킨 41명",
@@ -827,6 +939,7 @@
       },
       {
         id: "ev_mois",
+        addedAt: "2026-12-14",
         title: "행안부×다음 「사회연대경제」 능력고사",
         source: "행정안전부 · 다음 캠페인",
         prize: "🍗 BBQ · 도미노피자 · BHC · 커피 360명",
@@ -839,6 +952,7 @@
       },
       {
         id: "ev_media",
+        addedAt: "2026-12-14",
         title: "방송통계포털 12월 OX 퀴즈",
         source: "정보통신정책연구원 · 공식웹",
         prize: "🎁 신세계 3만 · 치킨 · 커피 204명",
@@ -851,6 +965,7 @@
       },
       {
         id: "ev_seoulmetro",
+        addedAt: "2026-12-15",
         title: "서울교통공사 배려석·배려문화 설문",
         source: "서울교통공사 · 네이버폼",
         prize: "🛍️ 올리브영 5천원권 50명",
@@ -862,6 +977,7 @@
       },
       {
         id: "ev_donghak",
+        addedAt: "2026-12-15",
         title: "동학농민혁명기념재단 소식지 「녹두꽃」 설문",
         source: "동학농민혁명기념재단 · 네이버폼",
         prize: "🍔 맘스터치 15명",
@@ -873,6 +989,7 @@
       },
       {
         id: "ev_nps_webzine",
+        addedAt: "2026-12-15",
         title: "국민연금 웹진 206호 OX 퀴즈",
         source: "국민연금공단 · 네이버폼",
         prize: "🏪 편의점 기프티콘 15명",
@@ -885,6 +1002,7 @@
       },
       {
         id: "ev_gsi",
+        addedAt: "2026-12-15",
         title: "성인지통계 12월 퀴즈",
         source: "한국여성정책연구원 · 공식웹",
         prize: "🎟️ 문화상품권 30명",
@@ -897,6 +1015,7 @@
       },
       {
         id: "ev_seoulnight",
+        addedAt: "2026-12-15",
         title: "서울시×카카오 「오늘밤 서울은」",
         source: "서울시 · 다음 캠페인",
         prize: "🍗 교촌·도미노·배스킨·GS25 480명",
@@ -908,7 +1027,10 @@
       }
     ];
 
+    const TODAY_DATE = "2026-12-15";
+
     let currentFilter = "all";
+    let todayOnly = false;
 
     function isDone(id) {
       return localStorage.getItem("done_" + id) === "1";
@@ -923,9 +1045,16 @@
       render();
     }
 
-    function openCopyModal(text, copiedMsg) {
+    function openCopyModal(text, copiedMsg, countText) {
       const box = document.getElementById("copy-box");
+      const countEl = document.getElementById("modal-count");
       box.textContent = text;
+      if (countText) {
+        countEl.textContent = countText;
+        countEl.style.display = "block";
+      } else {
+        countEl.style.display = "none";
+      }
       document.getElementById("copy-modal").classList.add("open");
 
       let ok = false;
@@ -968,45 +1097,72 @@
       if (!ev) return;
       const extra = ev.hint ? ` (${ev.hint})` : "";
       const prompt = `이 무료 이벤트 내 이름·번호로 응모해 줘! 로그인 없이 참여 가능하고, 선택 마케팅 동의는 빼고 필수 동의만 해 줘.\n- ${ev.title} (${ev.dday})${extra}\n- ${ev.url}`;
-      openCopyModal(prompt, "AI 복붙 명령어 복사 완료!");
+      openCopyModal(prompt, "AI 복붙 명령어 복사 완료!", `이 이벤트 1건 복사${ev.addedAt === TODAY_DATE ? " · 오늘 새로 추가됨" : ""}`);
+    }
+
+    function visibleEvents() {
+      return EVENTS.filter(ev => {
+        if (todayOnly && ev.addedAt !== TODAY_DATE) return false;
+        if (currentFilter === "quick") return ev.category === "quick";
+        if (currentFilter === "quiz") return ev.category === "quiz";
+        if (currentFilter === "todo") return !isDone(ev.id);
+        return true;
+      });
     }
 
     function copyAllForPickle() {
-      const todos = EVENTS.filter(e => !isDone(e.id));
+      const shown = visibleEvents();
+      const todos = shown.filter(e => !isDone(e.id));
+      if (!shown.length) {
+        showToast("지금 조건에 해당하는 이벤트가 없어요!");
+        return;
+      }
       if (!todos.length) {
-        showToast("이미 오늘 이벤트 다 완료했어요!");
+        showToast("표시된 이벤트는 이미 다 완료했어요!");
         return;
       }
       const lines = todos.map((ev, idx) => {
         const extra = ev.hint ? ` [${ev.hint}]` : "";
         return `${idx + 1}. ${ev.title} (${ev.dday})${extra}\n   ${ev.url}`;
       }).join("\n");
-      const prompt = `아래 무료 기프티콘 이벤트 ${todos.length}건 내 이름·번호로 대신 응모해 줘! (선택 마케팅 동의는 체크하지 말고 필수 동의만)\n\n${lines}`;
-      openCopyModal(prompt, `${todos.length}건 AI 명령어 복사 완료!`);
+      const head = todayOnly
+        ? `아래 오늘(${TODAY_DATE}) 새로 추가된 무료 기프티콘 이벤트 ${todos.length}건 내 이름·번호로 대신 응모해 줘!`
+        : `아래 무료 기프티콘 이벤트 ${todos.length}건 내 이름·번호로 대신 응모해 줘!`;
+      const prompt = `${head} (선택 마케팅 동의는 체크하지 말고 필수 동의만)\n\n${lines}`;
+      const skipped = shown.length - todos.length;
+      const scope = todayOnly ? `오늘 새로 추가된 ${shown.length}건` : `현재 화면 ${shown.length}건`;
+      const countText = `${scope} 중 미완료 ${todos.length}건을 복사합니다${skipped ? ` (완료 ${skipped}건 제외)` : ""}.`;
+      openCopyModal(prompt, `${todos.length}건 AI 명령어 복사 완료!`, countText);
     }
 
     function render() {
       const listEl = document.getElementById("list");
       const doneCount = EVENTS.filter(e => isDone(e.id)).length;
+      const todayCount = EVENTS.filter(e => e.addedAt === TODAY_DATE).length;
       document.getElementById("stat-open").innerHTML = `${EVENTS.length}<span>건</span>`;
       document.getElementById("stat-done").innerHTML = `${doneCount}<span>건</span>`;
+      document.getElementById("today-count").textContent = `${todayCount}건`;
 
-      const filtered = EVENTS.filter(ev => {
-        if (currentFilter === "quick") return ev.category === "quick";
-        if (currentFilter === "quiz") return ev.category === "quiz";
-        if (currentFilter === "todo") return !isDone(ev.id);
-        return true;
-      });
+      const filtered = visibleEvents();
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<p class="empty">${todayOnly ? "오늘 새로 추가된 이벤트가 아직 없어요. 위 체크를 끄면 전체 이벤트가 보입니다." : "조건에 맞는 이벤트가 없어요."}</p>`;
+        return;
+      }
 
       listEl.innerHTML = filtered.map(ev => {
         const done = isDone(ev.id);
+        const isNew = ev.addedAt === TODAY_DATE;
         const hintHtml = ev.hint ? `<span class="tag hint">${ev.hint}</span>` : "";
         const tagsHtml = ev.tags.map(t => `<span class="tag">${t}</span>`).join("") + hintHtml;
         return `
-          <article class="card ${done ? "done" : ""}">
+          <article class="card ${done ? "done" : ""}${isNew ? " is-new" : ""}">
             <div>
               <div class="card-top">
-                <span class="dday ${ev.urgent ? "urgent" : ""}">${ev.dday}</span>
+                <span class="card-meta">
+                  <span class="dday ${ev.urgent ? "urgent" : ""}">${ev.dday}</span>
+                  ${isNew ? `<span class="new-badge">NEW</span>` : ""}
+                </span>
                 <span class="source">${ev.source}</span>
               </div>
               <h2 class="card-title">${ev.title}</h2>
@@ -1029,6 +1185,12 @@
       document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
       btn.classList.add("active");
       currentFilter = btn.dataset.filter;
+      render();
+    });
+
+    document.getElementById("today-only").addEventListener("change", e => {
+      todayOnly = e.target.checked;
+      document.getElementById("today-toggle").classList.toggle("on", todayOnly);
       render();
     });
 
