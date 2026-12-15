@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>사이트 소개 · 오늘의 공짜 레이더</title>
+  <meta name="description" content="오늘의 공짜 레이더는 로그인·본인인증 없이 참여 가능한 공식 무료 이벤트를 매일 18:30에 정리하는 사이트입니다. 운영자, 선별 원칙, 갱신 방식, 문의 창구를 안내합니다." />
+  <meta name="theme-color" content="#121316" />
+  <link rel="canonical" href="https://today-radar.github.io/about.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="오늘의 공짜 레이더" />
+  <meta property="og:title" content="사이트 소개 · 오늘의 공짜 레이더" />
+  <meta property="og:description" content="매일 18:30, 무료·공식·비로그인 이벤트만 골라 정리하는 사이트입니다." />
+  <meta property="og:url" content="https://today-radar.github.io/about.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-2: #f1efe9;
+      --charcoal: #121316;
+      --text: #121316;
+      --muted: #6b6e76;
+      --border: #e6e3dc;
+      --accent: #f94e1f;
+      --accent-soft: rgba(249, 78, 31, 0.1);
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e0f12;
+        --surface: #16181d;
+        --surface-2: #20232a;
+        --charcoal: #1a1c22;
+        --text: #f5f5f4;
+        --muted: #9ca3af;
+        --border: #262932;
+        --accent: #ff6b42;
+        --accent-soft: rgba(255, 107, 66, 0.14);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      padding: 16px 18px calc(40px + env(safe-area-inset-bottom));
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 760px; margin: 0 auto; }
+
+    .site-nav {
+      max-width: 960px; margin: 0 auto 18px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
+      padding: 12px 2px; border-bottom: 1px solid var(--border);
+    }
+    .nav-brand {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 14px; font-weight: 800; letter-spacing: -0.01em;
+      text-decoration: none; color: var(--text);
+    }
+    .nav-brand .ndot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .nav-links {
+      display: flex; flex-wrap: wrap; gap: 4px 15px;
+      margin-left: auto; font-size: 13px; font-weight: 600; color: var(--muted);
+    }
+    .nav-links a { text-decoration: none; padding: 2px 0; border-bottom: 1.5px solid transparent; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); }
+    @media (max-width: 600px) {
+      .nav-links { margin-left: 0; width: 100%; font-size: 12.5px; gap: 2px 13px; }
+      .site-nav { gap: 8px; }
+    }
+
+    .page-head { padding: 14px 0 8px; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em;
+      color: var(--accent); background: var(--accent-soft);
+      padding: 5px 11px; border-radius: 999px; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(26px, 6.4vw, 39px); line-height: 1.22; letter-spacing: -0.04em; font-weight: 800; }
+    .dek { font-size: 15px; color: var(--muted); margin-top: 14px; }
+    .byline {
+      font-size: 12px; color: var(--muted);
+      margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border);
+    }
+
+    section { margin-top: 34px; }
+    h2 {
+      font-size: clamp(19px, 4.4vw, 24px); line-height: 1.32;
+      letter-spacing: -0.03em; font-weight: 800; margin-bottom: 12px;
+    }
+    h2 .idx {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12px; color: var(--accent); margin-right: 9px;
+      vertical-align: 3px;
+    }
+    h3 { font-size: 15.5px; font-weight: 800; letter-spacing: -0.015em; margin: 22px 0 7px; }
+    p { margin: 0 0 14px; font-size: 15px; }
+    ul, ol { margin: 0 0 16px; padding-left: 20px; font-size: 15px; }
+    li { margin-bottom: 7px; }
+    li::marker { color: var(--accent); }
+    strong { font-weight: 800; background: linear-gradient(transparent 60%, var(--accent-soft) 60%); }
+    code {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12.4px; background: var(--surface-2);
+      padding: 2px 6px; border-radius: 5px; border: 1px solid var(--border);
+    }
+    a.inline { text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--border); }
+    a.inline:hover { text-decoration-color: var(--accent); }
+
+    .rule-grid { display: grid; gap: 10px; margin: 18px 0; }
+    .rule {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 13px; padding: 15px 17px;
+    }
+    .rule .rn {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em;
+      color: var(--accent); margin-bottom: 5px;
+    }
+    .rule .rt { font-size: 14.5px; font-weight: 800; margin-bottom: 5px; letter-spacing: -0.01em; }
+    .rule p { font-size: 13.5px; color: var(--muted); margin: 0; line-height: 1.65; }
+
+    .facts {
+      display: grid; grid-template-columns: 1fr; gap: 10px; margin: 18px 0;
+    }
+    @media (min-width: 560px) { .facts { grid-template-columns: repeat(2, 1fr); } }
+    .fact {
+      background: var(--charcoal); color: #ffffff;
+      border-radius: 13px; padding: 15px 17px;
+    }
+    .fact .fl { font-size: 11.5px; color: #9ca3af; }
+    .fact .fv { font-size: 17px; font-weight: 800; margin-top: 3px; letter-spacing: -0.02em; }
+    .fact .fv span { color: #ff7a55; }
+
+    .callout {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 3px solid var(--accent); border-radius: 12px;
+      padding: 14px 16px; margin: 20px 0; font-size: 14px;
+    }
+    .callout .ct { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 6px; }
+    .callout p:last-child { margin-bottom: 0; }
+
+    .contact {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; margin-top: 14px;
+    }
+    .contact .cl { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); }
+    .contact a.btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 10px; background: var(--text); color: var(--bg);
+      text-decoration: none; font-size: 13.5px; font-weight: 700;
+      padding: 11px 16px; border-radius: 10px;
+    }
+
+    .next-box { margin-top: 40px; display: grid; gap: 10px; }
+    .next-box a {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 15px 17px; text-decoration: none; font-size: 14px; font-weight: 700;
+    }
+    .next-box a:hover { border-color: var(--accent); }
+    .next-box span { font-size: 12px; font-weight: 700; color: var(--accent); flex-shrink: 0; }
+
+    .site-footer {
+      max-width: 960px; margin: 46px auto 0; padding-top: 22px;
+      border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted);
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-weight: 700; margin-bottom: 13px; }
+    .foot-links a { text-decoration: none; color: var(--text); }
+    .site-footer p { margin-bottom: 7px; line-height: 1.62; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="주요 메뉴">
+    <a class="nav-brand" href="index.html"><span class="ndot"></span>오늘의 공짜 레이더</a>
+    <div class="nav-links">
+      <a href="index.html">오늘의 이벤트</a>
+      <a href="guide.html">당첨 가이드</a>
+      <a href="about.html" aria-current="page">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="page-head">
+      <span class="kicker">ABOUT</span>
+      <h1>매일 18:30,<br />쓸 만한 공짜만 남기는 목록</h1>
+      <p class="dek">오늘의 공짜 레이더는 로그인도, 본인인증도, 결제도 필요 없는 공식 이벤트만 골라 하루 한 번 정리하는 사이트입니다. 목록이 짧은 날이 있어도 조건에 안 맞는 것은 올리지 않습니다.</p>
+      <div class="byline">최종 수정 2026년 12월 15일 · 운영 닝디</div>
+    </header>
+
+    <section>
+      <h2><span class="idx">01</span>무엇을 하는 사이트인가</h2>
+      <p>공공기관, 공기업, 브랜드가 운영하는 무료 기프티콘 이벤트는 매일 수십 건씩 올라옵니다. 문제는 <strong>찾는 데 걸리는 시간</strong>입니다. 기관 홈페이지를 하나씩 돌고, 폼을 열어 조건을 확인하고, 로그인이 필요한지 보고, 이미 끝난 건지 확인하는 데 30분이 넘게 걸립니다. 그러다 보면 정작 응모는 못 하고 하루가 끝납니다.</p>
+      <p>이 사이트는 그 앞단을 대신합니다. 하루 한 번 후보를 훑고, 아래 네 조건을 모두 통과한 것만 카드로 정리합니다. 사용자는 카드에서 <strong>“바로 응모”</strong>를 누르고 1분 안에 끝내면 됩니다.</p>
+
+      <div class="facts">
+        <div class="fact">
+          <div class="fl">갱신 시각</div>
+          <div class="fv">매일 <span>18:30</span></div>
+        </div>
+        <div class="fact">
+          <div class="fl">참여 조건</div>
+          <div class="fv">로그인 <span>없이</span></div>
+        </div>
+        <div class="fact">
+          <div class="fl">비용</div>
+          <div class="fv"><span>0원</span> (사이트·이벤트 모두)</div>
+        </div>
+        <div class="fact">
+          <div class="fl">동의 항목</div>
+          <div class="fv">필수만 <span>체크</span></div>
+        </div>
+      </div>
+
+      <p>18:30인 이유는 퇴근길입니다. 그 시간에 확인하면 당일 마감 이벤트를 놓치지 않으면서 저녁에 바로 응모할 수 있습니다. 주말과 공휴일에도 같은 시각에 갱신합니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="idx">02</span>선별 원칙</h2>
+      <p>모든 후보는 아래 네 가지를 <strong>전부</strong> 통과해야 목록에 오릅니다. 하나라도 어긋나면 목록이 짧아지더라도 넣지 않습니다.</p>
+
+      <div class="rule-grid">
+        <div class="rule">
+          <div class="rn">FILTER 01</div>
+          <div class="rt">무료 — 응모에 돈이 들지 않는다</div>
+          <p>배송비, 확인비, 1원 결제, 유료 앱 설치가 붙은 이벤트는 제외합니다. “당첨됐으니 배송비만 내라”는 안내는 대부분 경품이 아니라 결제 정보를 노린 것입니다.</p>
+        </div>
+        <div class="rule">
+          <div class="rn">FILTER 02</div>
+          <div class="rt">공식 — 운영 주체를 확인할 수 있다</div>
+          <p>기관 홈페이지나 공식 SNS에서 같은 이벤트를 확인할 수 있어야 합니다. 출처를 확인할 수 없는 링크, 캡처 이미지로만 도는 공지는 올리지 않습니다.</p>
+        </div>
+        <div class="rule">
+          <div class="rn">FILTER 03</div>
+          <div class="rt">비로그인 — 가입·인증이 필요 없다</div>
+          <p>회원가입, 간편인증, 앱 설치 없이 참여할 수 있어야 합니다. 로그인이 한 번 들어가면 응모까지 걸리는 시간이 몇 배로 늘어나서, 매일 하는 루틴이 되지 않습니다.</p>
+        </div>
+        <div class="rule">
+          <div class="rn">FILTER 04</div>
+          <div class="rt">필수 동의만 — 선택 동의를 강요하지 않는다</div>
+          <p>마케팅 정보 수신, 광고성 문자, 제3자 제공 동의를 체크하지 않고도 제출할 수 있어야 합니다. 선택 동의는 당첨 확률과 무관하고, 광고 문자만 늘립니다.</p>
+        </div>
+      </div>
+
+      <h3>싣지 않는 것들</h3>
+      <ul>
+        <li>회원가입·본인인증이 필요한 이벤트</li>
+        <li>주민등록번호·계좌번호·카드정보·신분증을 요구하는 폼</li>
+        <li>제품을 구매해야 응모되는 이벤트</li>
+        <li>마감일이 없거나 이미 종료된 이벤트</li>
+        <li>원문 링크를 확인할 수 없는 이벤트</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="idx">03</span>정보의 정확성과 정정</h2>
+      <p>이 사이트는 <strong>안내판이지 원본이 아닙니다</strong>. 경품 내용, 마감일, 당첨자 발표일은 운영 기관이 예고 없이 바꾸거나 조기 마감할 수 있습니다. 응모 전에는 카드의 링크를 열어 원문 조건을 한 번 확인해 주세요. 이 사이트의 정보와 원문이 다르면 <strong>원문이 항상 맞습니다</strong>.</p>
+      <p>카드에 표시하는 조건은 원문 폼의 안내 문구를 기준으로 합니다. 퀴즈 정답은 운영 측이 공개한 경우에만 적고, 공개되지 않았으면 추측해서 적지 않습니다.</p>
+      <p>오류를 발견하시면 알려주세요. 확인 후 당일 갱신에 반영하고, 종료된 이벤트는 목록에서 내립니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="idx">04</span>만든 사람</h2>
+      <p>운영자는 <strong>닝디</strong>입니다. 평소에는 소리와 관련된 일을 하고, 퇴근 후 10분으로 끝나는 “공짜 챙기기” 루틴을 만들다가 이 목록이 필요해져서 직접 만들었습니다.</p>
+      <p>처음에는 스프레드시트에 손으로 적었습니다. 그러다 보니 ①이미 끝난 이벤트에 또 응모하고 ②같은 이벤트를 두 번 넣고 ③로그인이 필요한 걸 뒤늦게 발견하는 일이 반복됐습니다. 그 세 가지를 없애려고 만든 것이 지금의 카드 목록입니다. 오늘의 목록에 올라오는 이벤트는 대부분 <strong>운영자가 직접 열어보고 조건을 확인한 것</strong>입니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="idx">05</span>수익 구조와 광고</h2>
+      <p>사이트는 무료로 운영되며, 비용은 두 가지 수익으로 충당합니다. 이 부분은 숨기지 않고 적어둡니다.</p>
+      <ul>
+        <li><strong>광고</strong> — Google AdSense를 통해 게재되는 광고. 광고 내용은 Google과 광고 사업자가 정하며, 운영자가 특정 광고를 골라 보여주는 구조가 아닙니다.</li>
+        <li><strong>제휴 링크</strong> — 목록 아래 ‘에디터 픽’ 섹션의 쿠팡 파트너스 링크. 이 링크를 통해 구매가 이루어지면 일정액의 수수료를 받습니다. <strong>구매 가격은 달라지지 않습니다.</strong></li>
+      </ul>
+      <p>광고와 제휴 여부는 이벤트 선별에 영향을 주지 않습니다. 목록에 오르는 기준은 위의 네 필터뿐입니다.</p>
+      <p>쿠키와 맞춤 광고에 대한 자세한 내용은 <a class="inline" href="privacy.html">개인정보처리방침</a>에 정리해 두었습니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="idx">06</span>하지 않는 것</h2>
+      <p>기대하실 수 있는 기능과, 의도적으로 만들지 않은 기능을 구분해 두겠습니다.</p>
+      <ul>
+        <li><strong>대신 응모해 주는 서비스가 아닙니다.</strong> 이 사이트는 정보만 제공합니다. 이름·전화번호를 받아 보관하지 않습니다.</li>
+        <li><strong>로그인·본인인증을 대행하지 않습니다.</strong> 그런 기능은 만들지 않습니다.</li>
+        <li><strong>당첨을 보장하지 않습니다.</strong> 확률은 경품 수와 응모자 수로 정해집니다.</li>
+        <li><strong>회원가입·댓글·게시판이 없습니다.</strong> 그래서 이 사이트에는 이용자가 입력한 개인정보가 쌓이지 않습니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="idx">07</span>문의</h2>
+      <p>이벤트 제보, 정보 정정, 링크 오류, 광고·제휴 관련 문의는 GitHub 이슈로 받고 있습니다. 공개된 창구라서 답변과 처리 과정을 함께 확인하실 수 있습니다.</p>
+      <div class="contact">
+        <div class="cl">CONTACT · GitHub Issues</div>
+        <a class="btn" href="https://github.com/today-radar/today-radar.github.io/issues" target="_blank" rel="noopener">문의·제보 남기기 ↗</a>
+        <p style="margin: 12px 0 0; font-size: 12.5px; color: var(--muted);">제보하실 때 이벤트 이름과 링크를 함께 적어주시면 확인이 빠릅니다. 개인정보가 담긴 내용은 올리지 마세요.</p>
+      </div>
+    </section>
+
+    <div class="next-box">
+      <a href="index.html"><span>오늘의 목록 →</span>매일 18:30 갱신되는 무료 이벤트 보기</a>
+      <a href="guide.html"><span>가이드 →</span>스미싱 폼 거르는 기준과 당첨 확률 높이는 법</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="foot-links">
+      <a href="index.html">오늘의 이벤트</a>
+      <a href="guide.html">당첨 가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+    <p>오늘의 공짜 레이더는 공공기관과 공식 채널의 무료 이벤트를 매일 18:30에 정리해 안내합니다. 당첨을 보장하지 않으며, 이벤트 조건과 결과는 각 원문 공지를 따릅니다.</p>
+    <p>이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p>© 2026 오늘의 공짜 레이더 · 운영 닝디</p>
+  </footer>
+</body>
+</html>
