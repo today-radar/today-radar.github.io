@@ -720,7 +720,7 @@
     <section class="hero">
       <div class="hero-top">
         <span class="badge-live"><span class="dot"></span>매일 18:30 업데이트</span>
-        <span class="hero-date">2026.12.16 기준</span>
+        <span class="hero-date" id="hero-date">2026.12.17 기준</span>
       </div>
       <h1>오늘의 공짜 기프티콘 레이더</h1>
       <p>로그인·본인인증 없이 1분 안에 끝나는 공식 이벤트만 매일 자동 수집</p>
@@ -1416,6 +1416,8 @@
       document.getElementById("stat-open").innerHTML = `${EVENTS.length}<span>건</span>`;
       document.getElementById("stat-done").innerHTML = `${doneCount}<span>건</span>`;
       document.getElementById("today-count").textContent = `${todayCount}건`;
+      const heroDateEl = document.getElementById("hero-date");
+      if (heroDateEl) heroDateEl.textContent = TODAY_DATE.replace(/-/g, ".") + " 기준";
 
       const filtered = visibleEvents();
 
