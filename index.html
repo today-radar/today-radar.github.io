@@ -547,6 +547,54 @@
       text-align: center;
     }
 
+    /* Done-state picks: shown only when every visible event is checked */
+    .done-picks {
+      margin-top: 24px;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 14px;
+    }
+    .done-picks[hidden] { display: none; }
+    .done-picks-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .done-picks-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    .done-picks-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+    .done-picks-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .done-picks .pick-card {
+      background: var(--surface-2);
+      border-color: transparent;
+    }
+    .done-picks .pick-card:hover {
+      border-color: var(--accent);
+    }
+    .done-picks .affiliate-notice {
+      margin-top: 10px;
+    }
+
     /* Today-only toggle */
     .today-toggle {
       display: flex;
@@ -760,41 +808,16 @@
 
     <div class="grid" id="list"></div>
 
-    <section class="picks-section">
+    <!-- Shown by render() only when every visible event is checked done. Built from config/partners.js → donePicks -->
+    <section class="done-picks" id="done-picks" hidden></section>
+
+    <!-- EDITOR'S PICK: cards are rendered from config/partners.js → picks (links change in that one file) -->
+    <section class="picks-section" id="picks-section">
       <div class="picks-header">
         <span class="picks-title">EDITOR'S PICK · 오늘의 생활 꿀템</span>
         <span class="picks-sub">잠깐 들른 김에 챙겨두기</span>
       </div>
-      <div class="picks-grid">
-        <a class="pick-card" href="https://link.coupang.com/a/juw3o2HkNo" target="_blank" rel="noopener sponsored">
-          <div>
-            <div class="pick-name">☕ 데일리 커피 특가</div>
-            <div class="pick-desc">집·사무실 쟁여두기 좋은 커피</div>
-          </div>
-          <span class="pick-arrow">보기 ↗</span>
-        </a>
-        <a class="pick-card" href="https://link.coupang.com/a/juw4MRWgsC" target="_blank" rel="noopener sponsored">
-          <div>
-            <div class="pick-name">🧻 대용량 물티슈 특가</div>
-            <div class="pick-desc">떨어지기 전에 미리 챙기는 필수템</div>
-          </div>
-          <span class="pick-arrow">보기 ↗</span>
-        </a>
-        <a class="pick-card" href="https://link.coupang.com/re/AFFSRP?lptag=AF7541341&amp;pageKey=%ED%95%AB%ED%8C%A9" target="_blank" rel="noopener sponsored">
-          <div>
-            <div class="pick-name">🔥 겨울 핫팩 모아보기</div>
-            <div class="pick-desc">출퇴근길 손이 시릴 때 챙기기</div>
-          </div>
-          <span class="pick-arrow">보기 ↗</span>
-        </a>
-        <a class="pick-card" href="https://link.coupang.com/re/AFFSRP?lptag=AF7541341&amp;pageKey=%EC%83%9D%EC%88%98" target="_blank" rel="noopener sponsored">
-          <div>
-            <div class="pick-name">💧 생수 대용량 모아보기</div>
-            <div class="pick-desc">무거운 물은 배송으로 쟁여두기</div>
-          </div>
-          <span class="pick-arrow">보기 ↗</span>
-        </a>
-      </div>
+      <div class="picks-grid" id="picks-grid"></div>
       <p class="affiliate-notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </section>
 
@@ -824,6 +847,7 @@
     </div>
   </div>
 
+  <script src="config/partners.js"></script>
   <script>
     const EVENTS = [
 
@@ -1291,6 +1315,54 @@
     let currentFilter = "all";
     let todayOnly = false;
 
+    function escHtml(v) {
+      return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function isPartnerUrl(u) {
+      return typeof u === "string" && /^https:\/\/link\.coupang\.com\//.test(u);
+    }
+
+    function pickCardHtml(p) {
+      const name = (p.icon ? p.icon + " " : "") + p.name;
+      return `
+        <a class="pick-card" href="${escHtml(p.url)}" target="_blank" rel="noopener sponsored">
+          <div>
+            <div class="pick-name">${escHtml(name)}</div>
+            <div class="pick-desc">${escHtml(p.desc)}</div>
+          </div>
+          <span class="pick-arrow">보기 ↗</span>
+        </a>`;
+    }
+
+    function renderPartnerPicks() {
+      const cfg = window.RADAR_PARTNERS || {};
+      const notice = cfg.notice || "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
+
+      const picks = (cfg.picks || []).filter(p => p && isPartnerUrl(p.url)).slice(0, 6);
+      const grid = document.getElementById("picks-grid");
+      const picksSection = document.getElementById("picks-section");
+      if (grid) grid.innerHTML = picks.map(pickCardHtml).join("");
+      if (picksSection) {
+        picksSection.hidden = picks.length === 0;
+        picksSection.dataset.empty = picks.length === 0 ? "1" : "";
+      }
+
+      const donePicks = (cfg.donePicks || []).filter(p => p && isPartnerUrl(p.url)).slice(0, 2);
+      const doneSection = document.getElementById("done-picks");
+      if (doneSection && donePicks.length) {
+        doneSection.innerHTML = `
+          <div class="done-picks-head">
+            <div class="done-picks-title">오늘 몫은 다 챙겼어요</div>
+            <span class="done-picks-label">광고</span>
+          </div>
+          <p class="done-picks-sub">여기까지 온 김에, 내일 아침 간식 두 가지만.</p>
+          <div class="picks-grid">${donePicks.map(pickCardHtml).join("")}</div>
+          <p class="affiliate-notice">${escHtml(notice)}</p>`;
+        doneSection.dataset.ready = "1";
+      }
+    }
+
     function isDone(id) {
       return localStorage.getItem("done_" + id) === "1";
     }
@@ -1406,8 +1478,16 @@
 
       const filtered = visibleEvents();
 
+      const baseEvents = EVENTS.filter(ev => !todayOnly || ev.addedAt === TODAY_DATE);
+      const allVisibleDone = baseEvents.length > 0 && baseEvents.every(ev => isDone(ev.id));
+      const doneSection = document.getElementById("done-picks");
+      const showDone = allVisibleDone && (currentFilter === "all" || currentFilter === "todo") && doneSection && doneSection.dataset.ready === "1";
+      if (doneSection) doneSection.hidden = !showDone;
+      const picksSection = document.getElementById("picks-section");
+      if (picksSection) picksSection.hidden = showDone || picksSection.dataset.empty === "1";
+
       if (!filtered.length) {
-        listEl.innerHTML = `<p class="empty">${todayOnly ? "오늘 새로 추가된 이벤트가 아직 없어요. 위 체크를 끄면 전체 이벤트가 보입니다." : "조건에 맞는 이벤트가 없어요."}</p>`;
+        listEl.innerHTML = `<p class="empty">${todayOnly ? "오늘 새로 추가된 이벤트가 아직 없어요. 위 체크를 끄면 전체 이벤트가 보입니다." : (allVisibleDone ? "오늘은 다 챙겼어요. 내일 18:30에 새 이벤트로 다시 열립니다." : "조건에 맞는 이벤트가 없어요.")}</p>`;
         return;
       }
 
@@ -1455,6 +1535,7 @@
       render();
     });
 
+    renderPartnerPicks();
     render();
   </script>
 </body>
