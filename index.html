@@ -783,7 +783,7 @@
       <div class="stats-row">
         <div class="stat-pill">
           <div class="stat-label">참여 가능</div>
-          <div class="stat-val" id="stat-open">37<span>건</span></div>
+          <div class="stat-val" id="stat-open">46<span>건</span></div>
         </div>
         <div class="stat-pill">
           <div class="stat-label">오늘 완료</div>
@@ -803,7 +803,7 @@
     <label class="today-toggle" id="today-toggle">
       <input type="checkbox" id="today-only" />
       <span>오늘 새로 추가된 것만 보기</span>
-      <span class="today-count" id="today-count">12건</span>
+      <span class="today-count" id="today-count">21건</span>
     </label>
 
     <div class="grid" id="list"></div>
@@ -851,6 +851,117 @@
   <script>
     const EVENTS = [
 
+      {
+        id: "ev_fira_content",
+        addedAt: "2026-12-24",
+        title: "한국수산자원공단(FIRA) 콘텐츠 만족도 조사",
+        source: "한국수산자원공단 · Google Forms",
+        prize: "☕ 커피 기프티콘 30명",
+        dday: "D-3",
+        urgent: false,
+        category: "quick",
+        tags: ["로그인 X", "5단계 설문", "관계 경험 질문"],
+        url: "https://docs.google.com/forms/d/e/1FAIpQLScEd2wRZv07p-0UR0O0ubrRNfEkvxvEXkItsqRJkCCKVSPQxQ/viewform"
+      }
+      {
+        id: "ev_komics_sns2027",
+        addedAt: "2026-12-24",
+        title: "2027년 한국만화영상진흥원 SNS에 바라는 점은?",
+        source: "한국만화영상진흥원 · 네이버폼",
+        prize: "☕ 아메리카노 20명",
+        dday: "D-3",
+        urgent: false,
+        category: "quick",
+        tags: ["로그인 X", "주관식 3문항"],
+        url: "https://form.naver.com/response/OpDyFxnDr2"
+      }
+      {
+        id: "ev_nmf_homepage2026",
+        addedAt: "2026-12-24",
+        title: "2026년도 국립박물관문화재단 누리집 만족도 조사",
+        source: "국립박물관문화재단 · 네이버폼",
+        prize: "☕ 커피 기프티콘",
+        dday: "D-3",
+        urgent: false,
+        category: "quick",
+        tags: ["로그인 X", "16문항 설문", "2단계"],
+        url: "https://form.naver.com/response/A2bCh8gFUVm"
+      }
+      {
+        id: "ev_visitgangwon_sns2026",
+        addedAt: "2026-12-24",
+        title: "2026 비짓강원 SNS 만족도 설문조사",
+        source: "비짓강원 · 네이버폼",
+        prize: "🥤 투썸 아메리카노 20명",
+        dday: "D-3",
+        urgent: false,
+        category: "quick",
+        tags: ["로그인 X", "9단계 설문"],
+        url: "https://form.naver.com/response/12Gs1ftPefJ"
+      }
+      {
+        id: "ev_gugak_ency_people",
+        addedAt: "2026-12-24",
+        title: "국악사전 인물편 공개 기념 초성 이벤트",
+        source: "국립국악원 · Google Forms",
+        prize: "☕ 커피 기프티콘 50명",
+        dday: "D-3",
+        urgent: false,
+        category: "quiz",
+        tags: ["로그인 X", "초성 맞추기"],
+        hint: "초성 ㅂㅇㅈ → 박유전",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSf_1IQpJeoEozmMnNROgWDXXaX945lmnAmxYUHkmHWF1oBY4Q/viewform"
+      }
+      {
+        id: "ev_newsmin_awards11",
+        addedAt: "2026-12-24",
+        title: "제11회 뉴스민 어워즈 「올해의 좋은 기사」 투표",
+        source: "뉴스민 · Google Forms",
+        prize: "☕ 커피 30명 · 📚 도서 10명",
+        dday: "D-3",
+        urgent: false,
+        category: "quick",
+        tags: ["로그인 X", "기사 8편·칼럼 2편·영상 2편 선택"],
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSeSlLE-1vvtmiibKz3KdaGo_nnvn5nK6UT7SMPJJo0XHsz3kw/viewform"
+      }
+      {
+        id: "ev_aviation_homepage",
+        addedAt: "2026-12-24",
+        title: "국립항공박물관 새 홈페이지 오픈 응원 이벤트",
+        source: "국립항공박물관 · 누리집 댓글",
+        prize: "🥤 투썸 아메리카노 100명",
+        dday: "D-7",
+        urgent: false,
+        category: "quick",
+        tags: ["로그인 X", "응원 댓글 한 줄"],
+        url: "https://www.aviation.or.kr/kor/51/event"
+      }
+      {
+        id: "ev_gjkimkoo_quiz_dec",
+        addedAt: "2026-12-24",
+        title: "광주백범기념관 12월 이달의 나라사랑 퀴즈",
+        source: "광주백범기념관 · 누리집 퀴즈",
+        prize: "🎟️ 문화상품권 5천원 10명",
+        dday: "D-7",
+        urgent: false,
+        category: "quiz",
+        tags: ["로그인 X", "3문항 퀴즈"],
+        hint: "정답: 전상엽 · 김옥균 · 평화의 소녀상",
+        url: "https://gjkimkoo.or.kr/theme/actstyle/html/sub5/01.php"
+      }
+      {
+        id: "ev_icouncil_hidden",
+        addedAt: "2026-12-24",
+        title: "인천광역시의회 「의회 속 숨은 공간 찾기」",
+        source: "인천광역시의회 · 누리집 퀴즈",
+        prize: "🎁 소정의 상품 6명",
+        dday: "D-37",
+        urgent: false,
+        category: "quiz",
+        tags: ["로그인 X", "공간 이름·역할 작성"],
+        hint: "정답: 의회방송국(본관 지하 1층)",
+        url: "https://www.icouncil.go.kr/quiz/quizMastDetail.do?quiz_seq=80"
+      },
       {
         id: "ev_mfds_fooddata",
         addedAt: "2026-12-24",
