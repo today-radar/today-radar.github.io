@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="en" data-lang="en">
 <head>
+<!-- Google tag (gtag.js) — GA4 today-radar.github.io (same account as root) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FZWT0B7XDR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FZWT0B7XDR');
+</script>
+<!-- Google AdSense — Auto Ads for today-radar.github.io (ads.txt is live at https://today-radar.github.io/ads.txt) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4185242267313836"
+     crossorigin="anonymous"></script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Seoul Drop Radar · Pop-ups &amp; Beauty Deals</title>
@@ -276,8 +287,11 @@
     margin-top: 56px; padding: 22px 0 40px; border-top: 1px solid var(--line);
   }
   .foot-note { margin: 0; max-width: 660px; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+  .foot-links { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 14px; }
   .foot-link { font-size: 12.5px; font-weight: 600; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
   .foot-link:hover { color: var(--accent); }
+  .foot-link.is-quiet { color: var(--muted); font-weight: 500; }
+  .foot-link.is-quiet:hover { color: var(--accent); }
 
   /* ---------- Mobile ---------- */
   @media (max-width: 680px) {
@@ -368,7 +382,10 @@
 
   <footer class="foot">
     <p class="foot-note" data-i18n="footerNote">Dates, hours and entry rules can change — check the official source before you go. Seoul Drop Radar is an independent guide and is not affiliated with any brand.</p>
-    <a class="foot-link" href="/" data-i18n="footerToday">Today Radar ↗</a>
+    <div class="foot-links">
+      <a class="foot-link is-quiet" href="https://today-radar.github.io/privacy.html" data-i18n="footerPrivacy">Privacy</a>
+      <a class="foot-link" href="/" data-i18n="footerToday">Today Radar ↗</a>
+    </div>
   </footer>
 
 </div>
@@ -380,11 +397,16 @@
 
 /* ---------- 1) Monetization config (leave empty = nothing renders) ---------- */
 const MONETIZATION = {
-  adsenseClient: "",   // e.g. "ca-pub-1234567890123456"
+  adsenseClient: "ca-pub-4185242267313836",   // same AdSense account as today-radar.github.io (Auto Ads script is in <head>)
   klookUrl: "",        // e.g. "https://www.klook.com/..."
   tripcomUrl: "",
   agodaUrl: ""
 };
+
+/* ---------- 1b) Analytics helper (optional: no-op when gtag is blocked) ---------- */
+function trackEvent(name, params) {
+  if (typeof gtag === "function") gtag("event", name, params || {});
+}
 
 /* ---------- 2) Shared settings ---------- */
 const TODAY_DATE = "2026-12-27"; // KST date this data was verified for — update when refreshing ITEMS
@@ -412,6 +434,7 @@ const UI = {
     count: function (n) { return n + (n === 1 ? " listing" : " listings"); },
     footerNote: "Dates, hours and entry rules can change — check the official source before you go. Seoul Drop Radar is an independent guide and is not affiliated with any brand.",
     footerToday: "Today Radar ↗",
+    footerPrivacy: "Privacy",
     ariaCategories: "Categories", ariaStatus: "Status", ariaFilters: "Filters",
     searchPlaceholder: "Search area, station, or brand...",
     searchAria: "Search area, station, or brand",
@@ -442,6 +465,7 @@ const UI = {
     count: function (n) { return n + "곳"; },
     footerNote: "일정·운영시간·입장 방식은 바뀔 수 있으니 방문 전 공식 안내를 확인하세요. 서울 드롭 레이더는 독립 정보 가이드로, 어떤 브랜드와도 무관합니다.",
     footerToday: "Today Radar ↗",
+    footerPrivacy: "개인정보처리방침",
     ariaCategories: "카테고리", ariaStatus: "상태", ariaFilters: "필터",
     searchPlaceholder: "지역·역·브랜드 검색",
     searchAria: "지역, 역, 브랜드 검색",
@@ -472,6 +496,7 @@ const UI = {
     count: function (n) { return n + "件"; },
     footerNote: "日程・営業時間・入場方法は変更されることがあります。お出かけ前に公式情報をご確認ください。Seoul Drop Radarは独立した情報ガイドであり、各ブランドとは関係ありません。",
     footerToday: "Today Radar ↗",
+    footerPrivacy: "プライバシーポリシー",
     ariaCategories: "カテゴリー", ariaStatus: "ステータス", ariaFilters: "フィルター",
     searchPlaceholder: "エリア・駅・ブランドで検索",
     searchAria: "エリア、駅、ブランドで検索",
@@ -502,6 +527,7 @@ const UI = {
     count: function (n) { return n + " 条"; },
     footerNote: "日期、营业时间和入场方式可能有变，出行前请以官方信息为准。Seoul Drop Radar 是独立资讯指南，与任何品牌无关。",
     footerToday: "Today Radar ↗",
+    footerPrivacy: "隐私政策",
     ariaCategories: "分类", ariaStatus: "状态", ariaFilters: "筛选",
     searchPlaceholder: "搜索地区、车站或品牌…",
     searchAria: "搜索地区、车站或品牌",
@@ -1222,7 +1248,10 @@ function initMonetization() {
     document.getElementById("affSlot").appendChild(sec);
   }
 
-  if (typeof m.adsenseClient === "string" && m.adsenseClient.trim() !== "") {
+  // AdSense Auto Ads is already loaded by the static <head> tag (ca-pub-4185242267313836).
+  // Only inject here if that tag is missing, so adsbygoogle.js never loads twice.
+  if (typeof m.adsenseClient === "string" && m.adsenseClient.trim() !== "" &&
+      !document.querySelector('script[src*="adsbygoogle.js"]')) {
     var s = document.createElement("script");
     s.async = true;
     s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(m.adsenseClient.trim());
@@ -1235,8 +1264,10 @@ function initMonetization() {
 document.getElementById("cats").addEventListener("click", function (e) {
   var c = e.target.closest ? e.target.closest(".cat") : null;
   if (!c) return;
-  filterState.category = c.getAttribute("data-cat") || "all";
+  var category = c.getAttribute("data-cat") || "all";
+  filterState.category = category;
   render();
+  trackEvent("radar_category_click", { category: category });
 });
 
 document.getElementById("statusToggle").addEventListener("click", function (e) {
@@ -1277,8 +1308,9 @@ function resetGps() {
 }
 
 document.getElementById("gpsBtn").addEventListener("click", function () {
-  if (gpsState.active) { resetGps(); render(); return; }
+  if (gpsState.active) { resetGps(); render(); trackEvent("radar_gps_toggle", { enabled: false }); return; }
   if (gpsState.status === "locating") return;
+  trackEvent("radar_gps_toggle", { enabled: true });
   if (!navigator.geolocation) { gpsState.status = "unsupported"; render(); return; }
   gpsState.status = "locating";
   render();
@@ -1305,8 +1337,25 @@ document.querySelector(".lang").addEventListener("click", function (e) {
   if (!btn) return;
   var lang = btn.getAttribute("data-lang");
   if (LANGS.indexOf(lang) === -1) return;
+  var changed = lang !== filterState.lang;
   try { localStorage.setItem(LANG_KEY, lang); } catch (err) {}
   applyLang(lang);
+  if (changed) trackEvent("radar_lang_switch", { lang: lang });
+});
+
+/* Outbound Info / Map links — delegated because cards re-render on every filter change */
+document.getElementById("grid").addEventListener("click", function (e) {
+  var a = e.target.closest ? e.target.closest("a.act") : null;
+  if (!a) return;
+  var card = a.closest(".card");
+  var id = card ? (card.getAttribute("data-id") || "") : "";
+  var item = null;
+  for (var i = 0; i < ITEMS.length; i++) { if (ITEMS[i].id === id) { item = ITEMS[i]; break; } }
+  trackEvent("radar_outbound_click", {
+    id: id,
+    brand: item ? (item.brandEn || "") : "",
+    link_type: a.classList.contains("primary") ? "info" : "map"
+  });
 });
 
 document.getElementById("resetBtn").addEventListener("click", function () {
