@@ -88,64 +88,121 @@
   }
   .pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
 
-  /* ---------- Stat strip ---------- */
-  .stats {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin: 26px 0 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  /* ---------- Category selector (hero space) ---------- */
+  .cats {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+    margin: 28px 0 14px;
   }
-  .stat { padding: 15px 0 14px; min-width: 0; }
-  .stat + .stat { padding-left: 20px; border-left: 1px solid var(--line); }
-  .stat-num {
-    font-size: 24px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1;
-    color: var(--ink); font-variant-numeric: tabular-nums;
+  .cat {
+    appearance: none; -webkit-appearance: none;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px;
+    min-width: 0; min-height: 92px; padding: 16px 20px 14px;
+    border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink);
+    font: inherit; text-align: left; cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
   }
-  .stat-label {
-    display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 4px;
-    margin-top: 5px; font-size: 12px; line-height: 1.35; color: var(--muted);
-  }
-  .stat-sub { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .cat:hover { border-color: #d4d4d8; transform: translateY(-1px); }
+  .cat-name { font-size: 19px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+  .cat-count { font-size: 12.5px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .cat.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .cat.is-active .cat-count { color: #a1a1aa; }
 
-  /* ---------- Filter bar: ONE scrollable row on every screen ---------- */
-  .filters {
-    display: flex; align-items: center; gap: 6px;
-    margin: 0 calc(var(--pad) * -1) 14px;
-    padding: 2px var(--pad) 4px;
-    overflow-x: auto; white-space: nowrap;
-    scrollbar-width: none; -ms-overflow-style: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .filters::-webkit-scrollbar { display: none; }
-  .fgroup { display: flex; align-items: center; gap: 6px; flex: none; }
-  .fsep { flex: none; width: 1px; height: 18px; margin: 0 5px; background: var(--line); }
-  .pill {
-    flex: none; height: 34px; padding: 0 14px; border-radius: 999px;
-    border: 1px solid var(--line); background: var(--surface); color: #52525b;
-    font: inherit; font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap;
-    cursor: pointer; transition: background .15s ease, color .15s ease, border-color .15s ease;
-  }
-  .pill:hover { border-color: #d4d4d8; color: var(--ink); }
-  .pill.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .pill:focus-visible, .lang-btn:focus-visible, .act:focus-visible, .foot-link:focus-visible {
+  .cat:focus-visible, .gps:focus-visible, .clear:focus-visible, .hint:focus-visible,
+  .status-toggle button:focus-visible, .lang-btn:focus-visible, .act:focus-visible,
+  .foot-link:focus-visible, .pill:focus-visible {
     outline: 2px solid var(--accent); outline-offset: 2px;
   }
 
-  .listbar { display: flex; justify-content: flex-end; margin: 0 0 10px; min-height: 18px; }
-  .count { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  /* ---------- Search + GPS ---------- */
+  .searchrow { display: flex; gap: 8px; align-items: stretch; margin: 0 0 10px; }
+  .searchbox { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; }
+  .search-ico { position: absolute; left: 14px; width: 16px; height: 16px; color: #a1a1aa; pointer-events: none; }
+  #search {
+    width: 100%; height: 46px; padding: 0 42px 0 38px;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink);
+    font: inherit; font-size: 14.5px; outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  #search::placeholder { color: #a1a1aa; }
+  #search:focus { border-color: #a1a1aa; box-shadow: 0 0 0 3px rgba(24, 24, 27, .06); }
+  #search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+  .clear {
+    position: absolute; right: 8px; width: 28px; height: 28px; padding: 0;
+    border: 0; border-radius: 50%; background: #f4f4f5; color: #52525b;
+    font: inherit; font-size: 16px; line-height: 1; cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .clear:hover { background: #e4e4e7; color: var(--ink); }
+  .clear[hidden] { display: none; }
+  .gps {
+    flex: none; height: 46px; padding: 0 16px;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink-2);
+    font: inherit; font-size: 13.5px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .gps svg { width: 15px; height: 15px; flex: none; }
+  .gps:hover { border-color: #d4d4d8; color: var(--ink); }
+  .gps.is-active { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); }
+  .gps.is-locating { opacity: .65; }
+
+  .hints { display: flex; flex-wrap: wrap; align-items: center; margin: 0 0 18px; padding-left: 2px; }
+  .hint {
+    border: 0; background: none; padding: 2px 0; margin: 0;
+    font: inherit; font-size: 12px; color: var(--muted); cursor: pointer;
+    text-decoration: underline; text-decoration-color: #d4d4d8; text-underline-offset: 3px;
+  }
+  .hint:hover { color: var(--ink); text-decoration-color: var(--ink); }
+  .hsep { font-size: 12px; color: #d4d4d8; margin: 0 8px; }
+
+  .gpsmsg {
+    margin: -6px 0 16px; padding: 10px 13px;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+    color: #52525b; font-size: 12.5px; line-height: 1.5;
+  }
+  .gpsmsg[hidden] { display: none; }
+
+  /* ---------- List bar + subtle status toggle ---------- */
+  .listbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 12px; min-height: 22px; }
+  .count { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .status-toggle { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; white-space: nowrap; }
+  .status-toggle button {
+    border: 0; background: none; margin: 0; padding: 2px 0;
+    font: inherit; font-size: 12px; color: var(--muted); cursor: pointer; line-height: 1.3;
+  }
+  .status-toggle button:hover { color: var(--ink); }
+  .status-toggle button.is-active { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .status-toggle .ssep { color: #d4d4d8; }
 
   /* ---------- Card grid ---------- */
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; align-items: stretch; }
 
   .card {
     display: flex; flex-direction: column; min-width: 0;
-    padding: 24px 24px 18px; background: var(--surface);
-    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden;
     transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
   }
   .card:hover {
     border-color: #d4d4d8; transform: translateY(-1px);
     box-shadow: 0 12px 30px -20px rgba(24, 24, 27, .28);
   }
-  .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 14px; }
+
+  /* media */
+  .media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #f4f4f5; }
+  .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .media.is-broken img { display: none; }
+  .media-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; padding: 16px 20px; }
+  .media-fallback::before { content: ""; position: absolute; top: 16px; right: 16px; width: 54px; height: 54px; border-radius: 50%; border: 1px solid rgba(24, 24, 27, .08); }
+  .mf-kicker { font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); line-height: 1.3; }
+  .mf-brand { font-size: 21px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; color: var(--ink-2); }
+  .tone-warm { background: #f4f4f5; }
+  .tone-sage { background: #eef3ef; }
+  .tone-terracotta { background: #f7f1ed; }
+
+  /* body */
+  .card-body { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; padding: 16px 20px 14px; }
+  .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
   .tag {
     display: inline-flex; align-items: center; line-height: 1;
     padding: 5px 8px; border-radius: 6px; border: 1px solid var(--line);
@@ -154,26 +211,40 @@
   }
   .tag-status.is-live { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); }
   .tag-status.is-upcoming { color: #52525b; border-color: transparent; background: #f4f4f5; }
+  .tag-dist { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+  .tag-dist.is-scope { color: var(--muted); border-color: var(--line); background: #fafafa; }
   .dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: currentColor; margin-right: 5px; }
 
-  .card .title {
-    margin: 0 0 8px; font-size: 19px; font-weight: 700; letter-spacing: -.015em; line-height: 1.32; color: var(--ink);
-  }
-  .summary { margin: 0 0 16px; font-size: 14px; line-height: 1.6; color: #52525b; }
+  .brandline { margin: 0 0 6px; font-size: 13.5px; line-height: 1.4; }
+  .brandline .brand { font-weight: 700; letter-spacing: -.005em; color: var(--ink-2); }
+  .brandline .bsep { color: #a1a1aa; }
+  .brandline .offer { font-weight: 600; color: var(--muted); }
+  .brandline.is-sale { font-size: 15px; }
+  .brandline.is-sale .brand,
+  .brandline.is-sale .offer { color: var(--accent); font-weight: 700; }
+  .brandline.is-sale .bsep { color: var(--accent); opacity: .55; }
 
-  .facts { display: flex; flex-direction: column; gap: 2px; margin: 0 0 16px; }
-  .facts p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
-  .facts .fv { font-size: 14px; font-weight: 500; line-height: 1.45; color: var(--ink-2); }
+  .card .title {
+    margin: 0 0 6px; font-size: 18px; font-weight: 700; letter-spacing: -.015em; line-height: 1.32; color: var(--ink);
+  }
+  .summary {
+    margin: 0 0 12px; font-size: 13.5px; line-height: 1.55; color: #52525b;
+    display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+  }
+
+  .facts { display: flex; flex-direction: column; gap: 2px; margin: 0 0 12px; }
+  .facts p { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+  .facts .fv { font-size: 13.5px; font-weight: 500; line-height: 1.4; color: var(--ink-2); }
   .facts .fw {
     display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px;
-    margin-top: 7px; font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums;
+    margin-top: 5px; font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums;
   }
   .facts .fw .entry { color: var(--muted); }
   .facts .fw .dsep { color: var(--muted); }
   .facts .fh { font-variant-numeric: tabular-nums; }
 
   .actions {
-    margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line-soft);
+    margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line-soft);
     display: flex; align-items: center; gap: 20px;
   }
   .act { font-size: 13px; font-weight: 600; letter-spacing: .01em; text-decoration: none; color: #52525b; }
@@ -185,7 +256,12 @@
   .empty { margin: 4px 0 0; padding: 56px 20px; text-align: center; background: var(--surface); border: 1px dashed #d4d4d8; border-radius: var(--radius); }
   .empty[hidden] { display: none; }
   .empty p { margin: 0; font-size: 14px; color: var(--muted); }
-  .empty .pill { margin-top: 14px; }
+  .empty .pill {
+    margin-top: 14px; height: 34px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface); color: #52525b;
+    font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+  }
+  .empty .pill:hover { border-color: #d4d4d8; color: var(--ink); }
 
   /* ---------- Optional affiliate block (renders only when configured) ---------- */
   .aff { margin: 36px 0 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
@@ -207,18 +283,21 @@
   @media (max-width: 680px) {
     :root { --pad: 18px; }
     .topbar { padding-top: 18px; }
-    .hero { padding: 34px 0 4px; }
+    .hero { padding: 32px 0 4px; }
     .hero h1 { font-size: 30px; }
     .sub { font-size: 14.5px; }
-    .stats { margin: 22px 0 16px; }
-    .stat { padding: 13px 0 12px; }
-    .stat + .stat { padding-left: 12px; }
-    .stat-num { font-size: 21px; }
-    .stat-label { font-size: 11.5px; column-gap: 3px; }
-    .stat-sub { font-size: 10.5px; }
+    .cats { gap: 8px; margin: 22px 0 12px; }
+    .cat { min-height: 80px; padding: 12px 10px; align-items: center; justify-content: center; text-align: center; gap: 3px; }
+    .cat-name { font-size: 14px; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
+    .cat-count { font-size: 11.5px; }
+    #search { height: 44px; font-size: 14px; padding: 0 38px 0 36px; }
+    .search-ico { left: 12px; }
+    .gps { height: 44px; padding: 0 12px; font-size: 13px; gap: 6px; }
+    .hints { margin-bottom: 14px; }
     .grid { grid-template-columns: 1fr; gap: 14px; }
-    .card { padding: 22px 20px 16px; }
-    .card .title { font-size: 18px; }
+    .card-body { padding: 14px 18px 14px; }
+    .card .title { font-size: 17.5px; }
+    .brandline.is-sale { font-size: 14.5px; }
     .foot { margin-top: 40px; }
   }
 </style>
@@ -242,48 +321,41 @@
     <p class="updated"><span class="pulse" aria-hidden="true"></span><span data-i18n="updated">Updated 2026.12.27</span></p>
   </section>
 
-  <section class="stats" aria-label="Summary">
-    <div class="stat">
-      <div class="stat-num" id="statLive">0</div>
-      <div class="stat-label"><span data-i18n="statLive">Live Now</span></div>
-    </div>
-    <div class="stat">
-      <div class="stat-num" id="statEnding">0</div>
-      <div class="stat-label"><span data-i18n="statEnding">Ending Soon</span><span class="stat-sub" data-i18n="statEndingSub">≤7d</span></div>
-    </div>
-    <div class="stat">
-      <div class="stat-num" id="statPopup">0</div>
-      <div class="stat-label"><span data-i18n="statPopup">Pop-ups</span></div>
-    </div>
-    <div class="stat">
-      <div class="stat-num" id="statSale">0</div>
-      <div class="stat-label"><span data-i18n="statSale">Sales &amp; Deals</span></div>
-    </div>
+  <section class="cats" id="cats" role="tablist" aria-label="Categories" data-i18n-aria="ariaCategories">
+    <button type="button" class="cat is-active" data-cat="all" role="tab" aria-selected="true">
+      <span class="cat-name" data-i18n="fCatAll">All</span>
+      <span class="cat-count" id="catCountAll">15</span>
+    </button>
+    <button type="button" class="cat" data-cat="popup" role="tab" aria-selected="false">
+      <span class="cat-name" data-i18n="fCatPopup">Pop-up</span>
+      <span class="cat-count" id="catCountPopup">10</span>
+    </button>
+    <button type="button" class="cat" data-cat="sale" role="tab" aria-selected="false">
+      <span class="cat-name" data-i18n="fCatSale">Beauty &amp; Sale</span>
+      <span class="cat-count" id="catCountSale">5</span>
+    </button>
   </section>
 
-  <div class="filters" id="filters" role="toolbar" aria-label="Filters" data-i18n-aria="ariaFilters">
-    <div class="fgroup" role="group">
-      <button type="button" class="pill is-active" data-group="category" data-value="all" data-i18n="fCatAll" aria-pressed="true">All</button>
-      <button type="button" class="pill" data-group="category" data-value="popup" data-i18n="fCatPopup" aria-pressed="false">Pop-up</button>
-      <button type="button" class="pill" data-group="category" data-value="sale" data-i18n="fCatSale" aria-pressed="false">Beauty &amp; Sale</button>
+  <div class="searchrow">
+    <div class="searchbox">
+      <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="search" type="search" autocomplete="off" spellcheck="false" aria-label="Search area, station, or brand" data-i18n-aria="searchAria" placeholder="Search area, station, or brand..." data-i18n-placeholder="searchPlaceholder" />
+      <button type="button" class="clear" id="clearSearch" aria-label="Clear search" data-i18n-aria="clearAria" hidden>&#215;</button>
     </div>
-    <span class="fsep" aria-hidden="true"></span>
-    <div class="fgroup" role="group">
-      <button type="button" class="pill is-active" data-group="district" data-value="all" data-i18n="fDistAll" aria-pressed="true">All areas</button>
-      <button type="button" class="pill" data-group="district" data-value="seongsu" data-i18n="fDistSeongsu" aria-pressed="false">Seongsu</button>
-      <button type="button" class="pill" data-group="district" data-value="hyundai" data-i18n="fDistHyundai" aria-pressed="false">The Hyundai</button>
-      <button type="button" class="pill" data-group="district" data-value="hongdae" data-i18n="fDistHongdae" aria-pressed="false">Hongdae</button>
-      <button type="button" class="pill" data-group="district" data-value="myeongdong" data-i18n="fDistMyeongdong" aria-pressed="false">Myeongdong+</button>
-    </div>
-    <span class="fsep" aria-hidden="true"></span>
-    <div class="fgroup" role="group">
-      <button type="button" class="pill is-active" data-group="status" data-value="all" data-i18n="fStAll" aria-pressed="true">All</button>
-      <button type="button" class="pill" data-group="status" data-value="live" data-i18n="fStLive" aria-pressed="false">Live</button>
-      <button type="button" class="pill" data-group="status" data-value="upcoming" data-i18n="fStUpcoming" aria-pressed="false">Upcoming</button>
+    <button type="button" class="gps" id="gpsBtn" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
+      <span id="gpsLabel" data-i18n="nearMe">Near me</span>
+    </button>
+  </div>
+  <div class="hints" id="hints" aria-label="Quick search" data-i18n-aria="hintsAria"></div>
+  <div class="gpsmsg" id="gpsMsg" role="status" hidden></div>
+
+  <div class="listbar">
+    <span class="count" id="count"></span>
+    <div class="status-toggle" id="statusToggle" role="group" aria-label="Status" data-i18n-aria="ariaStatus">
+      <button type="button" class="is-active" data-status="all" aria-pressed="true" data-i18n="fStAll">All</button><span class="ssep" aria-hidden="true">·</span><button type="button" data-status="live" aria-pressed="false" data-i18n="fStLive">Live</button><span class="ssep" aria-hidden="true">·</span><button type="button" data-status="upcoming" aria-pressed="false" data-i18n="fStUpcoming">Upcoming</button>
     </div>
   </div>
-
-  <div class="listbar"><span class="count" id="count"></span></div>
 
   <main id="grid" class="grid" aria-live="polite"></main>
 
@@ -300,7 +372,6 @@
   </footer>
 
 </div>
-
 <script>
 /* ============================================================
    SEOUL DROP RADAR — single-file static page (no build step)
@@ -321,6 +392,7 @@ const LANG_KEY   = "seoulRadarLang";
 const LANGS      = ["en", "jp", "cn", "kr"];
 const HTML_LANG  = { en: "en", jp: "ja", cn: "zh-CN", kr: "ko" };
 const SUFFIX     = { en: "En", jp: "Ja", cn: "Zh", kr: "Kr" };
+const GPS_TIMEOUT_MS = 12000;
 
 /* ---------- 3) UI strings ---------- */
 const UI = {
@@ -329,9 +401,8 @@ const UI = {
     title: "Seoul Drop Radar",
     subtitle: "Pop-ups, beauty drops and season sales across Seoul — Seongsu, The Hyundai, Hongdae and beyond.",
     updated: "Updated 2026.12.27",
-    statLive: "Live Now", statEnding: "Ending Soon", statEndingSub: "≤7d", statPopup: "Pop-ups", statSale: "Sales & Deals",
     fCatAll: "All", fCatPopup: "Pop-up", fCatSale: "Beauty & Sale",
-    fDistAll: "All areas", fDistSeongsu: "Seongsu", fDistHyundai: "The Hyundai", fDistHongdae: "Hongdae", fDistMyeongdong: "Myeongdong+",
+    fDistSeongsu: "Seongsu", fDistHyundai: "The Hyundai", fDistHongdae: "Hongdae", fDistMyeongdong: "Myeongdong+", fDistOther: "Seoul",
     fStAll: "All", fStLive: "Live", fStUpcoming: "Upcoming",
     tagPopup: "Pop-up", tagSale: "Beauty & Sale",
     stLive: "LIVE", stUpcoming: "UPCOMING", stDday: "LIVE · D-DAY", stEnded: "ENDED",
@@ -341,16 +412,27 @@ const UI = {
     count: function (n) { return n + (n === 1 ? " listing" : " listings"); },
     footerNote: "Dates, hours and entry rules can change — check the official source before you go. Seoul Drop Radar is an independent guide and is not affiliated with any brand.",
     footerToday: "Today Radar ↗",
-    ariaFilters: "Filters"
+    ariaCategories: "Categories", ariaStatus: "Status", ariaFilters: "Filters",
+    searchPlaceholder: "Search area, station, or brand...",
+    searchAria: "Search area, station, or brand",
+    clearAria: "Clear search",
+    hintsAria: "Quick search",
+    hints: ["Seongsu", "The Hyundai", "Hongdae", "Myeongdong"],
+    nearMe: "Near me",
+    locating: "Locating...",
+    gpsDenied: "Location access is off. Allow location in your browser to sort by distance.",
+    gpsUnsupported: "This browser can't share your location. Try searching for an area instead.",
+    gpsError: "Couldn't get your location right now. Try again in a moment.",
+    scopeNationwide: "Nationwide",
+    scopeCitywide: "Citywide"
   },
   kr: {
     docTitle: "서울 드롭 레이더 · 팝업·뷰티 세일",
     title: "서울 드롭 레이더",
     subtitle: "성수·더현대·홍대·명동의 팝업스토어와 뷰티·세일을 한눈에 정리했어요.",
     updated: "업데이트 2026.12.27",
-    statLive: "진행 중", statEnding: "마감 임박", statEndingSub: "≤7일", statPopup: "팝업", statSale: "뷰티·세일",
     fCatAll: "전체", fCatPopup: "팝업", fCatSale: "뷰티·세일",
-    fDistAll: "전 지역", fDistSeongsu: "성수", fDistHyundai: "더현대", fDistHongdae: "홍대", fDistMyeongdong: "명동+",
+    fDistSeongsu: "성수", fDistHyundai: "더현대", fDistHongdae: "홍대", fDistMyeongdong: "명동+", fDistOther: "서울",
     fStAll: "전체", fStLive: "진행 중", fStUpcoming: "예정",
     tagPopup: "팝업", tagSale: "뷰티·세일",
     stLive: "진행 중", stUpcoming: "예정", stDday: "진행 중 · 오늘 마감", stEnded: "종료",
@@ -360,16 +442,27 @@ const UI = {
     count: function (n) { return n + "곳"; },
     footerNote: "일정·운영시간·입장 방식은 바뀔 수 있으니 방문 전 공식 안내를 확인하세요. 서울 드롭 레이더는 독립 정보 가이드로, 어떤 브랜드와도 무관합니다.",
     footerToday: "Today Radar ↗",
-    ariaFilters: "필터"
+    ariaCategories: "카테고리", ariaStatus: "상태", ariaFilters: "필터",
+    searchPlaceholder: "지역·역·브랜드 검색",
+    searchAria: "지역, 역, 브랜드 검색",
+    clearAria: "검색어 지우기",
+    hintsAria: "빠른 검색",
+    hints: ["성수", "더현대", "홍대", "명동"],
+    nearMe: "내 주변",
+    locating: "위치 찾는 중...",
+    gpsDenied: "위치 권한이 꺼져 있어요. 브라우저에서 위치를 허용하면 가까운 순으로 정렬해요.",
+    gpsUnsupported: "이 브라우저에서는 위치를 받을 수 없어요. 대신 지역으로 검색해 보세요.",
+    gpsError: "지금은 위치를 가져오지 못했어요. 잠시 후 다시 눌러 주세요.",
+    scopeNationwide: "전국",
+    scopeCitywide: "시내 전역"
   },
   jp: {
     docTitle: "ソウル ドロップ レーダー · ポップアップ＆セール",
     title: "ソウル ドロップ レーダー",
     subtitle: "ソンス・ザ・ヒョンデ・ホンデ・明洞のポップアップとビューティーセールを一枚に。",
     updated: "更新 2026.12.27",
-    statLive: "開催中", statEnding: "終了間近", statEndingSub: "≤7日", statPopup: "ポップアップ", statSale: "セール",
     fCatAll: "すべて", fCatPopup: "ポップアップ", fCatSale: "ビューティー・セール",
-    fDistAll: "すべてのエリア", fDistSeongsu: "ソンス", fDistHyundai: "ザ・ヒョンデ", fDistHongdae: "ホンデ", fDistMyeongdong: "明洞＋",
+    fDistSeongsu: "ソンス", fDistHyundai: "ザ・ヒョンデ", fDistHongdae: "ホンデ", fDistMyeongdong: "明洞＋", fDistOther: "ソウル",
     fStAll: "すべて", fStLive: "開催中", fStUpcoming: "開催予定",
     tagPopup: "ポップアップ", tagSale: "ビューティー・セール",
     stLive: "開催中", stUpcoming: "開催予定", stDday: "開催中 · 本日最終日", stEnded: "終了",
@@ -379,16 +472,27 @@ const UI = {
     count: function (n) { return n + "件"; },
     footerNote: "日程・営業時間・入場方法は変更されることがあります。お出かけ前に公式情報をご確認ください。Seoul Drop Radarは独立した情報ガイドであり、各ブランドとは関係ありません。",
     footerToday: "Today Radar ↗",
-    ariaFilters: "フィルター"
+    ariaCategories: "カテゴリー", ariaStatus: "ステータス", ariaFilters: "フィルター",
+    searchPlaceholder: "エリア・駅・ブランドで検索",
+    searchAria: "エリア、駅、ブランドで検索",
+    clearAria: "検索をクリア",
+    hintsAria: "クイック検索",
+    hints: ["ソンス", "ザ・ヒョンデ", "ホンデ", "明洞"],
+    nearMe: "現在地",
+    locating: "取得中...",
+    gpsDenied: "位置情報がオフです。ブラウザで位置情報を許可すると近い順に並びます。",
+    gpsUnsupported: "このブラウザでは位置情報を取得できません。エリア検索をお試しください。",
+    gpsError: "現在地を取得できませんでした。少し時間をおいて再度お試しください。",
+    scopeNationwide: "全国",
+    scopeCitywide: "市内全域"
   },
   cn: {
     docTitle: "首尔快闪雷达 · 快闪店与美妆优惠",
     title: "首尔快闪雷达",
     subtitle: "圣水、The Hyundai、弘大、明洞的快闪店与美妆优惠，一页看清。",
     updated: "更新于 2026.12.27",
-    statLive: "进行中", statEnding: "即将结束", statEndingSub: "≤7天", statPopup: "快闪", statSale: "优惠",
     fCatAll: "全部", fCatPopup: "快闪", fCatSale: "美妆·优惠",
-    fDistAll: "全部地区", fDistSeongsu: "圣水", fDistHyundai: "The Hyundai", fDistHongdae: "弘大", fDistMyeongdong: "明洞+",
+    fDistSeongsu: "圣水", fDistHyundai: "The Hyundai", fDistHongdae: "弘大", fDistMyeongdong: "明洞+", fDistOther: "首尔",
     fStAll: "全部", fStLive: "进行中", fStUpcoming: "即将开始",
     tagPopup: "快闪", tagSale: "美妆·优惠",
     stLive: "进行中", stUpcoming: "即将开始", stDday: "进行中 · 今日结束", stEnded: "已结束",
@@ -398,7 +502,19 @@ const UI = {
     count: function (n) { return n + " 条"; },
     footerNote: "日期、营业时间和入场方式可能有变，出行前请以官方信息为准。Seoul Drop Radar 是独立资讯指南，与任何品牌无关。",
     footerToday: "Today Radar ↗",
-    ariaFilters: "筛选"
+    ariaCategories: "分类", ariaStatus: "状态", ariaFilters: "筛选",
+    searchPlaceholder: "搜索地区、车站或品牌…",
+    searchAria: "搜索地区、车站或品牌",
+    clearAria: "清除搜索",
+    hintsAria: "快速搜索",
+    hints: ["圣水", "The Hyundai", "弘大", "明洞"],
+    nearMe: "附近",
+    locating: "定位中...",
+    gpsDenied: "位置权限未开启。在浏览器中允许定位后，将按距离排序。",
+    gpsUnsupported: "此浏览器无法获取位置。请试试搜索地区。",
+    gpsError: "暂时无法获取您的位置，请稍后重试。",
+    scopeNationwide: "全国",
+    scopeCitywide: "首尔全城"
   }
 };
 
@@ -406,6 +522,14 @@ const UI = {
 const ITEMS = [
   {
     id: "disney-starlight-village",
+    image: "https://spotts.kr/media/event/events/popup-2026-disney-starlight-village-seongsu/poster.jpg",
+    tone: "warm",
+    brandEn: "Disney",
+    brandKr: "디즈니",
+    brandJa: "ディズニー",
+    brandZh: "迪士尼",
+    lat: 37.5424785,
+    lng: 127.0587844,
     category: "popup", district: "seongsu",
     startDate: "2026-12-08", endDate: "2027-01-31", entryType: "walk-in",
     titleEn: "Disney Starlight Village", titleKr: "디즈니 스타라이트 빌리지 팝업", titleJa: "ディズニー スターライト ビレッジ", titleZh: "迪士尼星光小镇",
@@ -421,6 +545,15 @@ const ITEMS = [
   },
   {
     id: "stranger-things-seoul",
+    image: "https://place.reopt.ai/media/events/winter-2026/stranger-things-10th-anniversary-popup-seongsu-2026-1.jpg",
+    tone: "terracotta",
+    brandEn: "Netflix",
+    brandKr: "넷플릭스",
+    brandJa: "Netflix",
+    brandZh: "Netflix",
+    lat: 37.5442968,
+    lng: 127.0520054,
+    imgPos: "50% 12%",
     category: "popup", district: "seongsu",
     startDate: "2026-12-04", endDate: "2027-02-01", entryType: "walk-in",
     titleEn: "Stranger Things 10th Anniversary Official Pop-up", titleKr: "기묘한 이야기 10주년 공식 팝업", titleJa: "ストレンジャー・シングス 10周年 公式ポップアップ", titleZh: "《怪奇物语》10 周年官方快闪店",
@@ -436,6 +569,14 @@ const ITEMS = [
   },
   {
     id: "luvfume-the-gift-hotel",
+    image: "https://ecimg.cafe24img.com/pg2721b75143180072/luvfume/%EB%94%94%EC%9E%90%EC%9D%B8_%ED%8C%9D%EC%97%85/LUVFUME_GIFT_HOTEL_CAFE24_R2/cafe24/web/upload/luvfume-gift-hotel/assets/gift-open.jpg",
+    tone: "sage",
+    brandEn: "LUVFUME",
+    brandKr: "러퓸",
+    brandJa: "LUVFUME",
+    brandZh: "LUVFUME",
+    lat: 37.5431271,
+    lng: 127.0535055,
     category: "popup", district: "seongsu",
     startDate: "2026-12-18", endDate: "2027-01-10", entryType: "walk-in",
     titleEn: "LUVFUME The Gift Hotel", titleKr: "러퓸 팝업스토어 THE GIFT HOTEL", titleJa: "LUVFUME ポップアップ「THE GIFT HOTEL」", titleZh: "LUVFUME「The Gift Hotel」快闪店",
@@ -451,6 +592,14 @@ const ITEMS = [
   },
   {
     id: "chiikawa-clinic",
+    image: "https://cdn.popcondplay.com/booking_goods/20261201103047_6b0e2347d5001.jpg",
+    tone: "sage",
+    brandEn: "Chiikawa",
+    brandKr: "치이카와",
+    brandJa: "ちいかわ",
+    brandZh: "吉伊卡哇",
+    lat: 37.52605,
+    lng: 126.928296,
     category: "popup", district: "hyundai",
     startDate: "2026-11-27", endDate: "2027-01-10", entryType: "reservation",
     titleEn: "Chiikawa Clinic Pop-up", titleKr: "치이카와 클리닉 팝업스토어", titleJa: "ちいかわ クリニック ポップアップ", titleZh: "吉伊卡哇诊所快闪店",
@@ -466,6 +615,15 @@ const ITEMS = [
   },
   {
     id: "ganadi-post-office",
+    image: "https://cdn.popga.co.kr/spot/18277/main/b8f0c162-d8bb-4685-bf06-8b9533a757d4_1794968740660_thumbnail_MAIN_W480.webp",
+    tone: "terracotta",
+    brandEn: "Ganadi",
+    brandKr: "가나디",
+    brandJa: "ガナディ",
+    brandZh: "Ganadi",
+    lat: 37.52605,
+    lng: 126.928296,
+    imgPos: "50% 35%",
     category: "popup", district: "hyundai",
     startDate: "2026-12-15", endDate: "2026-12-31", entryType: "walk-in",
     titleEn: "Ganadi Post Office", titleKr: "가나디 우체국 팝업스토어", titleJa: "ガナディ郵便局 ポップアップ", titleZh: "Ganadi 邮局快闪店",
@@ -481,6 +639,14 @@ const ITEMS = [
   },
   {
     id: "bt21-love-house",
+    image: "https://linefriendssquare.com/cdn/shop/articles/thumb_e7d70894-795f-413f-a58f-ee59b6011f66.jpg?v=1796889489",
+    tone: "warm",
+    brandEn: "BT21",
+    brandKr: "BT21",
+    brandJa: "BT21",
+    brandZh: "BT21",
+    lat: 37.5555491,
+    lng: 126.9216216,
     category: "popup", district: "hongdae",
     startDate: "2026-12-16", endDate: "2027-01-12", entryType: "walk-in",
     titleEn: "BT21 10th Anniversary: LOVE HOUSE", titleKr: "BT21 10주년 팝업 LOVE HOUSE", titleJa: "BT21 10周年ポップアップ「LOVE HOUSE」", titleZh: "BT21 十周年快闪店「LOVE HOUSE」",
@@ -496,6 +662,15 @@ const ITEMS = [
   },
   {
     id: "top-toy-lotte-world-mall",
+    image: "https://infoapp.lotteshopping.com/content/news/202612/SNM00000000000579636/20261208092138889_2.jpeg",
+    tone: "sage",
+    brandEn: "TOP TOY",
+    brandKr: "탑토이",
+    brandJa: "TOP TOY",
+    brandZh: "TOP TOY",
+    lat: 37.5136792,
+    lng: 127.1042087,
+    imgPos: "50% 70%",
     category: "popup", district: "myeongdong",
     startDate: "2026-12-18", endDate: "2027-01-03", entryType: "walk-in",
     titleEn: "TOP TOY Korea's First Official Pop-up", titleKr: "탑토이(TOP TOY) 국내 첫 팝업", titleJa: "TOP TOY 韓国初の公式ポップアップ", titleZh: "TOP TOY 韩国首个官方快闪店",
@@ -511,6 +686,15 @@ const ITEMS = [
   },
   {
     id: "skzoo-winter-village",
+    image: "https://framerusercontent.com/images/gGRaUXReOTWFEBnjxSVTffkKPpc.webp",
+    tone: "terracotta",
+    brandEn: "Stray Kids",
+    brandKr: "스트레이 키즈",
+    brandJa: "Stray Kids",
+    brandZh: "Stray Kids",
+    lat: 37.53721,
+    lng: 126.998365,
+    imgPos: "50% 50%",
     category: "popup", district: "myeongdong",
     startDate: "2026-12-17", endDate: "2027-01-03", entryType: "reservation",
     titleEn: "SKZ × SKZOO: RUN IT & STAY in Winter Village", titleKr: "SKZ × SKZOO 윈터 빌리지 (RUN IT & STAY)", titleJa: "SKZ × SKZOO「RUN IT & STAY in Winter Village」", titleZh: "SKZ × SKZOO「RUN IT & STAY」冬日村庄",
@@ -526,6 +710,14 @@ const ITEMS = [
   },
   {
     id: "capcom-store-seoul",
+    image: "https://game.donga.com/media/__sized__/images/2026/12/7/f4c6247f34414dc8-thumbnail-960x540-70.jpg",
+    tone: "warm",
+    brandEn: "CAPCOM",
+    brandKr: "캡콤",
+    brandJa: "カプコン",
+    brandZh: "卡普空",
+    lat: 37.52939,
+    lng: 126.9650925,
     category: "popup", district: "myeongdong",
     startDate: "2026-12-28", endDate: "2027-01-10", entryType: "walk-in",
     titleEn: "CAPCOM STORE SEOUL", titleKr: "캡콤 스토어 서울 (CAPCOM STORE SEOUL)", titleJa: "CAPCOM STORE SEOUL（カプコン ストア ソウル）", titleZh: "CAPCOM STORE SEOUL（卡普空官方快闪店）",
@@ -541,6 +733,15 @@ const ITEMS = [
   },
   {
     id: "kangol-myeongdong",
+    image: "https://tnnews.co.kr/wp-content/uploads/2026/12/FOURLAB-%E2%80%98%ED%8F%AC%EB%9E%A9-%EC%84%9C%EC%9A%B8-%EC%BA%89%EA%B3%A8-%ED%8C%9D%EC%97%85-%EC%98%A4%ED%94%88-1.jpg",
+    tone: "sage",
+    brandEn: "KANGOL",
+    brandKr: "캉골",
+    brandJa: "KANGOL",
+    brandZh: "KANGOL",
+    lat: 37.5619239,
+    lng: 126.9852343,
+    imgPos: "50% 40%",
     category: "popup", district: "myeongdong",
     startDate: "2026-12-15", endDate: "2027-01-05", entryType: "walk-in",
     titleEn: "KANGOL Pop-up at FOURLAB Seoul Myeongdong", titleKr: "캉골 팝업스토어 @ 포랩 서울 명동", titleJa: "KANGOL ポップアップ @ FOURLAB SEOUL 明洞", titleZh: "KANGOL 快闪店 @ FOURLAB SEOUL 明洞",
@@ -556,6 +757,18 @@ const ITEMS = [
   },
   {
     id: "oliveyoung-harry-potter",
+    image: "https://d10yximrhdxai4.cloudfront.net/news/a998ea49edde44db94d606efe23b2f1b.jpg",
+    tone: "terracotta",
+    brandEn: "Olive Young × Harry Potter",
+    brandKr: "올리브영 × 해리포터",
+    brandJa: "オリーブヤング × ハリー・ポッター",
+    brandZh: "Olive Young × 哈利·波特",
+    dealEn: "Limited collab · 230 products",
+    dealKr: "한정 컬래버 · 230종",
+    dealJa: "限定コラボ・230商品",
+    dealZh: "限定联名 · 230款",
+    lat: 37.5441151,
+    lng: 127.054556,
     category: "sale", district: "seongsu",
     startDate: "2026-12-31", endDate: "2027-01-31", entryType: "online-offline",
     titleEn: "Olive Young × Harry Potter: A Magical New Year", titleKr: "올리브영 × 해리포터: 새로운 해, 마법 같은 초대", titleJa: "オリーブヤング × ハリー・ポッター「新しい年、魔法のような招待」", titleZh: "Olive Young × 哈利·波特「新年，魔法之约」",
@@ -571,6 +784,20 @@ const ITEMS = [
   },
   {
     id: "korea-grand-sale-2027",
+    image: "https://image.fnnews.com/resource/media/image/2026/12/23/202612230305483892_e.png",
+    tone: "warm",
+    brandEn: "Korea Grand Sale",
+    brandKr: "코리아그랜드세일",
+    brandJa: "コリア・グランド・セール",
+    brandZh: "韩国购物季",
+    dealEn: "Up to 97% off airfare · 350K coupons",
+    dealKr: "항공권 최대 97% 할인 · 할인권 35만 장",
+    dealJa: "航空券 最大97%OFF・クーポン35万枚",
+    dealZh: "机票最高97%折扣 · 35万张优惠券",
+    lat: null,
+    lng: null,
+    scope: "nationwide",
+    imgPos: "50% 10%",
     category: "sale", district: "other",
     startDate: "2026-12-23", endDate: "2027-02-13", entryType: "online-offline",
     titleEn: "Korea Grand Sale 2027", titleKr: "2027 코리아그랜드세일", titleJa: "KOREA GRAND SALE 2027（コリア・グランド・セール）", titleZh: "2027 韩国购物季 Korea Grand Sale",
@@ -586,6 +813,20 @@ const ITEMS = [
   },
   {
     id: "oliveyoung-awards-sale",
+    image: "https://d10yximrhdxai4.cloudfront.net/editor/news-contents/71f83cb94e1d4d189399123b3e64d890.jpg",
+    tone: "sage",
+    brandEn: "Olive Young",
+    brandKr: "올리브영",
+    brandJa: "オリーブヤング",
+    brandZh: "Olive Young",
+    dealEn: "Awards limited sets · 158 winners",
+    dealKr: "어워즈 한정기획 · 수상 158종",
+    dealJa: "アワード限定企画・受賞158商品",
+    dealZh: "年度大赏限定套装 · 158款获奖",
+    lat: null,
+    lng: null,
+    scope: "citywide",
+    imgPos: "50% 58%",
     category: "sale", district: "other",
     startDate: "2026-12-06", endDate: "2026-12-30", entryType: "online-offline",
     titleEn: "2026 Olive Young Awards Year-End Sale", titleKr: "2026 올리브영 어워즈 연말 세일", titleJa: "2026 オリーブヤング アワード 年末セール", titleZh: "2026 Olive Young 年度大赏年末特惠",
@@ -601,6 +842,18 @@ const ITEMS = [
   },
   {
     id: "musinsa-winter-season-off",
+    image: "https://image.msscdn.net/thumbnails/ocmp/contents/content/file_1798100990877_d5b21158b20f.jpg",
+    tone: "terracotta",
+    brandEn: "Musinsa",
+    brandKr: "무신사",
+    brandJa: "MUSINSA",
+    brandZh: "Musinsa",
+    dealEn: "Up to 78% off · coupons up to 14%",
+    dealKr: "최대 78% 할인 · 쿠폰 최대 14%",
+    dealJa: "最大78%OFF・クーポン最大14%",
+    dealZh: "最高78%折扣 · 优惠券最高14%",
+    lat: 37.5403063,
+    lng: 127.0559103,
     category: "sale", district: "seongsu",
     startDate: "2026-12-24", endDate: "2027-01-10", entryType: "online-offline",
     titleEn: "Musinsa 26 Winter Season-Off", titleKr: "무신사 26 겨울 시즌오프", titleJa: "MUSINSA 26 ウィンター シーズンオフ", titleZh: "Musinsa 26 冬季季末折扣",
@@ -616,6 +869,18 @@ const ITEMS = [
   },
   {
     id: "shinsegae-holiday-market",
+    image: "https://images.shinsegaegroupnewsroom.com/wp-content/uploads/2026/12/NR_Press_List-36.png",
+    tone: "warm",
+    brandEn: "Shinsegae",
+    brandKr: "신세계백화점",
+    brandJa: "新世界百貨店",
+    brandZh: "新世界百货",
+    dealEn: "Holiday gift market",
+    dealKr: "홀리데이 선물 마켓",
+    dealJa: "ホリデーギフトマーケット",
+    dealZh: "假日礼物市集",
+    lat: 37.5609223,
+    lng: 126.9811389,
     category: "sale", district: "myeongdong",
     startDate: "2026-11-24", endDate: "2026-12-31", entryType: "walk-in",
     titleEn: "Shinsegae Holiday Market (Main Branch)", titleKr: "신세계 홀리데이 마켓 (본점)", titleJa: "新世界 ホリデーマーケット（本店）", titleZh: "新世界百货 假日市集（本店）",
@@ -674,11 +939,60 @@ function statusBadge(st, L) {
   if (st.days === 0) return { cls: "live", text: L.stDday };
   return { cls: "live", text: L.stLive + " · D-" + st.days };
 }
+function haversine(lat1, lon1, lat2, lon2) {
+  var R = 6371; // km
+  var toRad = Math.PI / 180;
+  var dLat = (lat2 - lat1) * toRad;
+  var dLon = (lon2 - lon1) * toRad;
+  var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+function fmtKm(d) {
+  var v = Math.max(0.1, Math.round(d * 10) / 10);
+  return v.toFixed(1) + " km";
+}
+
+/* Search runs across all 4 languages no matter which one is on screen. */
+const DISTRICT_ALIASES = {
+  seongsu: "seongsu seongsu-dong 성수 성수동 ソンス 圣水",
+  hyundai: "the hyundai hyundai 더현대 더현대서울 여의도 yeouido 汝矣岛 ヨイド ザ・ヒョンデ",
+  hongdae: "hongdae hongik 홍대 홍대입구 ホンデ 弘大",
+  myeongdong: "myeongdong 명동 明洞 ミョンドン jamsil 잠실 蚕室 チャムシル hannam 한남 漢南 ハンナム yongsan 용산 龍山 ヨンサン",
+  other: "nationwide citywide 전국 시내전역 全国 全市 seoul 서울 ソウル 首尔"
+};
+function buildHaystack(it) {
+  var parts = [it.id, it.category, it.district, it.brandEn, it.brandKr, it.brandJa, it.brandZh, it.dealEn, it.dealKr, it.dealJa, it.dealZh, DISTRICT_ALIASES[it.district] || ""];
+  ["title", "summary", "venue", "subway", "hours"].forEach(function (k) {
+    parts.push(it[k + "En"], it[k + "Kr"], it[k + "Ja"], it[k + "Zh"]);
+  });
+  return parts.filter(Boolean).join(" ").toLowerCase();
+}
+var HAYSTACK = {};
+ITEMS.forEach(function (it) { HAYSTACK[it.id] = buildHaystack(it); });
+
+function matchesQuery(it, q) {
+  var query = String(q || "").trim().toLowerCase();
+  if (!query) return true;
+  var toks = query.split(/\s+/).filter(Boolean);
+  var h = HAYSTACK[it.id] || "";
+  for (var i = 0; i < toks.length; i++) {
+    if (h.indexOf(toks[i]) === -1) return false;
+  }
+  return true;
+}
 
 /* ---------- 6) State + rendering ---------- */
-var filterState = { lang: "en", category: "all", district: "all", status: "all" };
+var filterState = { lang: "en", category: "all", status: "all", query: "" };
+var gpsState = { active: false, status: "idle", lat: null, lng: null };
+const DIST_KEY = { seongsu: "Seongsu", hyundai: "Hyundai", hongdae: "Hongdae", myeongdong: "Myeongdong", other: "Other" };
 
-function cardHTML(item, L) {
+function districtLabelOf(item, L) {
+  if (item.district === "other") return item.scope === "nationwide" ? L.scopeNationwide : L.scopeCitywide;
+  return L["fDist" + (DIST_KEY[item.district] || "Other")] || "";
+}
+
+function cardHTML(item, L, dist) {
   var st = getState(item);
   var badge = statusBadge(st, L);
   var sfx = SUFFIX[filterState.lang];
@@ -686,57 +1000,85 @@ function cardHTML(item, L) {
   var catLabel = item.category === "popup" ? L.tagPopup : L.tagSale;
   var hours = item["hours" + sfx] || "";
   var liveDot = badge.cls === "live" ? '<i class="dot"></i>' : "";
+  var brand = item["brand" + sfx] || item.brandEn || "";
+  var deal = item["deal" + sfx] || "";
+  var isSale = item.category === "sale";
+  var title = item["title" + sfx];
+  var distTag = "";
+  if (gpsState.active) {
+    if (dist != null) distTag = '<span class="tag tag-dist">' + esc(fmtKm(dist)) + '</span>';
+    else distTag = '<span class="tag tag-dist is-scope">' + esc(item.scope === "nationwide" ? L.scopeNationwide : L.scopeCitywide) + '</span>';
+  }
+  var brandline = '<p class="brandline' + (isSale ? ' is-sale' : '') + '">' +
+    '<span class="brand">' + esc(brand) + '</span>' +
+    (deal ? ' <span class="bsep" aria-hidden="true">·</span> <span class="offer">' + esc(deal) + '</span>' : '') +
+    '</p>';
+  var imgAttrs = ' loading="lazy" decoding="async" referrerpolicy="no-referrer"' +
+    (item.imgPos ? ' style="object-position:' + esc(item.imgPos) + '"' : '') +
+    ' onerror="this.parentNode.classList.add(\'is-broken\');this.remove()"';
   return [
     '<article class="card" data-id="' + esc(item.id) + '">',
-    '  <div class="tags">',
-    '    <span class="tag tag-cat">' + esc(catLabel) + '</span>',
-    '    <span class="tag tag-status is-' + badge.cls + '">' + liveDot + esc(badge.text) + '</span>',
+    '  <div class="media tone-' + esc(item.tone || "warm") + '">',
+    '    <div class="media-fallback" aria-hidden="true"><span class="mf-kicker">' + esc(districtLabelOf(item, L) + " · " + catLabel) + '</span><span class="mf-brand">' + esc(brand) + '</span></div>',
+    item.image ? '    <img src="' + esc(item.image) + '" alt="' + esc(title) + '"' + imgAttrs + '>' : '',
     '  </div>',
-    '  <h3 class="title">' + esc(item["title" + sfx]) + '</h3>',
-    '  <p class="summary">' + esc(item["summary" + sfx]) + '</p>',
-    '  <div class="facts">',
-    '    <p class="fv">' + esc(item["venue" + sfx]) + '</p>',
-    '    <p class="fs">' + esc(item["subway" + sfx]) + '</p>',
-    '    <p class="fw"><span>' + esc(fmtRange(item, filterState.lang)) + '</span><span class="dsep" aria-hidden="true">·</span><span class="entry">' + esc(entry) + '</span></p>',
-    hours ? '    <p class="fh">' + esc(hours) + '</p>' : '',
-    '  </div>',
-    '  <div class="actions">',
-    '    <a class="act primary" href="' + esc(item.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(L.actInfo) + '</a>',
-    '    <a class="act" href="' + esc(item.mapUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(L.actMap) + '</a>',
+    '  <div class="card-body">',
+    '    <div class="tags">',
+    '      <span class="tag tag-cat">' + esc(catLabel) + '</span>',
+    '      <span class="tag tag-status is-' + badge.cls + '">' + liveDot + esc(badge.text) + '</span>',
+    distTag ? '      ' + distTag : '',
+    '    </div>',
+    '    ' + brandline,
+    '    <h3 class="title">' + esc(title) + '</h3>',
+    '    <p class="summary" title="' + esc(item["summary" + sfx]) + '">' + esc(item["summary" + sfx]) + '</p>',
+    '    <div class="facts">',
+    '      <p class="fv">' + esc(item["venue" + sfx]) + '</p>',
+    '      <p class="fs">' + esc(item["subway" + sfx]) + '</p>',
+    '      <p class="fw"><span>' + esc(fmtRange(item, filterState.lang)) + '</span><span class="dsep" aria-hidden="true">·</span><span class="entry">' + esc(entry) + '</span></p>',
+    hours ? '      <p class="fh">' + esc(hours) + '</p>' : '',
+    '    </div>',
+    '    <div class="actions">',
+    '      <a class="act primary" href="' + esc(item.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(L.actInfo) + '</a>',
+    '      <a class="act" href="' + esc(item.mapUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(L.actMap) + '</a>',
+    '    </div>',
     '  </div>',
     '</article>'
-  ].join("\n");
-}
-
-function matchDistrict(item, district) {
-  if (district === "all") return true;
-  if (district === "myeongdong") return item.district === "myeongdong" || item.district === "other";
-  return item.district === district;
+  ].filter(function (line) { return line !== ""; }).join("\n");
 }
 
 function render() {
   var L = UI[filterState.lang];
-  var all = ITEMS.map(function (it) { return { it: it, st: getState(it) }; });
+  var all = ITEMS.map(function (it) {
+    var dist = (gpsState.active && it.lat != null && it.lng != null)
+      ? haversine(gpsState.lat, gpsState.lng, it.lat, it.lng) : null;
+    return { it: it, st: getState(it), dist: dist };
+  });
 
-  // Stat strip — always computed from the full ITEMS array
-  var liveCount = all.filter(function (x) { return x.st.state === "live"; }).length;
-  var endingCount = all.filter(function (x) { return x.st.state === "live" && x.st.days <= 7; }).length;
+  // Category counts — always computed from the full ITEMS array
   var popupCount = ITEMS.filter(function (x) { return x.category === "popup"; }).length;
   var saleCount = ITEMS.filter(function (x) { return x.category === "sale"; }).length;
-  document.getElementById("statLive").textContent = liveCount;
-  document.getElementById("statEnding").textContent = endingCount;
-  document.getElementById("statPopup").textContent = popupCount;
-  document.getElementById("statSale").textContent = saleCount;
+  document.getElementById("catCountAll").textContent = ITEMS.length;
+  document.getElementById("catCountPopup").textContent = popupCount;
+  document.getElementById("catCountSale").textContent = saleCount;
 
-  // Filter + sort: live first (ending soonest first), then upcoming (opening soonest first)
+  // Filter
   var list = all.filter(function (x) {
     if (x.st.state === "ended") return false;
     if (filterState.category !== "all" && x.it.category !== filterState.category) return false;
-    if (!matchDistrict(x.it, filterState.district)) return false;
     if (filterState.status === "live" && x.st.state !== "live") return false;
     if (filterState.status === "upcoming" && x.st.state !== "upcoming") return false;
+    if (!matchesQuery(x.it, filterState.query)) return false;
     return true;
-  }).sort(function (a, b) {
+  });
+
+  // Sort: GPS on → nearest pinned first, citywide/nationwide after; otherwise live first, ending soonest
+  list.sort(function (a, b) {
+    if (gpsState.active) {
+      var ad = a.dist, bd = b.dist;
+      if (ad != null && bd != null) { if (ad !== bd) return ad - bd; }
+      else if (ad != null) return -1;
+      else if (bd != null) return 1;
+    }
     if (a.st.state !== b.st.state) return a.st.state === "live" ? -1 : 1;
     var ka = a.st.state === "live" ? a.it.endDate : a.it.startDate;
     var kb = b.st.state === "live" ? b.it.endDate : b.it.startDate;
@@ -748,15 +1090,60 @@ function render() {
   });
 
   var grid = document.getElementById("grid");
-  grid.innerHTML = list.map(function (x) { return cardHTML(x.it, L); }).join("\n");
+  grid.innerHTML = list.map(function (x) { return cardHTML(x.it, L, x.dist); }).join("\n");
   document.getElementById("empty").hidden = list.length > 0;
   document.getElementById("count").textContent = L.count(list.length);
 
-  var pills = document.querySelectorAll(".pill[data-group]");
-  Array.prototype.forEach.call(pills, function (p) {
-    var on = filterState[p.getAttribute("data-group")] === p.getAttribute("data-value");
-    p.classList.toggle("is-active", on);
-    p.setAttribute("aria-pressed", on ? "true" : "false");
+  var cats = document.querySelectorAll(".cat");
+  Array.prototype.forEach.call(cats, function (c) {
+    var on = c.getAttribute("data-cat") === filterState.category;
+    c.classList.toggle("is-active", on);
+    c.setAttribute("aria-selected", on ? "true" : "false");
+  });
+
+  var stBtns = document.querySelectorAll("#statusToggle button");
+  Array.prototype.forEach.call(stBtns, function (b) {
+    var on = b.getAttribute("data-status") === filterState.status;
+    b.classList.toggle("is-active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+
+  document.getElementById("clearSearch").hidden = filterState.query.length === 0;
+
+  var gb = document.getElementById("gpsBtn");
+  gb.classList.toggle("is-active", gpsState.active);
+  gb.classList.toggle("is-locating", gpsState.status === "locating");
+  gb.setAttribute("aria-pressed", gpsState.active ? "true" : "false");
+  gb.disabled = gpsState.status === "locating";
+  document.getElementById("gpsLabel").textContent = gpsState.status === "locating" ? L.locating : L.nearMe;
+
+  var msgEl = document.getElementById("gpsMsg");
+  if (gpsState.status === "denied" || gpsState.status === "unsupported" || gpsState.status === "error") {
+    msgEl.hidden = false;
+    msgEl.textContent = gpsState.status === "denied" ? L.gpsDenied : (gpsState.status === "unsupported" ? L.gpsUnsupported : L.gpsError);
+  } else {
+    msgEl.hidden = true;
+    msgEl.textContent = "";
+  }
+}
+
+function buildHints(L) {
+  var box = document.getElementById("hints");
+  box.innerHTML = "";
+  (L.hints || []).forEach(function (q, i) {
+    if (i > 0) {
+      var sep = document.createElement("span");
+      sep.className = "hsep";
+      sep.setAttribute("aria-hidden", "true");
+      sep.textContent = "·";
+      box.appendChild(sep);
+    }
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "hint";
+    b.setAttribute("data-q", q);
+    b.textContent = q;
+    box.appendChild(b);
   });
 }
 
@@ -778,6 +1165,11 @@ function applyLang(lang) {
     var k = el.getAttribute("data-i18n-aria");
     if (typeof L[k] === "string") el.setAttribute("aria-label", L[k]);
   });
+  var phNodes = document.querySelectorAll("[data-i18n-placeholder]");
+  Array.prototype.forEach.call(phNodes, function (el) {
+    var k = el.getAttribute("data-i18n-placeholder");
+    if (typeof L[k] === "string") el.setAttribute("placeholder", L[k]);
+  });
   var btns = document.querySelectorAll(".lang-btn");
   Array.prototype.forEach.call(btns, function (b) {
     var on = b.getAttribute("data-lang") === lang;
@@ -785,6 +1177,7 @@ function applyLang(lang) {
     b.setAttribute("aria-pressed", on ? "true" : "false");
   });
 
+  buildHints(L);
   render();
 }
 
@@ -839,13 +1232,70 @@ function initMonetization() {
 }
 
 /* ---------- 8) Events + boot ---------- */
-document.getElementById("filters").addEventListener("click", function (e) {
-  var pill = e.target.closest ? e.target.closest(".pill") : null;
-  if (!pill) return;
-  var group = pill.getAttribute("data-group");
-  var value = pill.getAttribute("data-value");
-  if (group && value) {
-    filterState[group] = value;
+document.getElementById("cats").addEventListener("click", function (e) {
+  var c = e.target.closest ? e.target.closest(".cat") : null;
+  if (!c) return;
+  filterState.category = c.getAttribute("data-cat") || "all";
+  render();
+});
+
+document.getElementById("statusToggle").addEventListener("click", function (e) {
+  var b = e.target.closest ? e.target.closest("button[data-status]") : null;
+  if (!b) return;
+  filterState.status = b.getAttribute("data-status") || "all";
+  render();
+});
+
+document.getElementById("search").addEventListener("input", function (e) {
+  filterState.query = e.target.value || "";
+  render();
+});
+
+document.getElementById("clearSearch").addEventListener("click", function () {
+  var s = document.getElementById("search");
+  s.value = "";
+  filterState.query = "";
+  render();
+  s.focus();
+});
+
+document.getElementById("hints").addEventListener("click", function (e) {
+  var h = e.target.closest ? e.target.closest(".hint") : null;
+  if (!h) return;
+  var q = h.getAttribute("data-q") || "";
+  var s = document.getElementById("search");
+  s.value = q;
+  filterState.query = q;
+  render();
+});
+
+function resetGps() {
+  gpsState.active = false;
+  gpsState.status = "idle";
+  gpsState.lat = null;
+  gpsState.lng = null;
+}
+
+document.getElementById("gpsBtn").addEventListener("click", function () {
+  if (gpsState.active) { resetGps(); render(); return; }
+  if (gpsState.status === "locating") return;
+  if (!navigator.geolocation) { gpsState.status = "unsupported"; render(); return; }
+  gpsState.status = "locating";
+  render();
+  try {
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      gpsState.lat = pos.coords.latitude;
+      gpsState.lng = pos.coords.longitude;
+      gpsState.active = true;
+      gpsState.status = "active";
+      render();
+    }, function (err) {
+      gpsState.active = false;
+      gpsState.status = (err && err.code === 1) ? "denied" : "error";
+      render();
+    }, { enableHighAccuracy: false, timeout: GPS_TIMEOUT_MS, maximumAge: 300000 });
+  } catch (err) {
+    gpsState.status = "error";
     render();
   }
 });
@@ -861,13 +1311,16 @@ document.querySelector(".lang").addEventListener("click", function (e) {
 
 document.getElementById("resetBtn").addEventListener("click", function () {
   filterState.category = "all";
-  filterState.district = "all";
   filterState.status = "all";
+  filterState.query = "";
+  document.getElementById("search").value = "";
+  resetGps();
   render();
 });
 
 initMonetization();
 applyLang(detectLang());
+
 </script>
 </body>
 </html>
