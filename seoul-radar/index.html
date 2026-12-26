@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Seoul Drop Radar · Pop-ups &amp; Beauty Deals</title>
+<meta name="description" content="A clean, hand-checked radar of Seoul pop-up stores and K-beauty sales — Seongsu, The Hyundai Seoul, Hongdae, Myeongdong and beyond. EN · JP · 中文 · KR." />
+<meta name="theme-color" content="#fafafa" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%2315803d'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --ink: #18181b;
+    --ink-2: #3f3f46;
+    --muted: #71717a;
+    --line: #e4e4e7;
+    --line-soft: #f1f1f3;
+    --accent: #15803d;
+    --accent-soft: #f0fdf4;
+    --accent-line: #c9e7d2;
+    --radius: 16px;
+    --pad: 24px;
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html[data-lang="kr"] body { font-family: 'Inter', 'Noto Sans KR', system-ui, -apple-system, sans-serif; }
+  html[data-lang="jp"] body { font-family: 'Inter', 'Noto Sans JP', system-ui, -apple-system, sans-serif; }
+  html[data-lang="cn"] body { font-family: 'Inter', 'Noto Sans SC', system-ui, -apple-system, sans-serif; }
+  html[data-lang="kr"] .title,
+  html[data-lang="kr"] .summary,
+  html[data-lang="kr"] .sub { word-break: keep-all; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--pad); }
+
+  /* ---------- Top bar + language switch ---------- */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding-top: 22px;
+  }
+  .wordmark {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11.5px; font-weight: 600; letter-spacing: .14em; color: var(--muted);
+    text-transform: uppercase; white-space: nowrap;
+  }
+  .wordmark::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .lang {
+    display: inline-flex; align-items: center; gap: 2px; flex: none;
+    padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  }
+  .lang-btn {
+    border: 0; background: transparent; font: inherit; cursor: pointer;
+    font-size: 12.5px; font-weight: 600; letter-spacing: .02em; line-height: 1;
+    color: #52525b; padding: 6px 10px; min-width: 36px; border-radius: 999px;
+    transition: background .15s ease, color .15s ease;
+  }
+  .lang-btn:hover { color: var(--ink); }
+  .lang-btn.is-active { background: var(--ink); color: #fff; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 44px 0 6px; }
+  .hero h1 {
+    margin: 0 0 12px; font-weight: 700; letter-spacing: -.03em; line-height: 1.08;
+    font-size: clamp(30px, 4.4vw, 44px); color: var(--ink);
+  }
+  .sub { margin: 0; max-width: 620px; font-size: 15.5px; line-height: 1.55; color: var(--muted); }
+  .updated {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin: 16px 0 0; padding: 6px 11px 6px 10px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+    font-size: 12.5px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+
+  /* ---------- Stat strip ---------- */
+  .stats {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 26px 0 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .stat { padding: 15px 0 14px; min-width: 0; }
+  .stat + .stat { padding-left: 20px; border-left: 1px solid var(--line); }
+  .stat-num {
+    font-size: 24px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1;
+    color: var(--ink); font-variant-numeric: tabular-nums;
+  }
+  .stat-label {
+    display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 4px;
+    margin-top: 5px; font-size: 12px; line-height: 1.35; color: var(--muted);
+  }
+  .stat-sub { font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+  /* ---------- Filter bar: ONE scrollable row on every screen ---------- */
+  .filters {
+    display: flex; align-items: center; gap: 6px;
+    margin: 0 calc(var(--pad) * -1) 14px;
+    padding: 2px var(--pad) 4px;
+    overflow-x: auto; white-space: nowrap;
+    scrollbar-width: none; -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .fgroup { display: flex; align-items: center; gap: 6px; flex: none; }
+  .fsep { flex: none; width: 1px; height: 18px; margin: 0 5px; background: var(--line); }
+  .pill {
+    flex: none; height: 34px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface); color: #52525b;
+    font: inherit; font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap;
+    cursor: pointer; transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .pill:hover { border-color: #d4d4d8; color: var(--ink); }
+  .pill.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .pill:focus-visible, .lang-btn:focus-visible, .act:focus-visible, .foot-link:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
+
+  .listbar { display: flex; justify-content: flex-end; margin: 0 0 10px; min-height: 18px; }
+  .count { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* ---------- Card grid ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; align-items: stretch; }
+
+  .card {
+    display: flex; flex-direction: column; min-width: 0;
+    padding: 24px 24px 18px; background: var(--surface);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+  }
+  .card:hover {
+    border-color: #d4d4d8; transform: translateY(-1px);
+    box-shadow: 0 12px 30px -20px rgba(24, 24, 27, .28);
+  }
+  .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 14px; }
+  .tag {
+    display: inline-flex; align-items: center; line-height: 1;
+    padding: 5px 8px; border-radius: 6px; border: 1px solid var(--line);
+    font-size: 10.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+    color: var(--muted); background: var(--surface); white-space: nowrap;
+  }
+  .tag-status.is-live { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); }
+  .tag-status.is-upcoming { color: #52525b; border-color: transparent; background: #f4f4f5; }
+  .dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: currentColor; margin-right: 5px; }
+
+  .card .title {
+    margin: 0 0 8px; font-size: 19px; font-weight: 700; letter-spacing: -.015em; line-height: 1.32; color: var(--ink);
+  }
+  .summary { margin: 0 0 16px; font-size: 14px; line-height: 1.6; color: #52525b; }
+
+  .facts { display: flex; flex-direction: column; gap: 2px; margin: 0 0 16px; }
+  .facts p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+  .facts .fv { font-size: 14px; font-weight: 500; line-height: 1.45; color: var(--ink-2); }
+  .facts .fw {
+    display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px;
+    margin-top: 7px; font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums;
+  }
+  .facts .fw .entry { color: var(--muted); }
+  .facts .fw .dsep { color: var(--muted); }
+  .facts .fh { font-variant-numeric: tabular-nums; }
+
+  .actions {
+    margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line-soft);
+    display: flex; align-items: center; gap: 20px;
+  }
+  .act { font-size: 13px; font-weight: 600; letter-spacing: .01em; text-decoration: none; color: #52525b; }
+  .act:hover { color: var(--ink); }
+  .act.primary { color: var(--accent); }
+  .act.primary:hover { color: #166534; }
+
+  /* ---------- Empty state ---------- */
+  .empty { margin: 4px 0 0; padding: 56px 20px; text-align: center; background: var(--surface); border: 1px dashed #d4d4d8; border-radius: var(--radius); }
+  .empty[hidden] { display: none; }
+  .empty p { margin: 0; font-size: 14px; color: var(--muted); }
+  .empty .pill { margin-top: 14px; }
+
+  /* ---------- Optional affiliate block (renders only when configured) ---------- */
+  .aff { margin: 36px 0 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .aff h2 { margin: 0 0 12px; font-size: 14px; font-weight: 600; }
+  .aff-links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .aff-links a { font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; padding: 8px 14px; border: 1px solid var(--accent-line); border-radius: 999px; background: var(--accent-soft); }
+  .aff-links a:hover { color: #166534; }
+
+  /* ---------- Footer ---------- */
+  .foot {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 28px;
+    margin-top: 56px; padding: 22px 0 40px; border-top: 1px solid var(--line);
+  }
+  .foot-note { margin: 0; max-width: 660px; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+  .foot-link { font-size: 12.5px; font-weight: 600; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+  .foot-link:hover { color: var(--accent); }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 680px) {
+    :root { --pad: 18px; }
+    .topbar { padding-top: 18px; }
+    .hero { padding: 34px 0 4px; }
+    .hero h1 { font-size: 30px; }
+    .sub { font-size: 14.5px; }
+    .stats { margin: 22px 0 16px; }
+    .stat { padding: 13px 0 12px; }
+    .stat + .stat { padding-left: 12px; }
+    .stat-num { font-size: 21px; }
+    .stat-label { font-size: 11.5px; column-gap: 3px; }
+    .stat-sub { font-size: 10.5px; }
+    .grid { grid-template-columns: 1fr; gap: 14px; }
+    .card { padding: 22px 20px 16px; }
+    .card .title { font-size: 18px; }
+    .foot { margin-top: 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <span class="wordmark">Seoul Drop Radar</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang-btn" data-lang="jp" aria-pressed="false">JP</button>
+      <button type="button" class="lang-btn" data-lang="cn" aria-pressed="false">中文</button>
+      <button type="button" class="lang-btn" data-lang="kr" aria-pressed="false">KR</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 data-i18n="title">Seoul Drop Radar</h1>
+    <p class="sub" data-i18n="subtitle">Pop-ups, beauty drops and season sales across Seoul — Seongsu, The Hyundai, Hongdae and beyond.</p>
+    <p class="updated"><span class="pulse" aria-hidden="true"></span><span data-i18n="updated">Updated 2026.12.27</span></p>
+  </section>
+
+  <section class="stats" aria-label="Summary">
+    <div class="stat">
+      <div class="stat-num" id="statLive">0</div>
+      <div class="stat-label"><span data-i18n="statLive">Live Now</span></div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="statEnding">0</div>
+      <div class="stat-label"><span data-i18n="statEnding">Ending Soon</span><span class="stat-sub" data-i18n="statEndingSub">≤7d</span></div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="statPopup">0</div>
+      <div class="stat-label"><span data-i18n="statPopup">Pop-ups</span></div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="statSale">0</div>
+      <div class="stat-label"><span data-i18n="statSale">Sales &amp; Deals</span></div>
+    </div>
+  </section>
+
+  <div class="filters" id="filters" role="toolbar" aria-label="Filters" data-i18n-aria="ariaFilters">
+    <div class="fgroup" role="group">
+      <button type="button" class="pill is-active" data-group="category" data-value="all" data-i18n="fCatAll" aria-pressed="true">All</button>
+      <button type="button" class="pill" data-group="category" data-value="popup" data-i18n="fCatPopup" aria-pressed="false">Pop-up</button>
+      <button type="button" class="pill" data-group="category" data-value="sale" data-i18n="fCatSale" aria-pressed="false">Beauty &amp; Sale</button>
+    </div>
+    <span class="fsep" aria-hidden="true"></span>
+    <div class="fgroup" role="group">
+      <button type="button" class="pill is-active" data-group="district" data-value="all" data-i18n="fDistAll" aria-pressed="true">All areas</button>
+      <button type="button" class="pill" data-group="district" data-value="seongsu" data-i18n="fDistSeongsu" aria-pressed="false">Seongsu</button>
+      <button type="button" class="pill" data-group="district" data-value="hyundai" data-i18n="fDistHyundai" aria-pressed="false">The Hyundai</button>
+      <button type="button" class="pill" data-group="district" data-value="hongdae" data-i18n="fDistHongdae" aria-pressed="false">Hongdae</button>
+      <button type="button" class="pill" data-group="district" data-value="myeongdong" data-i18n="fDistMyeongdong" aria-pressed="false">Myeongdong+</button>
+    </div>
+    <span class="fsep" aria-hidden="true"></span>
+    <div class="fgroup" role="group">
+      <button type="button" class="pill is-active" data-group="status" data-value="all" data-i18n="fStAll" aria-pressed="true">All</button>
+      <button type="button" class="pill" data-group="status" data-value="live" data-i18n="fStLive" aria-pressed="false">Live</button>
+      <button type="button" class="pill" data-group="status" data-value="upcoming" data-i18n="fStUpcoming" aria-pressed="false">Upcoming</button>
+    </div>
+  </div>
+
+  <div class="listbar"><span class="count" id="count"></span></div>
+
+  <main id="grid" class="grid" aria-live="polite"></main>
+
+  <div class="empty" id="empty" hidden>
+    <p data-i18n="empty">No listings match these filters.</p>
+    <button type="button" class="pill" id="resetBtn" data-i18n="reset">Show all</button>
+  </div>
+
+  <div id="affSlot"></div>
+
+  <footer class="foot">
+    <p class="foot-note" data-i18n="footerNote">Dates, hours and entry rules can change — check the official source before you go. Seoul Drop Radar is an independent guide and is not affiliated with any brand.</p>
+    <a class="foot-link" href="/" data-i18n="footerToday">Today Radar ↗</a>
+  </footer>
+
+</div>
+
+<script>
+/* ============================================================
+   SEOUL DROP RADAR — single-file static page (no build step)
+   Data snapshot: 2026-12-27 (KST). See work/seoul-radar/data_notes.md
+   ============================================================ */
+
+/* ---------- 1) Monetization config (leave empty = nothing renders) ---------- */
+const MONETIZATION = {
+  adsenseClient: "",   // e.g. "ca-pub-1234567890123456"
+  klookUrl: "",        // e.g. "https://www.klook.com/..."
+  tripcomUrl: "",
+  agodaUrl: ""
+};
+
+/* ---------- 2) Shared settings ---------- */
+const TODAY_DATE = "2026-12-27"; // KST date this data was verified for — update when refreshing ITEMS
+const LANG_KEY   = "seoulRadarLang";
+const LANGS      = ["en", "jp", "cn", "kr"];
+const HTML_LANG  = { en: "en", jp: "ja", cn: "zh-CN", kr: "ko" };
+const SUFFIX     = { en: "En", jp: "Ja", cn: "Zh", kr: "Kr" };
+
+/* ---------- 3) UI strings ---------- */
+const UI = {
+  en: {
+    docTitle: "Seoul Drop Radar · Pop-ups & Beauty Deals",
+    title: "Seoul Drop Radar",
+    subtitle: "Pop-ups, beauty drops and season sales across Seoul — Seongsu, The Hyundai, Hongdae and beyond.",
+    updated: "Updated 2026.12.27",
+    statLive: "Live Now", statEnding: "Ending Soon", statEndingSub: "≤7d", statPopup: "Pop-ups", statSale: "Sales & Deals",
+    fCatAll: "All", fCatPopup: "Pop-up", fCatSale: "Beauty & Sale",
+    fDistAll: "All areas", fDistSeongsu: "Seongsu", fDistHyundai: "The Hyundai", fDistHongdae: "Hongdae", fDistMyeongdong: "Myeongdong+",
+    fStAll: "All", fStLive: "Live", fStUpcoming: "Upcoming",
+    tagPopup: "Pop-up", tagSale: "Beauty & Sale",
+    stLive: "LIVE", stUpcoming: "UPCOMING", stDday: "LIVE · D-DAY", stEnded: "ENDED",
+    entryWalkin: "Walk-in", entryReservation: "Reservation", entryOnline: "Online + offline",
+    actInfo: "Info ↗", actMap: "Map ↗",
+    empty: "No listings match these filters.", reset: "Show all",
+    count: function (n) { return n + (n === 1 ? " listing" : " listings"); },
+    footerNote: "Dates, hours and entry rules can change — check the official source before you go. Seoul Drop Radar is an independent guide and is not affiliated with any brand.",
+    footerToday: "Today Radar ↗",
+    ariaFilters: "Filters"
+  },
+  kr: {
+    docTitle: "서울 드롭 레이더 · 팝업·뷰티 세일",
+    title: "서울 드롭 레이더",
+    subtitle: "성수·더현대·홍대·명동의 팝업스토어와 뷰티·세일을 한눈에 정리했어요.",
+    updated: "업데이트 2026.12.27",
+    statLive: "진행 중", statEnding: "마감 임박", statEndingSub: "≤7일", statPopup: "팝업", statSale: "뷰티·세일",
+    fCatAll: "전체", fCatPopup: "팝업", fCatSale: "뷰티·세일",
+    fDistAll: "전 지역", fDistSeongsu: "성수", fDistHyundai: "더현대", fDistHongdae: "홍대", fDistMyeongdong: "명동+",
+    fStAll: "전체", fStLive: "진행 중", fStUpcoming: "예정",
+    tagPopup: "팝업", tagSale: "뷰티·세일",
+    stLive: "진행 중", stUpcoming: "예정", stDday: "진행 중 · 오늘 마감", stEnded: "종료",
+    entryWalkin: "현장 입장", entryReservation: "사전예약제", entryOnline: "온·오프라인",
+    actInfo: "정보 ↗", actMap: "지도 ↗",
+    empty: "조건에 맞는 일정이 없어요.", reset: "전체 보기",
+    count: function (n) { return n + "곳"; },
+    footerNote: "일정·운영시간·입장 방식은 바뀔 수 있으니 방문 전 공식 안내를 확인하세요. 서울 드롭 레이더는 독립 정보 가이드로, 어떤 브랜드와도 무관합니다.",
+    footerToday: "Today Radar ↗",
+    ariaFilters: "필터"
+  },
+  jp: {
+    docTitle: "ソウル ドロップ レーダー · ポップアップ＆セール",
+    title: "ソウル ドロップ レーダー",
+    subtitle: "ソンス・ザ・ヒョンデ・ホンデ・明洞のポップアップとビューティーセールを一枚に。",
+    updated: "更新 2026.12.27",
+    statLive: "開催中", statEnding: "終了間近", statEndingSub: "≤7日", statPopup: "ポップアップ", statSale: "セール",
+    fCatAll: "すべて", fCatPopup: "ポップアップ", fCatSale: "ビューティー・セール",
+    fDistAll: "すべてのエリア", fDistSeongsu: "ソンス", fDistHyundai: "ザ・ヒョンデ", fDistHongdae: "ホンデ", fDistMyeongdong: "明洞＋",
+    fStAll: "すべて", fStLive: "開催中", fStUpcoming: "開催予定",
+    tagPopup: "ポップアップ", tagSale: "ビューティー・セール",
+    stLive: "開催中", stUpcoming: "開催予定", stDday: "開催中 · 本日最終日", stEnded: "終了",
+    entryWalkin: "当日入場可", entryReservation: "完全予約制", entryOnline: "オンライン＋店舗",
+    actInfo: "詳細 ↗", actMap: "地図 ↗",
+    empty: "条件に合う情報がありません。", reset: "すべて表示",
+    count: function (n) { return n + "件"; },
+    footerNote: "日程・営業時間・入場方法は変更されることがあります。お出かけ前に公式情報をご確認ください。Seoul Drop Radarは独立した情報ガイドであり、各ブランドとは関係ありません。",
+    footerToday: "Today Radar ↗",
+    ariaFilters: "フィルター"
+  },
+  cn: {
+    docTitle: "首尔快闪雷达 · 快闪店与美妆优惠",
+    title: "首尔快闪雷达",
+    subtitle: "圣水、The Hyundai、弘大、明洞的快闪店与美妆优惠，一页看清。",
+    updated: "更新于 2026.12.27",
+    statLive: "进行中", statEnding: "即将结束", statEndingSub: "≤7天", statPopup: "快闪", statSale: "优惠",
+    fCatAll: "全部", fCatPopup: "快闪", fCatSale: "美妆·优惠",
+    fDistAll: "全部地区", fDistSeongsu: "圣水", fDistHyundai: "The Hyundai", fDistHongdae: "弘大", fDistMyeongdong: "明洞+",
+    fStAll: "全部", fStLive: "进行中", fStUpcoming: "即将开始",
+    tagPopup: "快闪", tagSale: "美妆·优惠",
+    stLive: "进行中", stUpcoming: "即将开始", stDday: "进行中 · 今日结束", stEnded: "已结束",
+    entryWalkin: "现场入场", entryReservation: "需预约", entryOnline: "线上线下",
+    actInfo: "详情 ↗", actMap: "地图 ↗",
+    empty: "没有符合条件的信息。", reset: "查看全部",
+    count: function (n) { return n + " 条"; },
+    footerNote: "日期、营业时间和入场方式可能有变，出行前请以官方信息为准。Seoul Drop Radar 是独立资讯指南，与任何品牌无关。",
+    footerToday: "Today Radar ↗",
+    ariaFilters: "筛选"
+  }
+};
+
+/* ---------- 4) Verified listings (snapshot 2026-12-27) ---------- */
+const ITEMS = [
+  {
+    id: "disney-starlight-village",
+    category: "popup", district: "seongsu",
+    startDate: "2026-12-08", endDate: "2027-01-31", entryType: "walk-in",
+    titleEn: "Disney Starlight Village", titleKr: "디즈니 스타라이트 빌리지 팝업", titleJa: "ディズニー スターライト ビレッジ", titleZh: "迪士尼星光小镇",
+    summaryEn: "A Disney winter village at SFactory in Seongsu, open through Jan 31. Mon–Thu is a plain walk-in queue; Fri–Sun Naver bookings go first.",
+    summaryKr: "성수 에스팩토리에 들어선 디즈니 겨울 마을. 1월 31일까지 열려요. 월~목은 예약 없이 줄 서서 입장하고, 금~일은 네이버 사전예약이 우선이에요.",
+    summaryJa: "ソンスのSファクトリーに登場したディズニーの冬の村。1月31日まで開催。月〜木は予約なしでそのまま入場、金〜日はネイバー事前予約が優先。",
+    summaryZh: "位于圣水 SFactory 的迪士尼冬日小镇，开放至 1 月 31 日。周一至周四可直接排队入场，周五至周日优先 Naver 预约。",
+    hoursEn: "Daily 11:00–19:00", hoursKr: "매일 11:00~19:00", hoursJa: "毎日 11:00〜19:00", hoursZh: "每日 11:00–19:00",
+    venueEn: "SFactory D Hall, 1F · 11 Yeonmujang 15-gil", venueKr: "에스팩토리 D동 1층 · 연무장15길 11", venueJa: "Sファクトリー D棟 1F・ヨンムジャン15ギル 11", venueZh: "SFactory D栋 1层 · 延武场15街 11",
+    subwayEn: "Seongsu Stn (Line 2) Exit 3 · 6 min walk", subwayKr: "성수역(2호선) 3번 출구 · 도보 6분", subwayJa: "ソンス駅(2号線) 3番出口・徒歩6分", subwayZh: "圣水站（2号线）3号出口 · 步行6分钟",
+    sourceUrl: "https://spotts.kr/f/popup-2026-disney-starlight-village-seongsu",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%EC%97%90%EC%8A%A4%ED%8C%A9%ED%86%A0%EB%A6%AC%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%97%B0%EB%AC%B4%EC%9E%A515%EA%B8%B8%2011"
+  },
+  {
+    id: "stranger-things-seoul",
+    category: "popup", district: "seongsu",
+    startDate: "2026-12-04", endDate: "2027-02-01", entryType: "walk-in",
+    titleEn: "Stranger Things 10th Anniversary Official Pop-up", titleKr: "기묘한 이야기 10주년 공식 팝업", titleJa: "ストレンジャー・シングス 10周年 公式ポップアップ", titleZh: "《怪奇物语》10 周年官方快闪店",
+    summaryEn: "Netflix's official 10th-anniversary pop-up in Seongsu. 1F Starcourt Mall is free walk-in; the 2F store runs on timed booking or on-site wait.",
+    summaryKr: "넷플릭스 '기묘한 이야기' 10주년 공식 팝업. 1층 스타코트 몰은 무료 자유 입장, 2층 공식 스토어는 시간제 사전예약이나 현장 대기로 들어가요.",
+    summaryJa: "ネットフリックス『ストレンジャー・シングス』10周年の公式ポップアップ。1F「スタコートモール」は無料で自由入場、2F公式ストアは時間制の事前予約か当日待機で入場。",
+    summaryZh: "Netflix《怪奇物语》10 周年官方快闪店。1 层 Starcourt 商场免费自由入场，2 层官方商店需按时段预约或现场排队。",
+    hoursEn: "Daily 11:00–21:00", hoursKr: "매일 11:00~21:00", hoursJa: "毎日 11:00〜21:00", hoursZh: "每日 11:00–21:00",
+    venueEn: "Recto Commonz Seongsu · 9-29 Yeonmujang 5-gil", venueKr: "렉트 커먼즈 성수 · 연무장5길 9-29", venueJa: "レクトコモンズ ソンス・ヨンムジャン5ギル 9-29", venueZh: "Recto Commonz 圣水 · 延武场5街 9-29",
+    subwayEn: "Seongsu Stn (Line 2) Exit 2 · 5 min walk", subwayKr: "성수역(2호선) 2번 출구 · 도보 5분", subwayJa: "ソンス駅(2号線) 2番出口・徒歩5分", subwayZh: "圣水站（2号线）2号出口 · 步行5分钟",
+    sourceUrl: "https://popupnow.plentyer.com/p/official-pop-up-in-seoul/",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%EB%A0%89%ED%8A%B8%20%EC%BB%A4%EB%A8%BC%EC%A6%88%20%EC%84%B1%EC%88%98%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%97%B0%EB%AC%B4%EC%9E%A55%EA%B8%B8%209-29"
+  },
+  {
+    id: "luvfume-the-gift-hotel",
+    category: "popup", district: "seongsu",
+    startDate: "2026-12-18", endDate: "2027-01-10", entryType: "walk-in",
+    titleEn: "LUVFUME The Gift Hotel", titleKr: "러퓸 팝업스토어 THE GIFT HOTEL", titleJa: "LUVFUME ポップアップ「THE GIFT HOTEL」", titleZh: "LUVFUME「The Gift Hotel」快闪店",
+    summaryEn: "Fragrance brand LUVFUME's hotel-themed pop-up at STAGE35. Free walk-in; an AI fortune photo booth opens in January.",
+    summaryKr: "성수 스테이지35의 향 브랜드 러퓸 호텔 콘셉트 팝업. 무료·예약 없이 입장하고, 1월에는 AI 사주 포토부스가 열려요.",
+    summaryJa: "ソンス・ステージ35で開かれるフレグランスブランドLUVFUMEのホテル風ポップアップ。無料・予約不要で、1月にはAI占いフォトブースも登場。",
+    summaryZh: "香氛品牌 LUVFUME 在圣水 STAGE35 打造的酒店主题快闪店。免费免预约，1 月还有 AI 命理拍照亭。",
+    hoursEn: "Daily 12:00–20:00 (last entry 19:30)", hoursKr: "매일 12:00~20:00 (입장 마감 19:30)", hoursJa: "毎日 12:00〜20:00（最終入場 19:30）", hoursZh: "每日 12:00–20:00（最后入场 19:30）",
+    venueEn: "STAGE35 Seongsu · 35 Yeonmujang-gil", venueKr: "스테이지35 성수 · 연무장길 35", venueJa: "STAGE35 ソンス・ヨンムジャンギル 35", venueZh: "STAGE35 圣水 · 延武场路 35",
+    subwayEn: "Seongsu Stn (Line 2) Exit 4 · 5 min walk", subwayKr: "성수역(2호선) 4번 출구 · 도보 5분", subwayJa: "ソンス駅(2号線) 4番出口・徒歩5分", subwayZh: "圣水站（2号线）4号出口 · 步行5分钟",
+    sourceUrl: "https://seouljigeum.com/e/manual-luvfume-the-gift-hotel-seongsu-2026",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%8035%20%EC%84%B1%EC%88%98%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%97%B0%EB%AC%B4%EC%9E%A5%EA%B8%B8%2035"
+  },
+  {
+    id: "chiikawa-clinic",
+    category: "popup", district: "hyundai",
+    startDate: "2026-11-27", endDate: "2027-01-10", entryType: "reservation",
+    titleEn: "Chiikawa Clinic Pop-up", titleKr: "치이카와 클리닉 팝업스토어", titleJa: "ちいかわ クリニック ポップアップ", titleZh: "吉伊卡哇诊所快闪店",
+    summaryEn: "A hospital-themed Chiikawa goods pop-up on The Hyundai's 5F. 100% advance booking via PopcornD Play — no walk-ins; closed Jan 1.",
+    summaryKr: "더현대 서울 5층의 병원 콘셉트 치이카와 굿즈 팝업. 팝콘D플레이 100% 사전예약제라 현장 입장은 없고, 1월 1일은 휴무예요.",
+    summaryJa: "ザ・ヒョンデ ソウル5Fの病院コンセプトのちいかわグッズポップアップ。ポップコーンDプレイの完全事前予約制で当日入場は不可、1月1日は休館。",
+    summaryZh: "The Hyundai 首尔 5 楼医院主题的吉伊卡哇周边快闪店。100% 通过 PopcornD Play 提前预约，不接受现场入场；1 月 1 日休息。",
+    hoursEn: "Mon–Thu 10:30–20:00 · Fri–Sun 10:30–20:30", hoursKr: "월~목 10:30~20:00 · 금~일 10:30~20:30", hoursJa: "月〜木 10:30〜20:00・金〜日 10:30〜20:30", hoursZh: "周一至周四 10:30–20:00 · 周五至周日 10:30–20:30",
+    venueEn: "The Hyundai Seoul, 5F Wave Seoul · 108 Yeouidaero", venueKr: "더현대 서울 5층 웨이브서울 · 여의대로 108", venueJa: "ザ・ヒョンデ ソウル 5F ウェーブソウル・ヨイド大路 108", venueZh: "The Hyundai 首尔 5 层 Wave Seoul · 汝矣大路 108",
+    subwayEn: "Yeouido Stn (Line 5·9) Exit 3 → B2 link", subwayKr: "여의도역(5·9호선) 3번 출구 → 지하 연결통로", subwayJa: "ヨイド駅(5・9号線) 3番出口 → B2連絡通路", subwayZh: "汝矣岛站（5·9号线）3号出口 → B2 地下通道",
+    sourceUrl: "https://www.popcondplay.com/reserve/view/124",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%EB%8D%94%ED%98%84%EB%8C%80%20%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%9A%B8%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EC%97%AC%EC%9D%98%EB%8C%80%EB%A1%9C%20108"
+  },
+  {
+    id: "ganadi-post-office",
+    category: "popup", district: "hyundai",
+    startDate: "2026-12-15", endDate: "2026-12-31", entryType: "walk-in",
+    titleEn: "Ganadi Post Office", titleKr: "가나디 우체국 팝업스토어", titleJa: "ガナディ郵便局 ポップアップ", titleZh: "Ganadi 邮局快闪店",
+    summaryEn: "A post-office-themed Ganadi pop-up at The Hyundai B1. Advance seats fill fast; the same-day queue opens 09:00 at the B2 subway link.",
+    summaryKr: "더현대 서울 지하 1층의 우체국 콘셉트 가나디 굿즈 팝업. 사전예약이 빨리 차니, 당일 현장 접수는 오전 9시에 지하 2층 지하철 연결통로에서 받아요.",
+    summaryJa: "ザ・ヒョンデ ソウルB1の郵便局コンセプトのガナディグッズポップアップ。事前予約はすぐ埋まるので、当日枠は午前9時にB2の地下連絡通路で受付。",
+    summaryZh: "The Hyundai 首尔 B1 的邮局主题 Ganadi 周边快闪店。提前预约很快满员，当日排队于上午 9 点在 B2 地铁连通道开始登记。",
+    hoursEn: "Mon–Thu 10:30–20:00 · Fri–Sun 10:30–20:30", hoursKr: "월~목 10:30~20:00 · 금~일 10:30~20:30", hoursJa: "月〜木 10:30〜20:00・金〜日 10:30〜20:30", hoursZh: "周一至周四 10:30–20:00 · 周五至周日 10:30–20:30",
+    venueEn: "The Hyundai Seoul, B1 ICONIC Zone · 108 Yeouidaero", venueKr: "더현대 서울 지하 1층 아이코닉존 · 여의대로 108", venueJa: "ザ・ヒョンデ ソウル B1 アイコニックゾーン・ヨイド大路 108", venueZh: "The Hyundai 首尔 B1 ICONIC 区 · 汝矣大路 108",
+    subwayEn: "Yeouido Stn (Line 5·9) Exit 3 → B2 link", subwayKr: "여의도역(5·9호선) 3번 출구 → 지하 연결통로", subwayJa: "ヨイド駅(5・9号線) 3番出口 → B2連絡通路", subwayZh: "汝矣岛站（5·9号线）3号出口 → B2 地下通道",
+    sourceUrl: "https://www.diarypoint.com/news/articleView.html?idxno=8499",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%EB%8D%94%ED%98%84%EB%8C%80%20%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%9A%B8%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EC%97%AC%EC%9D%98%EB%8C%80%EB%A1%9C%20108"
+  },
+  {
+    id: "bt21-love-house",
+    category: "popup", district: "hongdae",
+    startDate: "2026-12-16", endDate: "2027-01-12", entryType: "walk-in",
+    titleEn: "BT21 10th Anniversary: LOVE HOUSE", titleKr: "BT21 10주년 팝업 LOVE HOUSE", titleJa: "BT21 10周年ポップアップ「LOVE HOUSE」", titleZh: "BT21 十周年快闪店「LOVE HOUSE」",
+    summaryEn: "BT21's 10th-anniversary pop-up at K-POP SQUARE Hongdae — original BTS member sketches, handprints and room sets. Free, no booking.",
+    summaryKr: "케이팝스퀘어 홍대에서 여는 BT21 10주년 팝업. 방탄소년단 멤버들이 그린 초기 원화와 핸드프린팅, 캐릭터별 공간을 무료로 둘러볼 수 있어요.",
+    summaryJa: "K-POP SQUARE ホンデで開かれるBT21の10周年ポップアップ。BTSメンバー直筆の初期原画やハンドプリント、キャラクター別の空間を無料で楽しめる。",
+    summaryZh: "在弘大 K-POP SQUARE 举办的 BT21 十周年快闪店。可免费参观 BTS 成员绘制的早期原画、手印和各角色主题空间。",
+    hoursEn: "Daily 11:00–22:00", hoursKr: "매일 11:00~22:00", hoursJa: "毎日 11:00〜22:00", hoursZh: "每日 11:00–22:00",
+    venueEn: "K-POP SQUARE Hongdae · 141 Yanghwa-ro", venueKr: "케이팝스퀘어 홍대 · 양화로 141", venueJa: "K-POP SQUARE ホンデ・ヤンファ路 141", venueZh: "K-POP SQUARE 弘大 · 杨花路 141",
+    subwayEn: "Hongik Univ. Stn (Line 2) Exit 1 · 2 min walk", subwayKr: "홍대입구역(2호선) 1번 출구 · 도보 2분", subwayJa: "弘大入口駅(2号線) 1番出口・徒歩2分", subwayZh: "弘大入口站（2号线）1号出口 · 步行2分钟",
+    sourceUrl: "https://linefriendssquare.com/blogs/event/bt21_10th",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%EC%BC%80%EC%9D%B4%ED%8C%9D%EC%8A%A4%ED%80%98%EC%96%B4%20%ED%99%8D%EB%8C%80%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%96%91%ED%99%94%EB%A1%9C%20141"
+  },
+  {
+    id: "top-toy-lotte-world-mall",
+    category: "popup", district: "myeongdong",
+    startDate: "2026-12-18", endDate: "2027-01-03", entryType: "walk-in",
+    titleEn: "TOP TOY Korea's First Official Pop-up", titleKr: "탑토이(TOP TOY) 국내 첫 팝업", titleJa: "TOP TOY 韓国初の公式ポップアップ", titleZh: "TOP TOY 韩国首个官方快闪店",
+    summaryEn: "The art-toy brand's first official Korean pop-up at Lotte World Mall — 170+ figures, blind boxes and limited raffle items. No booking; waitlist when busy.",
+    summaryKr: "아트토이 브랜드 탑토이가 여는 국내 첫 공식 팝업. 피규어·블라인드박스 등 170여 종과 한정 추첨 상품을 만나요. 예약 없이 입장, 붐비면 현장 대기 등록.",
+    summaryJa: "アートトイブランドTOP TOYの韓国初の公式ポップアップ。フィギュアやブラインドボックスなど170種以上と限定抽選アイテムが登場。予約不要、混雑時は当日ウェイティング制。",
+    summaryZh: "潮玩品牌 TOP TOY 在韩国的首个官方快闪店，带来 170 多种手办、盲盒和限定抽选商品。无需预约，人多时现场登记排队。",
+    hoursEn: "Daily 10:30–22:00", hoursKr: "매일 10:30~22:00", hoursJa: "毎日 10:30〜22:00", hoursZh: "每日 10:30–22:00",
+    venueEn: "Lotte World Mall, 1F Atrium · 300 Olympic-ro", venueKr: "롯데월드몰 1층 아트리움 · 올림픽로 300", venueJa: "ロッテワールドモール 1F アトリウム・オリンピック路 300", venueZh: "乐天世界购物中心 1 层中庭 · 奥林匹克路 300",
+    subwayEn: "Jamsil Stn (Line 2·8) · underground link", subwayKr: "잠실역(2·8호선) · 지하 연결통로", subwayJa: "チャムシル駅(2・8号線)・地下連絡通路", subwayZh: "蚕室站（2·8号线）· 地下通道直连",
+    sourceUrl: "https://allpopup.kr/column/top-toy-first-korea-popup-lotte-world-mall-jamsil",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%EB%AA%B0%20%EC%84%9C%EC%9A%B8%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20300"
+  },
+  {
+    id: "skzoo-winter-village",
+    category: "popup", district: "myeongdong",
+    startDate: "2026-12-17", endDate: "2027-01-03", entryType: "reservation",
+    titleEn: "SKZ × SKZOO: RUN IT & STAY in Winter Village", titleKr: "SKZ × SKZOO 윈터 빌리지 (RUN IT & STAY)", titleJa: "SKZ × SKZOO「RUN IT & STAY in Winter Village」", titleZh: "SKZ × SKZOO「RUN IT & STAY」冬日村庄",
+    summaryEn: "Stray Kids' SKZOO winter-village pop-up in Hannam. Entry by timed FANS app reservation only — Saturdays and the 11:00 session are fanclub-only.",
+    summaryKr: "한남동에 열린 스트레이 키즈 스키주 겨울 마을 팝업. FANS 앱 시간제 사전예약자만 입장하고, 토요일과 11시 회차는 팬클럽(STAY 6기) 전용이에요.",
+    summaryJa: "ハンナム洞で開かれるStray Kids・SKZOOの冬の村ポップアップ。FANSアプリの時間制事前予約者のみ入場可。土曜日と11時の回はファンクラブ限定。",
+    summaryZh: "在汉南洞举办的 Stray Kids SKZOO 冬日村庄快闪店。仅限 FANS App 分时段预约入场，周六和 11:00 场次为粉丝俱乐部专属。",
+    hoursEn: "Daily 11:00–20:00 · 6 sessions", hoursKr: "매일 11:00~20:00 · 1일 6회차", hoursJa: "毎日 11:00〜20:00・1日6回制", hoursZh: "每日 11:00–20:00 · 每日 6 场",
+    venueEn: "37 Itaewon-ro 49-gil, Hannam-dong", venueKr: "용산구 이태원로49길 37 (한남동)", venueJa: "龍山区イテウォン路49ギル 37（ハンナム洞）", venueZh: "龙山区梨泰院路49街 37（汉南洞）",
+    subwayEn: "Hangangjin Stn (Line 6) Exit 3 · 8 min walk", subwayKr: "한강진역(6호선) 3번 출구 · 도보 8분", subwayJa: "ハンガンジン駅(6号線) 3番出口・徒歩8分", subwayZh: "汉江镇站（6号线）3号出口 · 步行8分钟",
+    sourceUrl: "https://info.app.fans/skz_village/info",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9D%B4%ED%83%9C%EC%9B%90%EB%A1%9C49%EA%B8%B8%2037"
+  },
+  {
+    id: "capcom-store-seoul",
+    category: "popup", district: "myeongdong",
+    startDate: "2026-12-28", endDate: "2027-01-10", entryType: "walk-in",
+    titleEn: "CAPCOM STORE SEOUL", titleKr: "캡콤 스토어 서울 (CAPCOM STORE SEOUL)", titleJa: "CAPCOM STORE SEOUL（カプコン ストア ソウル）", titleZh: "CAPCOM STORE SEOUL（卡普空官方快闪店）",
+    summaryEn: "Capcom's first official pop-up in Korea at I'Park Mall — Monster Hunter, Resident Evil, Ace Attorney and Street Fighter goods, plus figure displays and photo spots. Opens Dec 28.",
+    summaryKr: "캡콤의 한국 첫 공식 팝업. 몬스터헌터·바이오하자드·역전재판·스트리트 파이터 굿즈와 피규어 진열, 포토존이 열려요. 12월 28일 개장.",
+    summaryJa: "カプコンの韓国初の公式ポップアップ。モンスターハンター、バイオハザード、逆転裁判、ストリートファイターのグッズとフィギュア展示、フォトスポットが登場。12月28日オープン。",
+    summaryZh: "卡普空在韩国的首个官方快闪店，汇集《怪物猎人》《生化危机》《逆转裁判》《街头霸王》周边，还有手办展示和拍照区。12 月 28 日开幕。",
+    hoursEn: "Daily 10:30–22:00", hoursKr: "매일 10:30~22:00", hoursJa: "毎日 10:30〜22:00", hoursZh: "每日 10:30–22:00",
+    venueEn: "I'Park Mall Yongsan, Living Park 3F Dopamine Station · 55 Hangang-daero 23-gil", venueKr: "용산 아이파크몰 리빙파크 3층 도파민스테이션 · 한강대로23길 55", venueJa: "龍山アイパークモール リビングパーク 3F ドパミンステーション・ハンガン大路23ギル 55", venueZh: "龙山 I'Park Mall Living Park 3 层 Dopamine Station · 汉江大路23街 55",
+    subwayEn: "Yongsan Stn (Line 1) Exit 1 · linked to mall", subwayKr: "용산역(1호선) 1번 출구 · 몰 바로 연결", subwayJa: "龍山駅(1号線) 1番出口・モール直結", subwayZh: "龙山站（1号线）1号出口 · 直连商场",
+    sourceUrl: "https://game.donga.com/125463/",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%EC%95%84%EC%9D%B4%ED%8C%8C%ED%81%AC%EB%AA%B0%20%EC%9A%A9%EC%82%B0%20%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%ED%95%9C%EA%B0%95%EB%8C%80%EB%A1%9C23%EA%B8%B8%2055"
+  },
+  {
+    id: "kangol-myeongdong",
+    category: "popup", district: "myeongdong",
+    startDate: "2026-12-15", endDate: "2027-01-05", entryType: "walk-in",
+    titleEn: "KANGOL Pop-up at FOURLAB Seoul Myeongdong", titleKr: "캉골 팝업스토어 @ 포랩 서울 명동", titleJa: "KANGOL ポップアップ @ FOURLAB SEOUL 明洞", titleZh: "KANGOL 快闪店 @ FOURLAB SEOUL 明洞",
+    summaryEn: "KANGOL's two-floor holiday pop-up in Myeongdong — up to 60% off, and a weekend follow-and-spin gacha for clothes, bags or coupons.",
+    summaryKr: "명동 포랩 서울 두 층에서 여는 캉골 팝업. 최대 60% 할인과 함께, 주말·공휴일에는 팔로우 인증 후 가챠로 의류·가방·쿠폰을 뽑을 수 있어요.",
+    summaryJa: "明洞のFOURLAB SEOUL 1〜2階で開かれるKANGOLポップアップ。最大60%OFFのほか、土日・祝日はフォロー認証でガチャに参加し、アパレル・バッグ・クーポンが当たる。",
+    summaryZh: "KANGOL 在明洞 FOURLAB SEOUL 两层楼的快闪店，最高 6 折，周末和节假日关注账号即可参与扭蛋，赢取服装、包袋或优惠券。",
+    hoursEn: "Daily 11:00–22:30", hoursKr: "매일 11:00~22:30", hoursJa: "毎日 11:00〜22:30", hoursZh: "每日 11:00–22:30",
+    venueEn: "FOURLAB Seoul, 1–2F · 37-6 Myeongdong 8-gil", venueKr: "포랩 서울 1~2층 · 명동8길 37-6", venueJa: "FOURLAB SEOUL 1〜2F・明洞8ギル 37-6", venueZh: "FOURLAB SEOUL 1–2 层 · 明洞8街 37-6",
+    subwayEn: "Myeongdong Stn (Line 4) Exit 6 · 2 min walk", subwayKr: "명동역(4호선) 6번 출구 · 도보 2분", subwayJa: "明洞駅(4号線) 6番出口・徒歩2分", subwayZh: "明洞站（4号线）6号出口 · 步行2分钟",
+    sourceUrl: "https://tnnews.co.kr/archives/302885",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%ED%8F%AC%EB%9E%A9%20%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%AA%85%EB%8F%998%EA%B8%B8%2037-6"
+  },
+  {
+    id: "oliveyoung-harry-potter",
+    category: "sale", district: "seongsu",
+    startDate: "2026-12-31", endDate: "2027-01-31", entryType: "online-offline",
+    titleEn: "Olive Young × Harry Potter: A Magical New Year", titleKr: "올리브영 × 해리포터: 새로운 해, 마법 같은 초대", titleJa: "オリーブヤング × ハリー・ポッター「新しい年、魔法のような招待」", titleZh: "Olive Young × 哈利·波特「新年，魔法之约」",
+    summaryEn: "A month-long collab with 230 products from 50 brands — plus a Hogwarts New Year's feast pop-up at Olive Young N Seongsu and 13 stores nationwide.",
+    summaryKr: "50여 개 브랜드, 약 230종의 해리포터 컬래버 제품을 만나는 한 달. 올리브영N 성수 1층에 호그와트 신년 연회장 콘셉트 팝업이 열리고 전국 13개 매장에서도 함께해요.",
+    summaryJa: "50ブランド・約230種のハリー・ポッターコラボ商品が並ぶ1か月。オリーブヤングN ソンス1Fにホグワーツの新年宴会場をテーマにしたポップアップが登場し、全国13店舗でも開催。",
+    summaryZh: "为期一个月，集结 50 多个品牌、约 230 款哈利·波特联名商品。Olive Young N 圣水 1 层打造霍格沃茨新年宴会主题快闪，全国 13 家门店同步上线。",
+    hoursEn: "Daily 10:00–22:00 (N Seongsu)", hoursKr: "매일 10:00~22:00 (N 성수)", hoursJa: "毎日 10:00〜22:00（N ソンス）", hoursZh: "每日 10:00–22:00（N 圣水）",
+    venueEn: "Olive Young N Seongsu, 1F + 13 stores & online · 13 Yeonmujang 7-gil", venueKr: "올리브영N 성수 1층 · 전국 13개 매장 및 온라인 · 연무장7길 13", venueJa: "オリーブヤングN ソンス 1F・全国13店舗＆オンライン・ヨンムジャン7ギル 13", venueZh: "Olive Young N 圣水 1 层 · 全国 13 家门店及线上 · 延武场7街 13",
+    subwayEn: "Seongsu Stn (Line 2) Exit 4 · 2 min walk", subwayKr: "성수역(2호선) 4번 출구 · 도보 2분", subwayJa: "ソンス駅(2号線) 4番出口・徒歩2分", subwayZh: "圣水站（2号线）4号出口 · 步行2分钟",
+    sourceUrl: "https://corp.oliveyoung.com/ko/newsroom/press/429",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81N%20%EC%84%B1%EC%88%98%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%97%B0%EB%AC%B4%EC%9E%A57%EA%B8%B8%2013"
+  },
+  {
+    id: "korea-grand-sale-2027",
+    category: "sale", district: "other",
+    startDate: "2026-12-23", endDate: "2027-02-13", entryType: "online-offline",
+    titleEn: "Korea Grand Sale 2027", titleKr: "2027 코리아그랜드세일", titleJa: "KOREA GRAND SALE 2027（コリア・グランド・セール）", titleZh: "2027 韩国购物季 Korea Grand Sale",
+    summaryEn: "Korea's big winter shopping festival for foreign visitors — 1,800 companies, 350,000 coupons: Olive Young 5% off, Musinsa season-off up to 78%, Alipay deals at Lotte and more.",
+    summaryKr: "외국인 관광객을 위한 겨울 쇼핑 축제. 1,800여 개 기업이 35만 장 할인권을 풀어요. 올리브영 5% 할인(최대 2만 원), 무신사 시즌오프 최대 78%, 롯데백화점 알리페이 1만 5천 원 할인 등.",
+    summaryJa: "外国人旅行向けの冬のショッピング祭り。1,800社が約35万枚のクーポンを配布。オリーブヤング5%OFF（最大2万ウォン）、MUSINSAシーズンオフ最大78%、ロッテ百貨店のアリペイ1万5千ウォン引きなど。",
+    summaryZh: "面向外国游客的冬季购物节，1800 多家企业发放约 35 万张优惠券：Olive Young 立减 5%（最高 2 万韩元）、Musinsa 季末折扣最高 78%、乐天百货支付宝减 1.5 万韩元等。",
+    hoursEn: "", hoursKr: "", hoursJa: "", hoursZh: "",
+    venueEn: "Nationwide · Welcome Center in Myeongdong", venueKr: "전국 · 명동 웰컴센터", venueJa: "全国・明洞ウェルカムセンター", venueZh: "全国 · 明洞欢迎中心",
+    subwayEn: "Myeongdong Stn (Line 4)", subwayKr: "명동역(4호선)", subwayJa: "明洞駅(4号線)", subwayZh: "明洞站（4号线）",
+    sourceUrl: "https://www.fnnews.com/news/202612230301146816",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%EB%AA%85%EB%8F%99%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%AA%85%EB%8F%99%EA%B8%B8"
+  },
+  {
+    id: "oliveyoung-awards-sale",
+    category: "sale", district: "other",
+    startDate: "2026-12-06", endDate: "2026-12-30", entryType: "online-offline",
+    titleEn: "2026 Olive Young Awards Year-End Sale", titleKr: "2026 올리브영 어워즈 연말 세일", titleJa: "2026 オリーブヤング アワード 年末セール", titleZh: "2026 Olive Young 年度大赏年末特惠",
+    summaryEn: "Year-end deals on the 158 award-winning products across 38 categories — limited sets, extra coupons and the Olive Young Fortune event, in stores and on the app.",
+    summaryKr: "38개 부문 158개 수상 상품을 다시 푸는 연말 기획전. 한정 기획과 쿠폰, '올리브영 운세' 이벤트를 매장과 앱에서 만나요.",
+    summaryJa: "38部門158商品の受賞アイテムを集めた年末企画。限定セットやクーポン、『オリーブヤング運勢』イベントを店舗とアプリで開催。",
+    summaryZh: "38 个类别、158 款年度获奖单品集中返场：限定套装、额外优惠券和 Olive Young 运势活动，门店与 App 同步进行。",
+    hoursEn: "", hoursKr: "", hoursJa: "", hoursZh: "",
+    venueEn: "Online + all Olive Young stores", venueKr: "올리브영 전 매장 및 공식 앱·온라인몰", venueJa: "オリーブヤング全店舗・公式アプリ／オンライン", venueZh: "Olive Young 全部门店及官方 App／线上",
+    subwayEn: "Citywide · e.g. Myeongdong Stn (Line 4)", subwayKr: "시내 전역 · 예: 명동역(4호선)", subwayJa: "市内全域・例：明洞駅(4号線)", subwayZh: "首尔全城 · 例：明洞站（4号线）",
+    sourceUrl: "https://www.oliveyoung.co.kr/store/planshop/getPlanShopDetail.do?dispCatNo=500000100019BUM",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EB%AA%85%EB%8F%99%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%AA%85%EB%8F%99"
+  },
+  {
+    id: "musinsa-winter-season-off",
+    category: "sale", district: "seongsu",
+    startDate: "2026-12-24", endDate: "2027-01-10", entryType: "online-offline",
+    titleEn: "Musinsa 26 Winter Season-Off", titleKr: "무신사 26 겨울 시즌오프", titleJa: "MUSINSA 26 ウィンター シーズンオフ", titleZh: "Musinsa 26 冬季季末折扣",
+    summaryEn: "Citywide season-off at Musinsa offline stores — cart coupons up to 14%, extra 10,000-won coupons, winter shoes up to 78% off, plus a free 2027 New Year postcard set.",
+    summaryKr: "전국 무신사 오프라인 스토어의 겨울 시즌오프. 등급별 장바구니 쿠폰 최대 14%, 1만 원 상품 쿠폰, 최대 78% 할인 방한 슈즈, 2027 신년 엽서 증정까지.",
+    summaryJa: "全国のMUSINSA実店舗で開催する冬のシーズンオフ。会員ランク別カートクーポン最大14%、1万ウォン商品クーポン、最大78%OFFの防寒シューズ、2027年賀状セットのプレゼントも。",
+    summaryZh: "Musinsa 全国线下门店冬季季末大促：会员购物车券最高 14%、1 万韩元商品券、保暖鞋款最高 78% 折扣，还有 2027 新年明信片套装相赠。",
+    hoursEn: "Megastore Seongsu 11:00–22:00", hoursKr: "메가스토어 성수 11:00~22:00", hoursJa: "メガストア ソンス 11:00〜22:00", hoursZh: "圣水 Megastore 11:00–22:00",
+    venueEn: "Musinsa Megastore Seongsu + offline stores · 62 Seongsui-ro", venueKr: "무신사 메가스토어 성수 · 전국 오프라인 스토어 · 성수이로 62", venueJa: "MUSINSA メガストア ソンス・全国実店舗・ソンスイ路 62", venueZh: "Musinsa 圣水 Megastore 及全国线下门店 · 圣水二路 62",
+    subwayEn: "Seongsu Stn (Line 2) Exit 3 · 6 min walk", subwayKr: "성수역(2호선) 3번 출구 · 도보 6분", subwayJa: "ソンス駅(2号線) 3番出口・徒歩6分", subwayZh: "圣水站（2号线）3号出口 · 步行6分钟",
+    sourceUrl: "https://www.musinsa.com/content/1580032490973868997",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%EB%AC%B4%EC%8B%A0%EC%82%AC%20%EB%A9%94%EA%B0%80%EC%8A%A4%ED%86%A0%EC%96%B4%20%EC%84%B1%EC%88%98%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%84%B1%EC%88%98%EC%9D%B4%EB%A1%9C%2062"
+  },
+  {
+    id: "shinsegae-holiday-market",
+    category: "sale", district: "myeongdong",
+    startDate: "2026-11-24", endDate: "2026-12-31", entryType: "walk-in",
+    titleEn: "Shinsegae Holiday Market (Main Branch)", titleKr: "신세계 홀리데이 마켓 (본점)", titleJa: "新世界 ホリデーマーケット（本店）", titleZh: "新世界百货 假日市集（本店）",
+    summaryEn: "A Christmas gift market on the main store's 1F — ornaments, mini trees, music boxes, tarot and caricature booths. Runs through Dec 31.",
+    summaryKr: "신세계 본점 1층에 차린 크리스마스 선물 마켓. 오너먼트, 미니트리, 오르골과 타로·캐리커처 체험을 12월 31일까지 만나요.",
+    summaryJa: "新世界本店1Fに登場したクリスマスギフト市場。オーナメントやミニツリー、オルゴール、タロット・似顔絵体験を12月31日まで開催。",
+    summaryZh: "新世界百货本店 1 层的圣诞礼物市集：饰品、迷你圣诞树、八音盒，还有塔罗和漫画肖像体验，开放至 12 月 31 日。",
+    hoursEn: "During store hours", hoursKr: "백화점 영업시간 내", hoursJa: "百貨店営業時間内", hoursZh: "百货营业时间内",
+    venueEn: "Shinsegae Dept. Store Main Branch, 1F The Stage · 63 Sogong-ro", venueKr: "신세계백화점 본점 1층 더 스테이지 · 소공로 63", venueJa: "新世界百貨店 本店 1F ザ・ステージ・ソゴン路 63", venueZh: "新世界百货本店 1 层 The Stage · 小公路 63",
+    subwayEn: "Hoehyeon Stn (Line 4) Exit 7 · 4 min walk", subwayKr: "회현역(4호선) 7번 출구 · 도보 4분", subwayJa: "会賢駅(4号線) 7番出口・徒歩4分", subwayZh: "会贤站（4号线）7号出口 · 步行4分钟",
+    sourceUrl: "https://www.shinsegaegroupnewsroom.com/shinsegae-opens-holiday-market-for-christmas-gifts/",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%EC%8B%A0%EC%84%B8%EA%B3%84%EB%B0%B1%ED%99%94%EC%A0%90%20%EB%B3%B8%EC%A0%90%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EC%86%8C%EA%B3%B5%EB%A1%9C%2063"
+  }
+];
+
+/* ---------- 5) Helpers ---------- */
+const EN_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function toUTC(dateStr) {
+  var p = dateStr.split("-").map(Number);
+  return Date.UTC(p[0], p[1] - 1, p[2]);
+}
+function daysBetween(a, b) {
+  return Math.round((toUTC(b) - toUTC(a)) / 86400000);
+}
+function getState(item) {
+  var dStart = daysBetween(TODAY_DATE, item.startDate);
+  var dEnd = daysBetween(TODAY_DATE, item.endDate);
+  if (dStart > 0) return { state: "upcoming", days: dStart };
+  if (dEnd < 0) return { state: "ended", days: dEnd };
+  return { state: "live", days: dEnd };
+}
+function dotDate(s) {
+  var p = s.split("-").map(Number);
+  return p[0] + "." + p[1] + "." + p[2];
+}
+function fmtRange(item, lang) {
+  if (lang === "en") {
+    var a = item.startDate.split("-").map(Number);
+    var b = item.endDate.split("-").map(Number);
+    var left = EN_MON[a[1] - 1] + " " + a[2];
+    var right = EN_MON[b[1] - 1] + " " + b[2];
+    if (a[0] === b[0]) return left + " – " + right + ", " + b[0];
+    return left + ", " + a[0] + " – " + right + ", " + b[0];
+  }
+  return dotDate(item.startDate) + " – " + dotDate(item.endDate);
+}
+function statusBadge(st, L) {
+  if (st.state === "upcoming") return { cls: "upcoming", text: L.stUpcoming };
+  if (st.state === "ended") return { cls: "ended", text: L.stEnded };
+  if (st.days === 0) return { cls: "live", text: L.stDday };
+  return { cls: "live", text: L.stLive + " · D-" + st.days };
+}
+
+/* ---------- 6) State + rendering ---------- */
+var filterState = { lang: "en", category: "all", district: "all", status: "all" };
+
+function cardHTML(item, L) {
+  var st = getState(item);
+  var badge = statusBadge(st, L);
+  var sfx = SUFFIX[filterState.lang];
+  var entry = L["entry" + ({ "walk-in": "Walkin", "reservation": "Reservation", "online-offline": "Online" }[item.entryType] || "Walkin")];
+  var catLabel = item.category === "popup" ? L.tagPopup : L.tagSale;
+  var hours = item["hours" + sfx] || "";
+  var liveDot = badge.cls === "live" ? '<i class="dot"></i>' : "";
+  return [
+    '<article class="card" data-id="' + esc(item.id) + '">',
+    '  <div class="tags">',
+    '    <span class="tag tag-cat">' + esc(catLabel) + '</span>',
+    '    <span class="tag tag-status is-' + badge.cls + '">' + liveDot + esc(badge.text) + '</span>',
+    '  </div>',
+    '  <h3 class="title">' + esc(item["title" + sfx]) + '</h3>',
+    '  <p class="summary">' + esc(item["summary" + sfx]) + '</p>',
+    '  <div class="facts">',
+    '    <p class="fv">' + esc(item["venue" + sfx]) + '</p>',
+    '    <p class="fs">' + esc(item["subway" + sfx]) + '</p>',
+    '    <p class="fw"><span>' + esc(fmtRange(item, filterState.lang)) + '</span><span class="dsep" aria-hidden="true">·</span><span class="entry">' + esc(entry) + '</span></p>',
+    hours ? '    <p class="fh">' + esc(hours) + '</p>' : '',
+    '  </div>',
+    '  <div class="actions">',
+    '    <a class="act primary" href="' + esc(item.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(L.actInfo) + '</a>',
+    '    <a class="act" href="' + esc(item.mapUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(L.actMap) + '</a>',
+    '  </div>',
+    '</article>'
+  ].join("\n");
+}
+
+function matchDistrict(item, district) {
+  if (district === "all") return true;
+  if (district === "myeongdong") return item.district === "myeongdong" || item.district === "other";
+  return item.district === district;
+}
+
+function render() {
+  var L = UI[filterState.lang];
+  var all = ITEMS.map(function (it) { return { it: it, st: getState(it) }; });
+
+  // Stat strip — always computed from the full ITEMS array
+  var liveCount = all.filter(function (x) { return x.st.state === "live"; }).length;
+  var endingCount = all.filter(function (x) { return x.st.state === "live" && x.st.days <= 7; }).length;
+  var popupCount = ITEMS.filter(function (x) { return x.category === "popup"; }).length;
+  var saleCount = ITEMS.filter(function (x) { return x.category === "sale"; }).length;
+  document.getElementById("statLive").textContent = liveCount;
+  document.getElementById("statEnding").textContent = endingCount;
+  document.getElementById("statPopup").textContent = popupCount;
+  document.getElementById("statSale").textContent = saleCount;
+
+  // Filter + sort: live first (ending soonest first), then upcoming (opening soonest first)
+  var list = all.filter(function (x) {
+    if (x.st.state === "ended") return false;
+    if (filterState.category !== "all" && x.it.category !== filterState.category) return false;
+    if (!matchDistrict(x.it, filterState.district)) return false;
+    if (filterState.status === "live" && x.st.state !== "live") return false;
+    if (filterState.status === "upcoming" && x.st.state !== "upcoming") return false;
+    return true;
+  }).sort(function (a, b) {
+    if (a.st.state !== b.st.state) return a.st.state === "live" ? -1 : 1;
+    var ka = a.st.state === "live" ? a.it.endDate : a.it.startDate;
+    var kb = b.st.state === "live" ? b.it.endDate : b.it.startDate;
+    if (ka !== kb) return ka < kb ? -1 : 1;
+    var sa = a.st.state === "live" ? a.it.startDate : a.it.endDate;
+    var sb = b.st.state === "live" ? b.it.startDate : b.it.endDate;
+    if (sa !== sb) return sa < sb ? -1 : 1;
+    return a.it.id < b.it.id ? -1 : 1;
+  });
+
+  var grid = document.getElementById("grid");
+  grid.innerHTML = list.map(function (x) { return cardHTML(x.it, L); }).join("\n");
+  document.getElementById("empty").hidden = list.length > 0;
+  document.getElementById("count").textContent = L.count(list.length);
+
+  var pills = document.querySelectorAll(".pill[data-group]");
+  Array.prototype.forEach.call(pills, function (p) {
+    var on = filterState[p.getAttribute("data-group")] === p.getAttribute("data-value");
+    p.classList.toggle("is-active", on);
+    p.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+
+function applyLang(lang) {
+  if (LANGS.indexOf(lang) === -1) lang = "en";
+  filterState.lang = lang;
+  var L = UI[lang];
+  document.documentElement.lang = HTML_LANG[lang];
+  document.documentElement.setAttribute("data-lang", lang);
+  document.title = L.docTitle;
+
+  var nodes = document.querySelectorAll("[data-i18n]");
+  Array.prototype.forEach.call(nodes, function (el) {
+    var k = el.getAttribute("data-i18n");
+    if (typeof L[k] === "string") el.textContent = L[k];
+  });
+  var ariaNodes = document.querySelectorAll("[data-i18n-aria]");
+  Array.prototype.forEach.call(ariaNodes, function (el) {
+    var k = el.getAttribute("data-i18n-aria");
+    if (typeof L[k] === "string") el.setAttribute("aria-label", L[k]);
+  });
+  var btns = document.querySelectorAll(".lang-btn");
+  Array.prototype.forEach.call(btns, function (b) {
+    var on = b.getAttribute("data-lang") === lang;
+    b.classList.toggle("is-active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+
+  render();
+}
+
+function detectLang() {
+  try {
+    var saved = localStorage.getItem(LANG_KEY);
+    if (saved && LANGS.indexOf(saved) !== -1) return saved;
+  } catch (e) {}
+  var n = (navigator.language || "en").toLowerCase();
+  if (n.indexOf("ko") === 0) return "kr";
+  if (n.indexOf("ja") === 0) return "jp";
+  if (n.indexOf("zh") === 0) return "cn";
+  return "en";
+}
+
+/* ---------- 7) Optional monetization (renders only when configured) ---------- */
+function initMonetization() {
+  var m = MONETIZATION;
+  var links = [
+    ["Klook", m.klookUrl],
+    ["Trip.com", m.tripcomUrl],
+    ["Agoda", m.agodaUrl]
+  ].filter(function (p) { return typeof p[1] === "string" && p[1].trim() !== ""; });
+
+  if (links.length) {
+    var sec = document.createElement("section");
+    sec.className = "aff";
+    var title = document.createElement("h2");
+    title.textContent = "Plan your Seoul trip";
+    var box = document.createElement("div");
+    box.className = "aff-links";
+    links.forEach(function (p) {
+      var a = document.createElement("a");
+      a.href = p[1].trim();
+      a.target = "_blank";
+      a.rel = "noopener noreferrer sponsored";
+      a.textContent = p[0] + " ↗";
+      box.appendChild(a);
+    });
+    sec.appendChild(title);
+    sec.appendChild(box);
+    document.getElementById("affSlot").appendChild(sec);
+  }
+
+  if (typeof m.adsenseClient === "string" && m.adsenseClient.trim() !== "") {
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(m.adsenseClient.trim());
+    s.crossOrigin = "anonymous";
+    document.head.appendChild(s);
+  }
+}
+
+/* ---------- 8) Events + boot ---------- */
+document.getElementById("filters").addEventListener("click", function (e) {
+  var pill = e.target.closest ? e.target.closest(".pill") : null;
+  if (!pill) return;
+  var group = pill.getAttribute("data-group");
+  var value = pill.getAttribute("data-value");
+  if (group && value) {
+    filterState[group] = value;
+    render();
+  }
+});
+
+document.querySelector(".lang").addEventListener("click", function (e) {
+  var btn = e.target.closest ? e.target.closest(".lang-btn") : null;
+  if (!btn) return;
+  var lang = btn.getAttribute("data-lang");
+  if (LANGS.indexOf(lang) === -1) return;
+  try { localStorage.setItem(LANG_KEY, lang); } catch (err) {}
+  applyLang(lang);
+});
+
+document.getElementById("resetBtn").addEventListener("click", function () {
+  filterState.category = "all";
+  filterState.district = "all";
+  filterState.status = "all";
+  render();
+});
+
+initMonetization();
+applyLang(detectLang());
+</script>
+</body>
+</html>
