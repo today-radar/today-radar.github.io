@@ -16,8 +16,15 @@
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2"> (function () { var script = document.createElement("script"); script.async = 1; script.setAttribute("data-cmp-ab","2"); script.src = 'https://tpembars.com/NjI1OTQz.js?t=625943'; document.head.appendChild(script); })(); </script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Seoul Drop Radar · Pop-ups &amp; Beauty Deals</title>
-<meta name="description" content="A clean, hand-checked radar of Seoul pop-up stores and K-beauty sales — Seongsu, The Hyundai Seoul, Hongdae, Myeongdong and beyond. EN · JP · 中文 · KR." />
+<title>SEOUL NOW · Pop-ups &amp; Beauty Deals</title>
+<meta name="description" content="Seoul pop-up stores and K-beauty sales, hand-checked — Seongsu, The Hyundai Seoul, Hongdae, Myeongdong and beyond. EN · JP · 中文 · KR." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="SEOUL NOW · Pop-ups &amp; Beauty Deals" />
+<meta property="og:description" content="Seoul pop-up stores and K-beauty sales, hand-checked — Seongsu, The Hyundai Seoul, Hongdae, Myeongdong and beyond." />
+<meta property="og:url" content="https://today-radar.github.io/seoul-radar/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="SEOUL NOW · Pop-ups &amp; Beauty Deals" />
+<meta name="twitter:description" content="Seoul pop-up stores and K-beauty sales, hand-checked — Seongsu, The Hyundai Seoul, Hongdae, Myeongdong and beyond." />
 <meta name="theme-color" content="#fafafa" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%2315803d'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -122,7 +129,7 @@
 
   .cat:focus-visible, .gps:focus-visible, .clear:focus-visible, .hint:focus-visible,
   .status-toggle button:focus-visible, .lang-btn:focus-visible, .act:focus-visible,
-  .foot-link:focus-visible, .pill:focus-visible {
+  .foot-link:focus-visible, .pill:focus-visible, .ess-card:focus-visible {
     outline: 2px solid var(--accent); outline-offset: 2px;
   }
 
@@ -276,12 +283,29 @@
   }
   .empty .pill:hover { border-color: #d4d4d8; color: var(--ink); }
 
-  /* ---------- Optional affiliate block (renders only when configured) ---------- */
-  .aff { margin: 36px 0 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-  .aff h2 { margin: 0 0 12px; font-size: 14px; font-weight: 600; }
-  .aff-links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .aff-links a { font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; padding: 8px 14px; border: 1px solid var(--accent-line); border-radius: 999px; background: var(--accent-soft); }
-  .aff-links a:hover { color: #166534; }
+  /* ---------- Seoul Trip Essentials — quiet editorial affiliate row (Travelpayouts) ---------- */
+  .ess { margin: 42px 0 0; }
+  .ess[hidden] { display: none; }
+  .ess-title {
+    margin: 0 0 12px; font-size: 11.5px; font-weight: 600; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  html[data-lang="kr"] .ess-title, html[data-lang="jp"] .ess-title, html[data-lang="cn"] .ess-title,
+  html[data-lang="kr"] .ess-label, html[data-lang="jp"] .ess-label, html[data-lang="cn"] .ess-label { letter-spacing: .04em; text-transform: none; }
+  .ess-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .ess-card {
+    display: flex; flex-direction: column; gap: 3px; min-width: 0;
+    padding: 14px 16px 15px; border: 1px solid var(--line); border-radius: 14px;
+    background: var(--surface); color: var(--ink); text-decoration: none;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .ess-card:hover { border-color: #d4d4d8; transform: translateY(-1px); }
+  .ess-label { font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .ess-name { font-size: 15px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; color: var(--ink); }
+  .ess-card:hover .ess-name { color: var(--accent); }
+  .ess-desc { font-size: 12.5px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+  html[data-lang="kr"] .ess-desc { word-break: keep-all; }
+  .ess-note { margin: 9px 0 0; font-size: 10.5px; line-height: 1.5; color: #a1a1aa; }
 
   /* ---------- Footer ---------- */
   .foot {
@@ -315,6 +339,10 @@
     .card .title { font-size: 17.5px; }
     .brandline.is-sale { font-size: 14.5px; }
     .foot { margin-top: 40px; }
+    .ess { margin-top: 32px; }
+    .ess-grid { grid-template-columns: 1fr; gap: 8px; }
+    .ess-card { padding: 12px 14px 13px; }
+    .ess-name { font-size: 14.5px; }
   }
 </style>
 </head>
@@ -322,7 +350,7 @@
 <div class="wrap">
 
   <header class="topbar">
-    <span class="wordmark">Seoul Drop Radar</span>
+    <span class="wordmark">SEOUL NOW</span>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" class="lang-btn" data-lang="jp" aria-pressed="false">JP</button>
@@ -332,7 +360,7 @@
   </header>
 
   <section class="hero">
-    <h1 data-i18n="title">Seoul Drop Radar</h1>
+    <h1 data-i18n="title">SEOUL NOW</h1>
     <p class="sub" data-i18n="subtitle">Pop-ups, beauty drops and season sales across Seoul — Seongsu, The Hyundai, Hongdae and beyond.</p>
     <p class="updated"><span class="pulse" aria-hidden="true"></span><span data-i18n="updated">Updated 2026.12.27</span></p>
   </section>
@@ -380,10 +408,34 @@
     <button type="button" class="pill" id="resetBtn" data-i18n="reset">Show all</button>
   </div>
 
-  <div id="affSlot"></div>
+  <div id="affSlot">
+    <!-- Seoul Trip Essentials — quiet affiliate row (Travelpayouts: project Today-radar 830664 · trs 625943 · sub_id seoul-radar).
+         URLs are hydrated from MONETIZATION.essentials below; a card with an empty url is removed and the section stays hidden. -->
+    <section class="ess" id="essentials" aria-labelledby="essTitle" hidden>
+      <h2 class="ess-title" id="essTitle" data-i18n="essTitle">Seoul Trip Essentials</h2>
+      <div class="ess-grid">
+        <a class="ess-card" data-aff="klook" data-id="aff-klook" data-brand="Klook" href="https://klook.tpm.li/uojCqz98" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="ess-label" data-i18n="essKlookLabel">Tours &amp; Transit</span>
+          <span class="ess-name">Klook ↗</span>
+          <span class="ess-desc" data-i18n="essKlookDesc">Seoul tours, attraction passes and AREX airport train tickets</span>
+        </a>
+        <a class="ess-card" data-aff="airalo" data-id="aff-airalo" data-brand="Airalo" href="https://airalo.tpm.li/IOLMYahc" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="ess-label" data-i18n="essAiraloLabel">eSIM</span>
+          <span class="ess-name">Airalo ↗</span>
+          <span class="ess-desc" data-i18n="essAiraloDesc">Korea eSIM data — connect the moment you land</span>
+        </a>
+        <a class="ess-card" data-aff="radical" data-id="aff-radical" data-brand="Radical Storage" href="https://radicalstorage.tpm.li/4XyD4GXx" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="ess-label" data-i18n="essRadicalLabel">Luggage</span>
+          <span class="ess-name">Radical Storage ↗</span>
+          <span class="ess-desc" data-i18n="essRadicalDesc">Luggage storage near Seoul Station, Myeongdong and Hongdae</span>
+        </a>
+      </div>
+      <p class="ess-note" data-i18n="essNote">Contains affiliate links — if you book through these, SEOUL NOW may earn a small commission at no extra cost to you.</p>
+    </section>
+  </div>
 
   <footer class="foot">
-    <p class="foot-note" data-i18n="footerNote">Dates, hours and entry rules can change — check the official source before you go. Seoul Drop Radar is an independent guide and is not affiliated with any brand.</p>
+    <p class="foot-note" data-i18n="footerNote">Dates, hours and entry rules can change — check the official source before you go. SEOUL NOW is an independent guide and is not affiliated with any brand.</p>
     <div class="foot-links">
       <a class="foot-link is-quiet" href="https://today-radar.github.io/privacy.html" data-i18n="footerPrivacy">Privacy</a>
       <a class="foot-link" href="/" data-i18n="footerToday">Today Radar ↗</a>
@@ -393,16 +445,23 @@
 </div>
 <script>
 /* ============================================================
-   SEOUL DROP RADAR — single-file static page (no build step)
+   SEOUL NOW — single-file static page (no build step)
    Data snapshot: 2026-12-27 (KST). See work/seoul-radar/data_notes.md
    ============================================================ */
 
-/* ---------- 1) Monetization config (leave empty = nothing renders) ---------- */
+/* ---------- 1) Monetization config (empty url = that card is not rendered) ---------- */
 const MONETIZATION = {
   adsenseClient: "ca-pub-4185242267313836",   // same AdSense account as today-radar.github.io (Auto Ads script is in <head>)
-  klookUrl: "",        // e.g. "https://www.klook.com/..."
-  tripcomUrl: "",
-  agodaUrl: ""
+  // Travelpayouts affiliate links — project Today-radar (ID 830664 · trs 625943 · sub_id seoul-radar), created 2026-12-27.
+  //   Klook campaign 137 → Seoul things-to-do page      (2–5%, 7–30-day cookie; year-end boost through 12/31)
+  //   Airalo campaign 541 → South Korea eSIM page        (12%, 30-day cookie)
+  //   Radical Storage campaign 209 → Seoul luggage page  (10%)
+  // Each short URL redirects to the program's Seoul page with the affiliate marker (marker=830664). Replace a url here to swap a link.
+  essentials: [
+    { key: "klook",   id: "aff-klook",   brand: "Klook",           url: "https://klook.tpm.li/uojCqz98" },
+    { key: "airalo",  id: "aff-airalo",  brand: "Airalo",          url: "https://airalo.tpm.li/IOLMYahc" },
+    { key: "radical", id: "aff-radical", brand: "Radical Storage", url: "https://radicalstorage.tpm.li/4XyD4GXx" }
+  ]
 };
 
 /* ---------- 1b) Analytics helper (optional: no-op when gtag is blocked) ---------- */
@@ -421,8 +480,8 @@ const GPS_TIMEOUT_MS = 12000;
 /* ---------- 3) UI strings ---------- */
 const UI = {
   en: {
-    docTitle: "Seoul Drop Radar · Pop-ups & Beauty Deals",
-    title: "Seoul Drop Radar",
+    docTitle: "SEOUL NOW · Pop-ups & Beauty Deals",
+    title: "SEOUL NOW",
     subtitle: "Pop-ups, beauty drops and season sales across Seoul — Seongsu, The Hyundai, Hongdae and beyond.",
     updated: "Updated 2026.12.27",
     fCatAll: "All", fCatPopup: "Pop-up", fCatSale: "Beauty & Sale",
@@ -434,9 +493,17 @@ const UI = {
     actInfo: "Info ↗", actMap: "Map ↗",
     empty: "No listings match these filters.", reset: "Show all",
     count: function (n) { return n + (n === 1 ? " listing" : " listings"); },
-    footerNote: "Dates, hours and entry rules can change — check the official source before you go. Seoul Drop Radar is an independent guide and is not affiliated with any brand.",
+    footerNote: "Dates, hours and entry rules can change — check the official source before you go. SEOUL NOW is an independent guide and is not affiliated with any brand.",
     footerToday: "Today Radar ↗",
     footerPrivacy: "Privacy",
+    essTitle: "Seoul Trip Essentials",
+    essKlookLabel: "Tours & Transit",
+    essKlookDesc: "Seoul tours, attraction passes and AREX airport train tickets",
+    essAiraloLabel: "eSIM",
+    essAiraloDesc: "Korea eSIM data — connect the moment you land",
+    essRadicalLabel: "Luggage",
+    essRadicalDesc: "Luggage storage near Seoul Station, Myeongdong and Hongdae",
+    essNote: "Contains affiliate links — if you book through these, SEOUL NOW may earn a small commission at no extra cost to you.",
     ariaCategories: "Categories", ariaStatus: "Status", ariaFilters: "Filters",
     searchPlaceholder: "Search area, station, or brand...",
     searchAria: "Search area, station, or brand",
@@ -452,8 +519,8 @@ const UI = {
     scopeCitywide: "Citywide"
   },
   kr: {
-    docTitle: "서울 드롭 레이더 · 팝업·뷰티 세일",
-    title: "서울 드롭 레이더",
+    docTitle: "SEOUL NOW · 팝업·뷰티 세일",
+    title: "SEOUL NOW",
     subtitle: "성수·더현대·홍대·명동의 팝업스토어와 뷰티·세일을 한눈에 정리했어요.",
     updated: "업데이트 2026.12.27",
     fCatAll: "전체", fCatPopup: "팝업", fCatSale: "뷰티·세일",
@@ -465,9 +532,17 @@ const UI = {
     actInfo: "정보 ↗", actMap: "지도 ↗",
     empty: "조건에 맞는 일정이 없어요.", reset: "전체 보기",
     count: function (n) { return n + "곳"; },
-    footerNote: "일정·운영시간·입장 방식은 바뀔 수 있으니 방문 전 공식 안내를 확인하세요. 서울 드롭 레이더는 독립 정보 가이드로, 어떤 브랜드와도 무관합니다.",
+    footerNote: "일정·운영시간·입장 방식은 바뀔 수 있으니 방문 전 공식 안내를 확인하세요. SEOUL NOW는 독립 정보 가이드로, 어떤 브랜드와도 무관합니다.",
     footerToday: "Today Radar ↗",
     footerPrivacy: "개인정보처리방침",
+    essTitle: "서울 여행 준비물",
+    essKlookLabel: "투어·교통",
+    essKlookDesc: "서울 투어, 명소 패스, AREX 공항철도",
+    essAiraloLabel: "eSIM",
+    essAiraloDesc: "한국 eSIM — 도착하자마자 바로 연결",
+    essRadicalLabel: "짐 보관",
+    essRadicalDesc: "서울역·명동·홍대 근처 짐 보관",
+    essNote: "제휴 링크 포함 — 링크를 통해 예약하면 추가 비용 없이 소정의 수수료를 받을 수 있어요.",
     ariaCategories: "카테고리", ariaStatus: "상태", ariaFilters: "필터",
     searchPlaceholder: "지역·역·브랜드 검색",
     searchAria: "지역, 역, 브랜드 검색",
@@ -483,8 +558,8 @@ const UI = {
     scopeCitywide: "시내 전역"
   },
   jp: {
-    docTitle: "ソウル ドロップ レーダー · ポップアップ＆セール",
-    title: "ソウル ドロップ レーダー",
+    docTitle: "SEOUL NOW · ポップアップ＆セール",
+    title: "SEOUL NOW",
     subtitle: "ソンス・ザ・ヒョンデ・ホンデ・明洞のポップアップとビューティーセールを一枚に。",
     updated: "更新 2026.12.27",
     fCatAll: "すべて", fCatPopup: "ポップアップ", fCatSale: "ビューティー・セール",
@@ -496,9 +571,17 @@ const UI = {
     actInfo: "詳細 ↗", actMap: "地図 ↗",
     empty: "条件に合う情報がありません。", reset: "すべて表示",
     count: function (n) { return n + "件"; },
-    footerNote: "日程・営業時間・入場方法は変更されることがあります。お出かけ前に公式情報をご確認ください。Seoul Drop Radarは独立した情報ガイドであり、各ブランドとは関係ありません。",
+    footerNote: "日程・営業時間・入場方法は変更されることがあります。お出かけ前に公式情報をご確認ください。SEOUL NOWは独立した情報ガイドであり、各ブランドとは関係ありません。",
     footerToday: "Today Radar ↗",
     footerPrivacy: "プライバシーポリシー",
+    essTitle: "ソウル旅行の必需品",
+    essKlookLabel: "ツアー・交通",
+    essKlookDesc: "ソウルのツアー、アトラクションパス、AREX 空港鉄道",
+    essAiraloLabel: "eSIM",
+    essAiraloDesc: "韓国 eSIM — 到着後すぐに接続",
+    essRadicalLabel: "荷物預かり",
+    essRadicalDesc: "ソウル駅・明洞・ホンデ周辺の荷物預かり",
+    essNote: "アフィリエイトリンクを含みます — 予約により、追加費用なしで少額の手数料を受け取ることがあります。",
     ariaCategories: "カテゴリー", ariaStatus: "ステータス", ariaFilters: "フィルター",
     searchPlaceholder: "エリア・駅・ブランドで検索",
     searchAria: "エリア、駅、ブランドで検索",
@@ -514,8 +597,8 @@ const UI = {
     scopeCitywide: "市内全域"
   },
   cn: {
-    docTitle: "首尔快闪雷达 · 快闪店与美妆优惠",
-    title: "首尔快闪雷达",
+    docTitle: "SEOUL NOW · 快闪店与美妆优惠",
+    title: "SEOUL NOW",
     subtitle: "圣水、The Hyundai、弘大、明洞的快闪店与美妆优惠，一页看清。",
     updated: "更新于 2026.12.27",
     fCatAll: "全部", fCatPopup: "快闪", fCatSale: "美妆·优惠",
@@ -527,9 +610,17 @@ const UI = {
     actInfo: "详情 ↗", actMap: "地图 ↗",
     empty: "没有符合条件的信息。", reset: "查看全部",
     count: function (n) { return n + " 条"; },
-    footerNote: "日期、营业时间和入场方式可能有变，出行前请以官方信息为准。Seoul Drop Radar 是独立资讯指南，与任何品牌无关。",
+    footerNote: "日期、营业时间和入场方式可能有变，出行前请以官方信息为准。SEOUL NOW 是独立资讯指南，与任何品牌无关。",
     footerToday: "Today Radar ↗",
     footerPrivacy: "隐私政策",
+    essTitle: "首尔旅行必备",
+    essKlookLabel: "观光·交通",
+    essKlookDesc: "首尔观光团、景点通票与 AREX 机场铁路",
+    essAiraloLabel: "eSIM",
+    essAiraloDesc: "韩国 eSIM — 落地即可联网",
+    essRadicalLabel: "行李寄存",
+    essRadicalDesc: "首尔站、明洞、弘大附近的行李寄存",
+    essNote: "包含联盟链接 — 通过链接预订，我们可能在不增加您费用的情况下获得少量佣金。",
     ariaCategories: "分类", ariaStatus: "状态", ariaFilters: "筛选",
     searchPlaceholder: "搜索地区、车站或品牌…",
     searchAria: "搜索地区、车站或品牌",
@@ -1224,30 +1315,35 @@ function detectLang() {
 /* ---------- 7) Optional monetization (renders only when configured) ---------- */
 function initMonetization() {
   var m = MONETIZATION;
-  var links = [
-    ["Klook", m.klookUrl],
-    ["Trip.com", m.tripcomUrl],
-    ["Agoda", m.agodaUrl]
-  ].filter(function (p) { return typeof p[1] === "string" && p[1].trim() !== ""; });
 
-  if (links.length) {
-    var sec = document.createElement("section");
-    sec.className = "aff";
-    var title = document.createElement("h2");
-    title.textContent = "Plan your Seoul trip";
-    var box = document.createElement("div");
-    box.className = "aff-links";
-    links.forEach(function (p) {
-      var a = document.createElement("a");
-      a.href = p[1].trim();
-      a.target = "_blank";
-      a.rel = "noopener noreferrer sponsored";
-      a.textContent = p[0] + " ↗";
-      box.appendChild(a);
+  // Seoul Trip Essentials — 3 quiet affiliate cards, hydrated from MONETIZATION.essentials (empty url = card removed)
+  var sec = document.getElementById("essentials");
+  if (sec) {
+    var list = (m && m.essentials) || [];
+    var shown = 0;
+    Array.prototype.forEach.call(sec.querySelectorAll("a.ess-card"), function (a) {
+      var key = a.getAttribute("data-aff");
+      var cfg = null;
+      for (var i = 0; i < list.length; i++) { if (list[i].key === key) { cfg = list[i]; break; } }
+      var url = cfg && typeof cfg.url === "string" ? cfg.url.trim() : "";
+      if (!url) { a.parentNode.removeChild(a); return; }
+      a.href = url;
+      a.setAttribute("data-id", cfg.id || ("aff-" + key));
+      a.setAttribute("data-brand", cfg.brand || "");
+      shown++;
     });
-    sec.appendChild(title);
-    sec.appendChild(box);
-    document.getElementById("affSlot").appendChild(sec);
+    sec.hidden = shown === 0;
+    if (shown) {
+      sec.addEventListener("click", function (e) {
+        var a = e.target.closest ? e.target.closest("a.ess-card") : null;
+        if (!a) return;
+        trackEvent("radar_outbound_click", {
+          id: a.getAttribute("data-id") || "",
+          brand: a.getAttribute("data-brand") || "",
+          link_type: "affiliate"
+        });
+      });
+    }
   }
 
   // AdSense Auto Ads is already loaded by the static <head> tag (ca-pub-4185242267313836).
