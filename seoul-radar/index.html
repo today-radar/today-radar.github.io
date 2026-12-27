@@ -22,28 +22,32 @@
 <meta property="og:title" content="SEOUL NOW · Pop-ups &amp; Beauty Deals" />
 <meta property="og:description" content="Seoul pop-up stores and K-beauty sales, hand-checked — Seongsu, The Hyundai Seoul, Hongdae, Myeongdong and beyond." />
 <meta property="og:url" content="https://today-radar.github.io/seoul-radar/" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content="https://today-radar.github.io/seoul-radar/logo-seoul-now.png" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="SEOUL NOW · Pop-ups &amp; Beauty Deals" />
+<meta name="twitter:image" content="https://today-radar.github.io/seoul-radar/logo-seoul-now.png" />
 <meta name="twitter:description" content="Seoul pop-up stores and K-beauty sales, hand-checked — Seongsu, The Hyundai Seoul, Hongdae, Myeongdong and beyond." />
-<meta name="theme-color" content="#fafafa" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%2315803d'/%3E%3C/svg%3E" />
+<meta name="theme-color" content="#ffffff" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%231E1E22'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23F398BD'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
 <style>
   *, *::before, *::after { box-sizing: border-box; }
 
   :root {
-    --bg: #fafafa;
+    --bg: #ffffff;            /* white paper */
     --surface: #ffffff;
-    --ink: #18181b;
-    --ink-2: #3f3f46;
-    --muted: #71717a;
-    --line: #e4e4e7;
-    --line-soft: #f1f1f3;
-    --accent: #15803d;
-    --accent-soft: #f0fdf4;
-    --accent-line: #c9e7d2;
+    --ink: #1E1E22;           /* charcoal */
+    --ink-2: #3a3a41;
+    --muted: #73737b;
+    --line: #e8e6e7;
+    --line-soft: #f3f1f2;
+    --accent: #BE2F68;        /* deep rose — readable text/links (5.5:1 on white) */
+    --accent-soft: #fdf0f5;   /* pale pink wash */
+    --accent-line: #f3c7da;   /* pink hairline */
+    --pink: #f398bd;          /* logo pink — decorative only */
+    --serif: 'Playfair Display', 'Times New Roman', Georgia, serif;
     --radius: 16px;
     --pad: 24px;
   }
@@ -69,44 +73,40 @@
 
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--pad); }
 
-  /* ---------- Top bar + language switch ---------- */
+  /* ---------- Masthead: logo + language index line ---------- */
   .topbar {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding-top: 22px;
+    padding: 22px 0 15px; border-bottom: 1px solid var(--ink);
   }
-  .wordmark {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 11.5px; font-weight: 600; letter-spacing: .14em; color: var(--muted);
-    text-transform: uppercase; white-space: nowrap;
-  }
-  .wordmark::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-  .lang {
-    display: inline-flex; align-items: center; gap: 2px; flex: none;
-    padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
-  }
+  .wordmark { display: inline-flex; align-items: center; flex: none; }
+  .brand-logo { display: block; height: 42px; width: auto; max-width: 62vw; }
+  .lang { display: inline-flex; align-items: center; gap: 16px; flex: none; }
   .lang-btn {
-    border: 0; background: transparent; font: inherit; cursor: pointer;
-    font-size: 12.5px; font-weight: 600; letter-spacing: .02em; line-height: 1;
-    color: #52525b; padding: 6px 10px; min-width: 36px; border-radius: 999px;
-    transition: background .15s ease, color .15s ease;
+    position: relative; border: 0; background: transparent; font: inherit; cursor: pointer;
+    font-size: 11px; font-weight: 600; letter-spacing: .14em; line-height: 1;
+    color: #a3a3aa; padding: 5px 0; min-width: 0; border-radius: 0;
+    transition: color .15s ease;
   }
   .lang-btn:hover { color: var(--ink); }
-  .lang-btn.is-active { background: var(--ink); color: #fff; }
+  .lang-btn.is-active { color: var(--ink); }
+  .lang-btn.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1.5px; background: var(--accent); }
 
-  /* ---------- Hero ---------- */
-  .hero { padding: 44px 0 6px; }
-  .hero h1 {
-    margin: 0 0 12px; font-weight: 700; letter-spacing: -.03em; line-height: 1.08;
-    font-size: clamp(30px, 4.4vw, 44px); color: var(--ink);
-  }
-  .sub { margin: 0; max-width: 620px; font-size: 15.5px; line-height: 1.55; color: var(--muted); }
+  /* ---------- Hero (folio meta + display serif) ---------- */
+  .hero { padding: 44px 0 8px; }
   .updated {
-    display: inline-flex; align-items: center; gap: 8px;
-    margin: 16px 0 0; padding: 6px 11px 6px 10px;
-    border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
-    font-size: 12.5px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums;
+    display: inline-flex; align-items: center; gap: 9px;
+    margin: 0 0 20px; padding: 0; border: 0; background: none; border-radius: 0;
+    font-size: 10.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--muted); font-variant-numeric: tabular-nums;
   }
-  .pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+  .pulse { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: none; }
+  .hero h1 {
+    margin: 0 0 20px; font-family: var(--serif); font-weight: 600;
+    letter-spacing: -.012em; line-height: .96;
+    font-size: clamp(46px, 6.6vw, 78px); color: var(--ink);
+  }
+  .sub { margin: 0; max-width: 560px; font-size: 15.5px; line-height: 1.66; color: #4b4b53; }
+  html[data-lang="kr"] .updated, html[data-lang="jp"] .updated, html[data-lang="cn"] .updated { letter-spacing: .06em; text-transform: none; }
 
   /* ---------- Category selector (hero space) ---------- */
   .cats {
@@ -125,7 +125,7 @@
   .cat-name { font-size: 19px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
   .cat-count { font-size: 12.5px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.2; }
   .cat.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .cat.is-active .cat-count { color: #a1a1aa; }
+  .cat.is-active .cat-count { color: var(--pink); }
 
   .cat:focus-visible, .gps:focus-visible, .clear:focus-visible, .hint:focus-visible,
   .status-toggle button:focus-visible, .lang-btn:focus-visible, .act:focus-visible,
@@ -270,7 +270,7 @@
   .act { font-size: 13px; font-weight: 600; letter-spacing: .01em; text-decoration: none; color: #52525b; }
   .act:hover { color: var(--ink); }
   .act.primary { color: var(--accent); }
-  .act.primary:hover { color: #166534; }
+  .act.primary:hover { color: #96214f; }
 
   /* ---------- Empty state ---------- */
   .empty { margin: 4px 0 0; padding: 56px 20px; text-align: center; background: var(--surface); border: 1px dashed #d4d4d8; border-radius: var(--radius); }
@@ -283,29 +283,32 @@
   }
   .empty .pill:hover { border-color: #d4d4d8; color: var(--ink); }
 
-  /* ---------- Seoul Trip Essentials — quiet editorial affiliate row (Travelpayouts) ---------- */
-  .ess { margin: 42px 0 0; }
+  /* ---------- Seoul Trip Essentials — editorial index row (Travelpayouts) ---------- */
+  .ess { margin: 52px 0 0; padding: 20px 0 0; border-top: 1px solid var(--ink); }
   .ess[hidden] { display: none; }
   .ess-title {
-    margin: 0 0 12px; font-size: 11.5px; font-weight: 600; letter-spacing: .14em;
-    text-transform: uppercase; color: var(--muted);
+    display: flex; align-items: center; gap: 9px;
+    margin: 0 0 16px; font-size: 11px; font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--ink);
   }
+  .ess-title::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pink); flex: none; }
   html[data-lang="kr"] .ess-title, html[data-lang="jp"] .ess-title, html[data-lang="cn"] .ess-title,
-  html[data-lang="kr"] .ess-label, html[data-lang="jp"] .ess-label, html[data-lang="cn"] .ess-label { letter-spacing: .04em; text-transform: none; }
-  .ess-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .ess-card {
-    display: flex; flex-direction: column; gap: 3px; min-width: 0;
-    padding: 14px 16px 15px; border: 1px solid var(--line); border-radius: 14px;
-    background: var(--surface); color: var(--ink); text-decoration: none;
-    transition: border-color .15s ease, transform .15s ease;
+  html[data-lang="kr"] .ess-label, html[data-lang="jp"] .ess-label, html[data-lang="cn"] .ess-label { letter-spacing: .05em; text-transform: none; }
+  .ess-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    counter-reset: ess; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
   }
-  .ess-card:hover { border-color: #d4d4d8; transform: translateY(-1px); }
-  .ess-label { font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .ess-name { font-size: 15px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; color: var(--ink); }
+  .ess-card { display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 20px 28px 22px 0; color: var(--ink); text-decoration: none; }
+  .ess-card + .ess-card { padding-left: 28px; border-left: 1px solid var(--line); }
+  .ess-label { display: flex; align-items: baseline; gap: 9px; font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .ess-label::before { counter-increment: ess; content: "0" counter(ess); font-size: 10.5px; font-weight: 500; letter-spacing: .04em; color: #a3a3aa; font-variant-numeric: tabular-nums; }
+  .ess-name { font-family: var(--serif); font-size: 24px; font-weight: 600; letter-spacing: -.01em; line-height: 1.16; color: var(--ink); transition: color .15s ease; }
+  .ess-arrow { display: inline-block; font-family: 'Inter', system-ui, sans-serif; font-size: 13px; font-weight: 500; color: var(--accent); margin-left: 4px; vertical-align: 2px; transition: transform .18s ease; }
   .ess-card:hover .ess-name { color: var(--accent); }
-  .ess-desc { font-size: 12.5px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+  .ess-card:hover .ess-arrow { transform: translate(2px, -2px); }
+  .ess-desc { font-size: 12.5px; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere; max-width: 32ch; }
   html[data-lang="kr"] .ess-desc { word-break: keep-all; }
-  .ess-note { margin: 9px 0 0; font-size: 10.5px; line-height: 1.5; color: #a1a1aa; }
+  .ess-note { margin: 11px 0 0; font-size: 10.5px; line-height: 1.5; color: #a3a3aa; }
 
   /* ---------- Footer ---------- */
   .foot {
@@ -322,11 +325,15 @@
   /* ---------- Mobile ---------- */
   @media (max-width: 680px) {
     :root { --pad: 18px; }
-    .topbar { padding-top: 18px; }
-    .hero { padding: 32px 0 4px; }
-    .hero h1 { font-size: 30px; }
-    .sub { font-size: 14.5px; }
-    .cats { gap: 8px; margin: 22px 0 12px; }
+    .topbar { padding: 16px 0 12px; }
+    .brand-logo { height: 30px; }
+    .lang { gap: 12px; }
+    .lang-btn { font-size: 10px; letter-spacing: .1em; }
+    .hero { padding: 30px 0 6px; }
+    .updated { margin-bottom: 14px; font-size: 10px; letter-spacing: .14em; }
+    .hero h1 { font-size: clamp(40px, 12vw, 54px); margin-bottom: 14px; }
+    .sub { font-size: 14.5px; line-height: 1.6; }
+    .cats { gap: 8px; margin: 24px 0 12px; }
     .cat { min-height: 80px; padding: 12px 10px; align-items: center; justify-content: center; text-align: center; gap: 3px; }
     .cat-name { font-size: 14px; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
     .cat-count { font-size: 11.5px; }
@@ -339,10 +346,13 @@
     .card .title { font-size: 17.5px; }
     .brandline.is-sale { font-size: 14.5px; }
     .foot { margin-top: 40px; }
-    .ess { margin-top: 32px; }
-    .ess-grid { grid-template-columns: 1fr; gap: 8px; }
-    .ess-card { padding: 12px 14px 13px; }
-    .ess-name { font-size: 14.5px; }
+    .ess { margin-top: 36px; padding-top: 16px; }
+    .ess-title { margin-bottom: 12px; }
+    .ess-grid { grid-template-columns: 1fr; }
+    .ess-card { padding: 15px 0 16px; }
+    .ess-card + .ess-card { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+    .ess-name { font-size: 21px; }
+    .ess-desc { max-width: none; }
   }
 </style>
 </head>
@@ -350,7 +360,7 @@
 <div class="wrap">
 
   <header class="topbar">
-    <span class="wordmark">SEOUL NOW</span>
+    <span class="wordmark"><img class="brand-logo" src="logo-seoul-now.png" alt="Seoul Now" width="1998" height="615" decoding="async" /></span>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" class="lang-btn" data-lang="jp" aria-pressed="false">JP</button>
@@ -360,9 +370,9 @@
   </header>
 
   <section class="hero">
+    <p class="updated"><span class="pulse" aria-hidden="true"></span><span data-i18n="updated">Updated 2026.12.27</span></p>
     <h1 data-i18n="title">SEOUL NOW</h1>
     <p class="sub" data-i18n="subtitle">Pop-ups, beauty drops and season sales across Seoul — Seongsu, The Hyundai, Hongdae and beyond.</p>
-    <p class="updated"><span class="pulse" aria-hidden="true"></span><span data-i18n="updated">Updated 2026.12.27</span></p>
   </section>
 
   <section class="cats" id="cats" role="tablist" aria-label="Categories" data-i18n-aria="ariaCategories">
@@ -416,17 +426,17 @@
       <div class="ess-grid">
         <a class="ess-card" data-aff="klook" data-id="aff-klook" data-brand="Klook" href="https://klook.tpm.li/uojCqz98" target="_blank" rel="sponsored noopener noreferrer">
           <span class="ess-label" data-i18n="essKlookLabel">Tours &amp; Transit</span>
-          <span class="ess-name">Klook ↗</span>
+          <span class="ess-name">Klook <span class="ess-arrow" aria-hidden="true">↗</span></span>
           <span class="ess-desc" data-i18n="essKlookDesc">Seoul tours, attraction passes and AREX airport train tickets</span>
         </a>
         <a class="ess-card" data-aff="airalo" data-id="aff-airalo" data-brand="Airalo" href="https://airalo.tpm.li/IOLMYahc" target="_blank" rel="sponsored noopener noreferrer">
           <span class="ess-label" data-i18n="essAiraloLabel">eSIM</span>
-          <span class="ess-name">Airalo ↗</span>
+          <span class="ess-name">Airalo <span class="ess-arrow" aria-hidden="true">↗</span></span>
           <span class="ess-desc" data-i18n="essAiraloDesc">Korea eSIM data — connect the moment you land</span>
         </a>
         <a class="ess-card" data-aff="radical" data-id="aff-radical" data-brand="Radical Storage" href="https://radicalstorage.tpm.li/4XyD4GXx" target="_blank" rel="sponsored noopener noreferrer">
           <span class="ess-label" data-i18n="essRadicalLabel">Luggage</span>
-          <span class="ess-name">Radical Storage ↗</span>
+          <span class="ess-name">Radical Storage <span class="ess-arrow" aria-hidden="true">↗</span></span>
           <span class="ess-desc" data-i18n="essRadicalDesc">Luggage storage near Seoul Station, Myeongdong and Hongdae</span>
         </a>
       </div>
