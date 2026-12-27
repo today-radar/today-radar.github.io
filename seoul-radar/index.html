@@ -73,13 +73,18 @@
 
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--pad); }
 
-  /* ---------- Masthead: logo + language index line ---------- */
+  /* ---------- Masthead: updated date + language index line ---------- */
   .topbar {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
     padding: 22px 0 15px; border-bottom: 1px solid var(--ink);
   }
-  .wordmark { display: inline-flex; align-items: center; flex: none; }
-  .brand-logo { display: block; height: 42px; width: auto; max-width: 62vw; }
+  .updated {
+    display: inline-flex; align-items: center; gap: 9px;
+    margin: 0; padding: 0; border: 0; background: none; border-radius: 0;
+    font-size: 10.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .pulse { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: none; }
   .lang { display: inline-flex; align-items: center; gap: 16px; flex: none; }
   .lang-btn {
     position: relative; border: 0; background: transparent; font: inherit; cursor: pointer;
@@ -91,20 +96,10 @@
   .lang-btn.is-active { color: var(--ink); }
   .lang-btn.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1.5px; background: var(--accent); }
 
-  /* ---------- Hero (folio meta + display serif) ---------- */
+  /* ---------- Hero (stamp logo + intro) ---------- */
   .hero { padding: 44px 0 8px; }
-  .updated {
-    display: inline-flex; align-items: center; gap: 9px;
-    margin: 0 0 20px; padding: 0; border: 0; background: none; border-radius: 0;
-    font-size: 10.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
-    color: var(--muted); font-variant-numeric: tabular-nums;
-  }
-  .pulse { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: none; }
-  .hero h1 {
-    margin: 0 0 20px; font-family: var(--serif); font-weight: 600;
-    letter-spacing: -.012em; line-height: .96;
-    font-size: clamp(46px, 6.6vw, 78px); color: var(--ink);
-  }
+  .hero h1 { margin: 0 0 22px; padding: 0; line-height: 0; }
+  .hero-logo { display: block; height: clamp(72px, 9vw, 108px); width: auto; max-width: 100%; }
   .sub { margin: 0; max-width: 560px; font-size: 15.5px; line-height: 1.66; color: #4b4b53; }
   html[data-lang="kr"] .updated, html[data-lang="jp"] .updated, html[data-lang="cn"] .updated { letter-spacing: .06em; text-transform: none; }
 
@@ -326,12 +321,12 @@
   @media (max-width: 680px) {
     :root { --pad: 18px; }
     .topbar { padding: 16px 0 12px; }
-    .brand-logo { height: 30px; }
     .lang { gap: 12px; }
     .lang-btn { font-size: 10px; letter-spacing: .1em; }
     .hero { padding: 30px 0 6px; }
-    .updated { margin-bottom: 14px; font-size: 10px; letter-spacing: .14em; }
-    .hero h1 { font-size: clamp(40px, 12vw, 54px); margin-bottom: 14px; }
+    .updated { font-size: 10px; letter-spacing: .14em; }
+    .hero h1 { margin-bottom: 16px; }
+    .hero-logo { width: min(300px, 82vw); height: auto; max-width: 100%; }
     .sub { font-size: 14.5px; line-height: 1.6; }
     .cats { gap: 8px; margin: 24px 0 12px; }
     .cat { min-height: 80px; padding: 12px 10px; align-items: center; justify-content: center; text-align: center; gap: 3px; }
@@ -360,7 +355,7 @@
 <div class="wrap">
 
   <header class="topbar">
-    <span class="wordmark"><img class="brand-logo" src="logo-seoul-now.png?v=2" alt="Seoul Now" width="1976" height="409" decoding="async" /></span>
+    <p class="updated"><span class="pulse" aria-hidden="true"></span><span data-i18n="updated">Updated 2026.12.27</span></p>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" class="lang-btn" data-lang="jp" aria-pressed="false">JP</button>
@@ -370,8 +365,7 @@
   </header>
 
   <section class="hero">
-    <p class="updated"><span class="pulse" aria-hidden="true"></span><span data-i18n="updated">Updated 2026.12.27</span></p>
-    <h1 data-i18n="title">SEOUL NOW</h1>
+    <h1><img class="hero-logo" src="logo-seoul-now.png?v=2" alt="SEOUL NOW" width="1976" height="409" decoding="async" /></h1>
     <p class="sub" data-i18n="subtitle">Pop-ups, beauty drops and season sales across Seoul — Seongsu, The Hyundai, Hongdae and beyond.</p>
   </section>
 
