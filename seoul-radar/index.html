@@ -48,7 +48,8 @@
     --accent-line: #f3c7da;   /* pink hairline */
     --pink: #f398bd;          /* logo pink — decorative only */
     --serif: 'Playfair Display', 'Times New Roman', Georgia, serif;
-    --radius: 16px;
+    --muted-strong: #5b5b64;  /* darker muted for index tabs + small controls — 6.4:1 on white (AA) */
+    --radius: 2px;            /* sharp editorial corners */
     --pad: 24px;
   }
 
@@ -96,31 +97,73 @@
   .lang-btn.is-active { color: var(--ink); }
   .lang-btn.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1.5px; background: var(--accent); }
 
-  /* ---------- Hero (stamp logo + intro) ---------- */
-  .hero { padding: 44px 0 8px; }
-  .hero h1 { margin: 0 0 22px; padding: 0; line-height: 0; }
+  /* ---------- Hero (stamp logo + intro + desktop magazine masthead column) ---------- */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 282px; align-items: stretch; padding: 34px 0 8px; }
+  .hero-main { min-width: 0; padding-right: 32px; }
+  .hero h1 { margin: 0 0 20px; padding: 0; line-height: 0; }
   .hero-logo { display: block; height: clamp(72px, 9vw, 108px); width: auto; max-width: 100%; }
   .sub { margin: 0; max-width: 560px; font-size: 15.5px; line-height: 1.66; color: #4b4b53; }
   html[data-lang="kr"] .updated, html[data-lang="jp"] .updated, html[data-lang="cn"] .updated { letter-spacing: .06em; text-transform: none; }
 
-  /* ---------- Category selector (hero space) ---------- */
+  /* Desktop hero right column: hairline divider + ISSUE meta + torn-paper cutout.
+     In normal flow inside its own column — never overlaps the logo, subtitle, search or cards. */
+  .hero-side {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    min-width: 0; padding: 2px 0 0 28px; border-left: 1px solid var(--ink);
+  }
+  .hero-meta { display: flex; flex-direction: column; gap: 5px; }
+  .hero-issue {
+    margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--ink); line-height: 1.3;
+  }
+  .hero-issue-sub {
+    margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); line-height: 1.45;
+  }
+  .hero-issue-upd {
+    margin: 2px 0 0; font-size: 12px; font-weight: 500; letter-spacing: .01em;
+    color: var(--muted-strong); line-height: 1.4; font-variant-numeric: tabular-nums;
+  }
+  html[data-lang="kr"] .hero-issue, html[data-lang="jp"] .hero-issue, html[data-lang="cn"] .hero-issue,
+  html[data-lang="kr"] .hero-issue-sub, html[data-lang="jp"] .hero-issue-sub, html[data-lang="cn"] .hero-issue-sub {
+    letter-spacing: .04em; text-transform: none;
+  }
+  .hero-cutout-wrap { display: flex; justify-content: flex-end; align-items: flex-end; flex: 1 1 auto; min-height: 0; }
+  .hero-cutout {
+    display: block; height: 206px; width: auto; max-width: 100%;
+    pointer-events: none; user-select: none;
+  }
+  @media (max-width: 900px) {
+    .hero { display: block; }
+    .hero-main { padding-right: 0; }
+    .hero-side { display: none; }
+  }
+
+  /* ---------- Editorial index tabs (magazine table of contents) ---------- */
   .cats {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
-    margin: 28px 0 14px;
+    display: flex; align-items: stretch; flex-wrap: nowrap;
+    margin: 26px 0 16px; padding: 0;
+    border-bottom: 1px solid #E5E5E7;
   }
   .cat {
     appearance: none; -webkit-appearance: none;
-    display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px;
-    min-width: 0; min-height: 92px; padding: 16px 20px 14px;
-    border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink);
-    font: inherit; text-align: left; cursor: pointer;
-    transition: background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+    position: relative; display: inline-flex; align-items: baseline; gap: 7px;
+    min-width: 0; min-height: 48px; margin: 0 36px 0 0; padding: 13px 2px 13px 0;
+    border: 0; border-radius: 0; background: none; color: var(--muted-strong);
+    font: inherit; font-size: 16px; font-weight: 600; letter-spacing: -.005em; line-height: 1.3;
+    white-space: nowrap; cursor: pointer; text-align: left;
+    transition: color .15s ease;
   }
-  .cat:hover { border-color: #d4d4d8; transform: translateY(-1px); }
-  .cat-name { font-size: 19px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
-  .cat-count { font-size: 12.5px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.2; }
-  .cat.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .cat.is-active .cat-count { color: var(--pink); }
+  .cat:last-child { margin-right: 0; }
+  .cat:hover { color: var(--ink); }
+  .cat.is-active { color: var(--ink); font-weight: 700; }
+  .cat.is-active::after { content: ""; position: absolute; left: 0; right: 2px; bottom: -1px; height: 2px; background: var(--accent); }
+  .cat-name { font-size: inherit; font-weight: inherit; letter-spacing: inherit; line-height: inherit; }
+  .cat-count {
+    font-size: 12.5px; font-weight: 600; letter-spacing: .01em; line-height: 1;
+    color: var(--muted-strong); font-variant-numeric: tabular-nums;
+  }
+  .cat.is-active .cat-count { color: var(--accent); }
 
   .cat:focus-visible, .gps:focus-visible, .clear:focus-visible, .hint:focus-visible,
   .status-toggle button:focus-visible, .lang-btn:focus-visible, .act:focus-visible,
@@ -134,16 +177,16 @@
   .search-ico { position: absolute; left: 14px; width: 16px; height: 16px; color: #a1a1aa; pointer-events: none; }
   #search {
     width: 100%; height: 46px; padding: 0 42px 0 38px;
-    border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink);
+    border: 1px solid #c9c9d0; border-radius: var(--radius); background: var(--surface); color: var(--ink);
     font: inherit; font-size: 14.5px; outline: none;
     transition: border-color .15s ease, box-shadow .15s ease;
   }
-  #search::placeholder { color: #a1a1aa; }
-  #search:focus { border-color: #a1a1aa; box-shadow: 0 0 0 3px rgba(24, 24, 27, .06); }
+  #search::placeholder { color: #73737b; }
+  #search:focus { border-color: #8e8e96; box-shadow: 0 0 0 3px rgba(24, 24, 27, .07); }
   #search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
   .clear {
     position: absolute; right: 8px; width: 28px; height: 28px; padding: 0;
-    border: 0; border-radius: 50%; background: #f4f4f5; color: #52525b;
+    border: 0; border-radius: var(--radius); background: #ececef; color: #3a3a41;
     font: inherit; font-size: 16px; line-height: 1; cursor: pointer;
     display: grid; place-items: center;
   }
@@ -151,84 +194,98 @@
   .clear[hidden] { display: none; }
   .gps {
     flex: none; height: 46px; padding: 0 16px;
-    border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink-2);
+    border: 1px solid #c9c9d0; border-radius: var(--radius); background: var(--surface); color: var(--ink-2);
     font: inherit; font-size: 13.5px; font-weight: 600;
     display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; cursor: pointer;
     transition: background .15s ease, border-color .15s ease, color .15s ease;
   }
   .gps svg { width: 15px; height: 15px; flex: none; }
-  .gps:hover { border-color: #d4d4d8; color: var(--ink); }
+  .gps:hover { border-color: #8e8e96; color: var(--ink); }
   .gps.is-active { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); }
   .gps.is-locating { opacity: .65; }
 
-  .hints { display: flex; flex-wrap: wrap; align-items: center; margin: 0 0 18px; padding-left: 2px; }
+  .hints { display: flex; flex-wrap: wrap; align-items: center; margin: 0 0 14px; padding-left: 2px; }
   .hint {
-    border: 0; background: none; padding: 2px 0; margin: 0;
-    font: inherit; font-size: 12px; color: var(--muted); cursor: pointer;
-    text-decoration: underline; text-decoration-color: #d4d4d8; text-underline-offset: 3px;
+    border: 0; background: none; padding: 7px 0; margin: 0;
+    font: inherit; font-size: 13px; font-weight: 500; color: #4b4b53; cursor: pointer;
+    text-decoration: underline; text-decoration-color: #b4b4bc; text-underline-offset: 3px;
   }
   .hint:hover { color: var(--ink); text-decoration-color: var(--ink); }
-  .hsep { font-size: 12px; color: #d4d4d8; margin: 0 8px; }
+  .hsep { font-size: 12px; color: #c4c4cb; margin: 0 10px; }
 
   .gpsmsg {
     margin: -6px 0 16px; padding: 10px 13px;
-    border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
     color: #52525b; font-size: 12.5px; line-height: 1.5;
   }
   .gpsmsg[hidden] { display: none; }
 
-  /* ---------- List bar + subtle status toggle ---------- */
-  .listbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 12px; min-height: 22px; }
-  .count { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .status-toggle { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; white-space: nowrap; }
+  /* ---------- List bar + subtle status toggle (same hairline aesthetic as the index tabs) ---------- */
+  .listbar {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    margin: 0; padding-bottom: 10px; border-bottom: 1px solid #E5E5E7; min-height: 22px;
+  }
+  .count { font-size: 12.5px; font-weight: 500; color: var(--muted-strong); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .status-toggle { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; white-space: nowrap; }
   .status-toggle button {
-    border: 0; background: none; margin: 0; padding: 2px 0;
-    font: inherit; font-size: 12px; color: var(--muted); cursor: pointer; line-height: 1.3;
+    border: 0; background: none; margin: 0; padding: 4px 0;
+    font: inherit; font-size: 12.5px; color: var(--muted-strong); cursor: pointer; line-height: 1.3;
   }
   .status-toggle button:hover { color: var(--ink); }
-  .status-toggle button.is-active { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-  .status-toggle .ssep { color: #d4d4d8; }
+  .status-toggle button.is-active { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+  .status-toggle .ssep { color: #c4c4cb; }
 
-  /* ---------- Card grid ---------- */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; align-items: stretch; }
+  /* ---------- Editorial gallery grid — sharp, no boxy cards ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 36px 28px; align-items: stretch; margin-top: 24px; }
 
   .card {
     display: flex; flex-direction: column; min-width: 0;
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-    overflow: hidden;
-    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
-  }
-  .card:hover {
-    border-color: #d4d4d8; transform: translateY(-1px);
-    box-shadow: 0 12px 30px -20px rgba(24, 24, 27, .28);
+    background: none; border: 0; border-radius: 0; padding-bottom: 18px;
+    border-bottom: 1px solid #E5E5E7;
   }
 
-  /* media */
-  .media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #f4f4f5; }
-  .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* media — subtle editorial tone so loud poster colors sit beside real-space photos */
+  .media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #f4f4f5; border-radius: var(--radius); }
+  .media img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: saturate(0.86) contrast(1.03); transition: filter .25s ease;
+  }
+  .card:hover .media img, .card:focus-within .media img { filter: saturate(1) contrast(1.03); }
   .media.is-broken img { display: none; }
   .media-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; padding: 16px 20px; }
   .media-fallback::before { content: ""; position: absolute; top: 16px; right: 16px; width: 54px; height: 54px; border-radius: 50%; border: 1px solid rgba(24, 24, 27, .08); }
-  .mf-kicker { font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); line-height: 1.3; }
+  .mf-kicker { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-strong); line-height: 1.3; }
   .mf-brand { font-size: 21px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; color: var(--ink-2); }
   .tone-warm { background: #f4f4f5; }
   .tone-sage { background: #eef3ef; }
   .tone-terracotta { background: #f7f1ed; }
 
-  /* body */
-  .card-body { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; padding: 16px 20px 14px; }
-  .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
-  .tag {
+  /* ONE sharp editorial tag overlaid at the top-left of the image (status; distance at top-right when GPS is on) */
+  .media-tag {
+    position: absolute; top: 8px; left: 8px; z-index: 2;
     display: inline-flex; align-items: center; line-height: 1;
-    padding: 5px 8px; border-radius: 6px; border: 1px solid var(--line);
-    font-size: 10.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
-    color: var(--muted); background: var(--surface); white-space: nowrap;
+    padding: 5px 7px 4px; border-radius: 1px;
+    background: var(--accent); color: #fff;
+    font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(30, 30, 34, .22);
   }
-  .tag-status.is-live { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); }
-  .tag-status.is-upcoming { color: #52525b; border-color: transparent; background: #f4f4f5; }
-  .tag-dist { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
-  .tag-dist.is-scope { color: var(--muted); border-color: var(--line); background: #fafafa; }
+  .media-tag.is-upcoming { background: var(--ink); }
+  .media-tag.is-ended { background: #52525b; }
+  .media-tag .dot { background: #fff; }
+  .media-tag.is-dist { left: auto; right: 8px; background: rgba(30, 30, 34, .9); letter-spacing: .02em; }
+  .media-tag.is-scope { background: rgba(30, 30, 34, .74); }
+  html[data-lang="kr"] .media-tag, html[data-lang="jp"] .media-tag, html[data-lang="cn"] .media-tag { letter-spacing: .04em; text-transform: none; }
   .dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: currentColor; margin-right: 5px; }
+
+  /* body — plain-text category kicker (no pill/border), brand line, bold title, venue/date meta */
+  .card-body { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; padding: 14px 1px 0; }
+  .kicker {
+    margin: 0 0 7px; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+    line-height: 1.3; color: var(--accent);
+  }
+  .kicker.is-popup { color: #52525b; }
+  html[data-lang="kr"] .kicker, html[data-lang="jp"] .kicker, html[data-lang="cn"] .kicker { letter-spacing: .06em; text-transform: none; }
 
   .brandline { margin: 0 0 6px; font-size: 13.5px; line-height: 1.4; }
   .brandline .brand { font-weight: 700; letter-spacing: -.005em; color: var(--ink-2); }
@@ -323,21 +380,22 @@
     .topbar { padding: 16px 0 12px; }
     .lang { gap: 12px; }
     .lang-btn { font-size: 10px; letter-spacing: .1em; }
-    .hero { padding: 30px 0 6px; }
+    .hero { padding: 26px 0 4px; }
     .updated { font-size: 10px; letter-spacing: .14em; }
     .hero h1 { margin-bottom: 16px; }
     .hero-logo { width: min(300px, 82vw); height: auto; max-width: 100%; }
     .sub { font-size: 14.5px; line-height: 1.6; }
-    .cats { gap: 8px; margin: 24px 0 12px; }
-    .cat { min-height: 80px; padding: 12px 10px; align-items: center; justify-content: center; text-align: center; gap: 3px; }
-    .cat-name { font-size: 14px; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
-    .cat-count { font-size: 11.5px; }
-    #search { height: 44px; font-size: 14px; padding: 0 38px 0 36px; }
+    .cats { justify-content: space-between; margin: 18px 0 14px; }
+    .cat { margin: 0; min-height: 48px; padding: 13px 0 12px; font-size: 14px; gap: 5px; }
+    .cat.is-active::after { right: 0; }
+    .cat-count { font-size: 12px; }
+    #search { height: 46px; font-size: 14px; padding: 0 40px 0 36px; }
     .search-ico { left: 12px; }
-    .gps { height: 44px; padding: 0 12px; font-size: 13px; gap: 6px; }
-    .hints { margin-bottom: 14px; }
-    .grid { grid-template-columns: 1fr; gap: 14px; }
-    .card-body { padding: 14px 18px 14px; }
+    .gps { height: 46px; padding: 0 13px; font-size: 13.5px; gap: 6px; }
+    .hints { margin-bottom: 12px; }
+    .grid { grid-template-columns: 1fr; gap: 26px; margin-top: 20px; }
+    .card { padding-bottom: 16px; }
+    .card-body { padding: 12px 0 0; }
     .card .title { font-size: 17.5px; }
     .brandline.is-sale { font-size: 14.5px; }
     .foot { margin-top: 40px; }
@@ -365,8 +423,20 @@
   </header>
 
   <section class="hero">
-    <h1><img class="hero-logo" src="logo-seoul-now.png?v=2" alt="SEOUL NOW" width="1976" height="409" decoding="async" /></h1>
-    <p class="sub" data-i18n="subtitle">Pop-ups, beauty drops and season sales across Seoul — Seongsu, The Hyundai, Hongdae and beyond.</p>
+    <div class="hero-main">
+      <h1><img class="hero-logo" src="logo-seoul-now.png?v=2" alt="SEOUL NOW" width="1976" height="409" decoding="async" /></h1>
+      <p class="sub" data-i18n="subtitle">Pop-ups, beauty drops and season sales across Seoul — Seongsu, The Hyundai, Hongdae and beyond.</p>
+    </div>
+    <aside class="hero-side" data-i18n-aria="ariaIssue" aria-label="Issue">
+      <div class="hero-meta">
+        <p class="hero-issue" data-i18n="heroIssue">ISSUE 01 · SEOUL</p>
+        <p class="hero-issue-sub" data-i18n="heroIssueSub">POP-UPS &amp; BEAUTY DROPS</p>
+        <p class="hero-issue-upd" data-i18n="heroIssueUpd">Updated daily · 00:00 KST</p>
+      </div>
+      <div class="hero-cutout-wrap">
+        <img class="hero-cutout" src="hero-cutout.png?v=1" alt="" width="640" height="756" decoding="async" aria-hidden="true" />
+      </div>
+    </aside>
   </section>
 
   <section class="cats" id="cats" role="tablist" aria-label="Categories" data-i18n-aria="ariaCategories">
@@ -487,6 +557,7 @@ const UI = {
     docTitle: "SEOUL NOW · Pop-ups & Beauty Deals",
     title: "SEOUL NOW",
     subtitle: "Pop-ups, beauty drops and season sales across Seoul — Seongsu, The Hyundai, Hongdae and beyond.",
+    heroIssue: "ISSUE 01 · SEOUL", heroIssueSub: "POP-UPS & BEAUTY DROPS", heroIssueUpd: "Updated daily · 00:00 KST", ariaIssue: "Issue",
     updated: "Updated 2026.12.27",
     fCatAll: "All", fCatPopup: "Pop-up", fCatSale: "Beauty & Sale",
     fDistSeongsu: "Seongsu", fDistHyundai: "The Hyundai", fDistHongdae: "Hongdae", fDistMyeongdong: "Myeongdong+", fDistOther: "Seoul",
@@ -526,6 +597,7 @@ const UI = {
     docTitle: "SEOUL NOW · 팝업·뷰티 세일",
     title: "SEOUL NOW",
     subtitle: "성수·더현대·홍대·명동의 팝업스토어와 뷰티·세일을 한눈에 정리했어요.",
+    heroIssue: "ISSUE 01 · SEOUL", heroIssueSub: "팝업 & 뷰티 드롭", heroIssueUpd: "매일 업데이트 · 00:00 KST", ariaIssue: "호",
     updated: "업데이트 2026.12.27",
     fCatAll: "전체", fCatPopup: "팝업", fCatSale: "뷰티·세일",
     fDistSeongsu: "성수", fDistHyundai: "더현대", fDistHongdae: "홍대", fDistMyeongdong: "명동+", fDistOther: "서울",
@@ -565,6 +637,7 @@ const UI = {
     docTitle: "SEOUL NOW · ポップアップ＆セール",
     title: "SEOUL NOW",
     subtitle: "ソンス・ザ・ヒョンデ・ホンデ・明洞のポップアップとビューティーセールを一枚に。",
+    heroIssue: "ISSUE 01 · SEOUL", heroIssueSub: "ポップアップ＆ビューティードロップ", heroIssueUpd: "毎日更新 · 00:00 KST", ariaIssue: "号",
     updated: "更新 2026.12.27",
     fCatAll: "すべて", fCatPopup: "ポップアップ", fCatSale: "ビューティー・セール",
     fDistSeongsu: "ソンス", fDistHyundai: "ザ・ヒョンデ", fDistHongdae: "ホンデ", fDistMyeongdong: "明洞＋", fDistOther: "ソウル",
@@ -604,6 +677,7 @@ const UI = {
     docTitle: "SEOUL NOW · 快闪店与美妆优惠",
     title: "SEOUL NOW",
     subtitle: "圣水、The Hyundai、弘大、明洞的快闪店与美妆优惠，一页看清。",
+    heroIssue: "ISSUE 01 · SEOUL", heroIssueSub: "快闪与美妆上新", heroIssueUpd: "每日更新 · 00:00 KST", ariaIssue: "期",
     updated: "更新于 2026.12.27",
     fCatAll: "全部", fCatPopup: "快闪", fCatSale: "美妆·优惠",
     fDistSeongsu: "圣水", fDistHyundai: "The Hyundai", fDistHongdae: "弘大", fDistMyeongdong: "明洞+", fDistOther: "首尔",
@@ -692,6 +766,7 @@ const ITEMS = [
   },
   {
     id: "luvfume-the-gift-hotel",
+    featureRank: 1,   // editorial pick — real-space photo leads the default first row
     image: "https://ecimg.cafe24img.com/pg2721b75143180072/luvfume/%EB%94%94%EC%9E%90%EC%9D%B8_%ED%8C%9D%EC%97%85/LUVFUME_GIFT_HOTEL_CAFE24_R2/cafe24/web/upload/luvfume-gift-hotel/assets/gift-open.jpg",
     tone: "sage",
     brandEn: "LUVFUME",
@@ -965,6 +1040,7 @@ const ITEMS = [
   },
   {
     id: "musinsa-winter-season-off",
+    featureRank: 3,   // editorial pick — real-space store photo
     image: "https://image.msscdn.net/thumbnails/ocmp/contents/content/file_1798100990877_d5b21158b20f.jpg",
     tone: "terracotta",
     brandEn: "Musinsa",
@@ -992,6 +1068,7 @@ const ITEMS = [
   },
   {
     id: "shinsegae-holiday-market",
+    featureRank: 2,   // editorial pick — real-space holiday market photo
     image: "https://images.shinsegaegroupnewsroom.com/wp-content/uploads/2026/12/NR_Press_List-36.png",
     tone: "warm",
     brandEn: "Shinsegae",
@@ -1122,15 +1199,15 @@ function cardHTML(item, L, dist) {
   var entry = L["entry" + ({ "walk-in": "Walkin", "reservation": "Reservation", "online-offline": "Online" }[item.entryType] || "Walkin")];
   var catLabel = item.category === "popup" ? L.tagPopup : L.tagSale;
   var hours = item["hours" + sfx] || "";
-  var liveDot = badge.cls === "live" ? '<i class="dot"></i>' : "";
+  var liveDot = badge.cls === "live" ? '<i class="dot" aria-hidden="true"></i>' : "";
   var brand = item["brand" + sfx] || item.brandEn || "";
   var deal = item["deal" + sfx] || "";
   var isSale = item.category === "sale";
   var title = item["title" + sfx];
   var distTag = "";
   if (gpsState.active) {
-    if (dist != null) distTag = '<span class="tag tag-dist">' + esc(fmtKm(dist)) + '</span>';
-    else distTag = '<span class="tag tag-dist is-scope">' + esc(item.scope === "nationwide" ? L.scopeNationwide : L.scopeCitywide) + '</span>';
+    if (dist != null) distTag = '<span class="media-tag is-dist">' + esc(fmtKm(dist)) + '</span>';
+    else distTag = '<span class="media-tag is-dist is-scope">' + esc(item.scope === "nationwide" ? L.scopeNationwide : L.scopeCitywide) + '</span>';
   }
   var brandline = '<p class="brandline' + (isSale ? ' is-sale' : '') + '">' +
     '<span class="brand">' + esc(brand) + '</span>' +
@@ -1144,13 +1221,11 @@ function cardHTML(item, L, dist) {
     '  <div class="media tone-' + esc(item.tone || "warm") + '">',
     '    <div class="media-fallback" aria-hidden="true"><span class="mf-kicker">' + esc(districtLabelOf(item, L) + " · " + catLabel) + '</span><span class="mf-brand">' + esc(brand) + '</span></div>',
     item.image ? '    <img src="' + esc(item.image) + '" alt="' + esc(title) + '"' + imgAttrs + '>' : '',
+    '    <span class="media-tag is-' + badge.cls + '">' + liveDot + esc(badge.text) + '</span>',
+    distTag ? '    ' + distTag : '',
     '  </div>',
     '  <div class="card-body">',
-    '    <div class="tags">',
-    '      <span class="tag tag-cat">' + esc(catLabel) + '</span>',
-    '      <span class="tag tag-status is-' + badge.cls + '">' + liveDot + esc(badge.text) + '</span>',
-    distTag ? '      ' + distTag : '',
-    '    </div>',
+    '    <p class="kicker' + (isSale ? '' : ' is-popup') + '">' + esc(catLabel) + '</p>',
     '    ' + brandline,
     '    <h3 class="title">' + esc(title) + '</h3>',
     '    <p class="summary" title="' + esc(item["summary" + sfx]) + '">' + esc(item["summary" + sfx]) + '</p>',
@@ -1194,7 +1269,8 @@ function render() {
     return true;
   });
 
-  // Sort: GPS on → nearest pinned first, citywide/nationwide after; otherwise live first, ending soonest
+  // Sort: GPS on → nearest pinned first, citywide/nationwide after; otherwise live first,
+  // then featured editorial photos (featureRank) for the default first row, then ending soonest
   list.sort(function (a, b) {
     if (gpsState.active) {
       var ad = a.dist, bd = b.dist;
@@ -1203,6 +1279,10 @@ function render() {
       else if (bd != null) return 1;
     }
     if (a.st.state !== b.st.state) return a.st.state === "live" ? -1 : 1;
+    if (!gpsState.active) {
+      var fa = a.it.featureRank || 99, fb = b.it.featureRank || 99;
+      if (fa !== fb) return fa - fb;
+    }
     var ka = a.st.state === "live" ? a.it.endDate : a.it.startDate;
     var kb = b.st.state === "live" ? b.it.endDate : b.it.startDate;
     if (ka !== kb) return ka < kb ? -1 : 1;
