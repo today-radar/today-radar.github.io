@@ -166,7 +166,7 @@
   .cat.is-active .cat-count { color: var(--accent); }
 
   .cat:focus-visible, .gps:focus-visible, .clear:focus-visible, .hint:focus-visible,
-  .status-toggle button:focus-visible, .lang-btn:focus-visible, .act:focus-visible,
+  .status-toggle button:focus-visible, .sort-toggle button:focus-visible, .lang-btn:focus-visible, .act:focus-visible,
   .foot-link:focus-visible, .pill:focus-visible, .ess-card:focus-visible {
     outline: 2px solid var(--accent); outline-offset: 2px;
   }
@@ -220,20 +220,24 @@
   }
   .gpsmsg[hidden] { display: none; }
 
-  /* ---------- List bar + subtle status toggle (same hairline aesthetic as the index tabs) ---------- */
+  /* ---------- List bar + subtle status & sort toggles (same hairline aesthetic as the index tabs) ---------- */
   .listbar {
-    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 12px;
     margin: 0; padding-bottom: 10px; border-bottom: 1px solid #E5E5E7; min-height: 22px;
   }
   .count { font-size: 12.5px; font-weight: 500; color: var(--muted-strong); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .status-toggle { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; white-space: nowrap; }
-  .status-toggle button {
+  .listbar-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 9px; min-width: 0; }
+  .lb-div { width: 1px; height: 11px; background: #d4d4d8; flex: none; }
+  .status-toggle, .sort-toggle { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; white-space: nowrap; }
+  .status-toggle button, .sort-toggle button {
     border: 0; background: none; margin: 0; padding: 4px 0;
     font: inherit; font-size: 12.5px; color: var(--muted-strong); cursor: pointer; line-height: 1.3;
   }
-  .status-toggle button:hover { color: var(--ink); }
-  .status-toggle button.is-active { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
-  .status-toggle .ssep { color: #c4c4cb; }
+  .status-toggle button:hover, .sort-toggle button:hover { color: var(--ink); }
+  .status-toggle button.is-active, .sort-toggle button.is-active { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+  .status-toggle .ssep, .sort-toggle .ssep { color: #c4c4cb; }
+  .sort-toggle { transition: opacity .15s ease; }
+  .sort-toggle.is-overridden { opacity: .45; }
 
   /* ---------- Editorial gallery grid — sharp, no boxy cards ---------- */
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 36px 28px; align-items: stretch; margin-top: 24px; }
@@ -289,19 +293,21 @@
 
   .brandline { margin: 0 0 6px; font-size: 13.5px; line-height: 1.4; }
   .brandline .brand { font-weight: 700; letter-spacing: -.005em; color: var(--ink-2); }
-  .brandline .bsep { color: #a1a1aa; }
+  /* separator carries its own breathing room (margin) so brand · tagline never touch,
+     independent of how the whitespace between the spans collapses */
+  .brandline .bsep { margin: 0 .14em; color: #a1a1aa; font-weight: 600; }
   .brandline .offer { font-weight: 600; color: var(--muted); }
   .brandline.is-sale { font-size: 15px; }
   .brandline.is-sale .brand,
   .brandline.is-sale .offer { color: var(--accent); font-weight: 700; }
-  .brandline.is-sale .bsep { color: var(--accent); opacity: .55; }
+  .brandline.is-sale .bsep { color: var(--accent); opacity: .8; }
 
   .card .title {
     margin: 0 0 6px; font-size: 18px; font-weight: 700; letter-spacing: -.015em; line-height: 1.32; color: var(--ink);
   }
   .summary {
     margin: 0 0 12px; font-size: 13.5px; line-height: 1.55; color: #52525b;
-    display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+    display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
 
   .facts { display: flex; flex-direction: column; gap: 2px; margin: 0 0 12px; }
@@ -393,6 +399,10 @@
     .search-ico { left: 12px; }
     .gps { height: 46px; padding: 0 13px; font-size: 13.5px; gap: 6px; }
     .hints { margin-bottom: 12px; }
+    .listbar { row-gap: 2px; column-gap: 8px; }
+    .listbar-controls { column-gap: 6px; }
+    .status-toggle, .sort-toggle { font-size: 12px; gap: 4px; }
+    .status-toggle button, .sort-toggle button { font-size: 12px; }
     .grid { grid-template-columns: 1fr; gap: 26px; margin-top: 20px; }
     .card { padding-bottom: 16px; }
     .card-body { padding: 12px 0 0; }
@@ -457,7 +467,7 @@
   <div class="searchrow">
     <div class="searchbox">
       <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="search" type="search" autocomplete="off" spellcheck="false" aria-label="Search area, station, or brand" data-i18n-aria="searchAria" placeholder="Search area, station, or brand..." data-i18n-placeholder="searchPlaceholder" />
+      <input id="search" type="search" autocomplete="off" spellcheck="false" aria-label="Search area or brand" data-i18n-aria="searchAria" placeholder="Search area or brand" data-i18n-placeholder="searchPlaceholder" />
       <button type="button" class="clear" id="clearSearch" aria-label="Clear search" data-i18n-aria="clearAria" hidden>&#215;</button>
     </div>
     <button type="button" class="gps" id="gpsBtn" aria-pressed="false">
@@ -470,8 +480,14 @@
 
   <div class="listbar">
     <span class="count" id="count"></span>
-    <div class="status-toggle" id="statusToggle" role="group" aria-label="Status" data-i18n-aria="ariaStatus">
-      <button type="button" class="is-active" data-status="all" aria-pressed="true" data-i18n="fStAll">All</button><span class="ssep" aria-hidden="true">·</span><button type="button" data-status="live" aria-pressed="false" data-i18n="fStLive">Live</button><span class="ssep" aria-hidden="true">·</span><button type="button" data-status="upcoming" aria-pressed="false" data-i18n="fStUpcoming">Upcoming</button>
+    <div class="listbar-controls">
+      <div class="status-toggle" id="statusToggle" role="group" aria-label="Status" data-i18n-aria="ariaStatus">
+        <button type="button" class="is-active" data-status="all" aria-pressed="true" data-i18n="fStAll">All</button><span class="ssep" aria-hidden="true">·</span><button type="button" data-status="live" aria-pressed="false" data-i18n="fStLive">Live</button><span class="ssep" aria-hidden="true">·</span><button type="button" data-status="upcoming" aria-pressed="false" data-i18n="fStUpcoming">Upcoming</button>
+      </div>
+      <span class="lb-div" aria-hidden="true"></span>
+      <div class="sort-toggle" id="sortToggle" role="group" aria-label="Sort" data-i18n-aria="ariaSort">
+        <button type="button" class="is-active" data-sort="featured" aria-pressed="true" data-i18n="sortFeatured">Featured</button><span class="ssep" aria-hidden="true">·</span><button type="button" data-sort="ending" aria-pressed="false" data-i18n="sortEnding">Ending soon</button>
+      </div>
     </div>
   </div>
 
@@ -579,9 +595,10 @@ const UI = {
     essRadicalLabel: "Luggage",
     essRadicalDesc: "Luggage storage near Seoul Station, Myeongdong and Hongdae",
     essNote: "Contains affiliate links — if you book through these, SEOUL NOW may earn a small commission at no extra cost to you.",
-    ariaCategories: "Categories", ariaStatus: "Status", ariaFilters: "Filters",
-    searchPlaceholder: "Search area, station, or brand...",
-    searchAria: "Search area, station, or brand",
+    ariaCategories: "Categories", ariaStatus: "Status", ariaFilters: "Filters", ariaSort: "Sort",
+    sortFeatured: "Featured", sortEnding: "Ending soon",
+    searchPlaceholder: "Search area or brand",
+    searchAria: "Search area or brand",
     clearAria: "Clear search",
     hintsAria: "Quick search",
     hints: ["Seongsu", "The Hyundai", "Hongdae", "Myeongdong"],
@@ -619,9 +636,10 @@ const UI = {
     essRadicalLabel: "짐 보관",
     essRadicalDesc: "서울역·명동·홍대 근처 짐 보관",
     essNote: "제휴 링크 포함 — 링크를 통해 예약하면 추가 비용 없이 소정의 수수료를 받을 수 있어요.",
-    ariaCategories: "카테고리", ariaStatus: "상태", ariaFilters: "필터",
-    searchPlaceholder: "지역·역·브랜드 검색",
-    searchAria: "지역, 역, 브랜드 검색",
+    ariaCategories: "카테고리", ariaStatus: "상태", ariaFilters: "필터", ariaSort: "정렬",
+    sortFeatured: "추천순", sortEnding: "마감임박순",
+    searchPlaceholder: "지역·브랜드 검색",
+    searchAria: "지역·브랜드 검색",
     clearAria: "검색어 지우기",
     hintsAria: "빠른 검색",
     hints: ["성수", "더현대", "홍대", "명동"],
@@ -659,9 +677,10 @@ const UI = {
     essRadicalLabel: "荷物預かり",
     essRadicalDesc: "ソウル駅・明洞・ホンデ周辺の荷物預かり",
     essNote: "アフィリエイトリンクを含みます — 予約により、追加費用なしで少額の手数料を受け取ることがあります。",
-    ariaCategories: "カテゴリー", ariaStatus: "ステータス", ariaFilters: "フィルター",
-    searchPlaceholder: "エリア・駅・ブランドで検索",
-    searchAria: "エリア、駅、ブランドで検索",
+    ariaCategories: "カテゴリー", ariaStatus: "ステータス", ariaFilters: "フィルター", ariaSort: "並び替え",
+    sortFeatured: "おすすめ", sortEnding: "終了間近",
+    searchPlaceholder: "エリア・ブランド検索",
+    searchAria: "エリア・ブランドで検索",
     clearAria: "検索をクリア",
     hintsAria: "クイック検索",
     hints: ["ソンス", "ザ・ヒョンデ", "ホンデ", "明洞"],
@@ -699,9 +718,10 @@ const UI = {
     essRadicalLabel: "行李寄存",
     essRadicalDesc: "首尔站、明洞、弘大附近的行李寄存",
     essNote: "包含联盟链接 — 通过链接预订，我们可能在不增加您费用的情况下获得少量佣金。",
-    ariaCategories: "分类", ariaStatus: "状态", ariaFilters: "筛选",
-    searchPlaceholder: "搜索地区、车站或品牌…",
-    searchAria: "搜索地区、车站或品牌",
+    ariaCategories: "分类", ariaStatus: "状态", ariaFilters: "筛选", ariaSort: "排序",
+    sortFeatured: "精选", sortEnding: "即将结束",
+    searchPlaceholder: "搜索地区或品牌",
+    searchAria: "搜索地区或品牌",
     clearAria: "清除搜索",
     hintsAria: "快速搜索",
     hints: ["圣水", "The Hyundai", "弘大", "明洞"],
@@ -1183,7 +1203,7 @@ function matchesQuery(it, q) {
 }
 
 /* ---------- 6) State + rendering ---------- */
-var filterState = { lang: "en", category: "all", status: "all", query: "" };
+var filterState = { lang: "en", category: "all", status: "all", sort: "featured", query: "" };
 var gpsState = { active: false, status: "idle", lat: null, lng: null };
 const DIST_KEY = { seongsu: "Seongsu", hyundai: "Hyundai", hongdae: "Hongdae", myeongdong: "Myeongdong", other: "Other" };
 
@@ -1269,19 +1289,23 @@ function render() {
     return true;
   });
 
-  // Sort: GPS on → nearest pinned first, citywide/nationwide after; otherwise live first,
-  // then featured editorial photos (featureRank) for the default first row, then ending soonest
+  // Sort: GPS on → nearest pinned first, citywide/nationwide after — distance overrides the sort toggle.
+  // Otherwise live first, then:
+  //   Featured (default) → editorial photos (featureRank) lead the first row, then ending soonest
+  //   Ending soon        → live items strictly by end date ascending (D-3, D-4 … D-14 …), upcoming after live
   list.sort(function (a, b) {
     if (gpsState.active) {
       var ad = a.dist, bd = b.dist;
       if (ad != null && bd != null) { if (ad !== bd) return ad - bd; }
       else if (ad != null) return -1;
       else if (bd != null) return 1;
-    }
-    if (a.st.state !== b.st.state) return a.st.state === "live" ? -1 : 1;
-    if (!gpsState.active) {
-      var fa = a.it.featureRank || 99, fb = b.it.featureRank || 99;
-      if (fa !== fb) return fa - fb;
+      if (a.st.state !== b.st.state) return a.st.state === "live" ? -1 : 1;
+    } else {
+      if (a.st.state !== b.st.state) return a.st.state === "live" ? -1 : 1;
+      if (filterState.sort !== "ending") {
+        var fa = a.it.featureRank || 99, fb = b.it.featureRank || 99;
+        if (fa !== fb) return fa - fb;
+      }
     }
     var ka = a.st.state === "live" ? a.it.endDate : a.it.startDate;
     var kb = b.st.state === "live" ? b.it.endDate : b.it.startDate;
@@ -1310,6 +1334,14 @@ function render() {
     b.classList.toggle("is-active", on);
     b.setAttribute("aria-pressed", on ? "true" : "false");
   });
+
+  var soBtns = document.querySelectorAll("#sortToggle button");
+  Array.prototype.forEach.call(soBtns, function (b) {
+    var on = b.getAttribute("data-sort") === filterState.sort;
+    b.classList.toggle("is-active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  document.getElementById("sortToggle").classList.toggle("is-overridden", gpsState.active);
 
   document.getElementById("clearSearch").hidden = filterState.query.length === 0;
 
@@ -1459,6 +1491,16 @@ document.getElementById("statusToggle").addEventListener("click", function (e) {
   render();
 });
 
+/* Sort toggle — while GPS (Near me) is on, distance overrides the sort; picking a sort there
+   turns distance mode off so the chosen order takes effect right away. */
+document.getElementById("sortToggle").addEventListener("click", function (e) {
+  var b = e.target.closest ? e.target.closest("button[data-sort]") : null;
+  if (!b) return;
+  filterState.sort = b.getAttribute("data-sort") || "featured";
+  if (gpsState.active) resetGps();
+  render();
+});
+
 document.getElementById("search").addEventListener("input", function (e) {
   filterState.query = e.target.value || "";
   render();
@@ -1543,6 +1585,7 @@ document.getElementById("grid").addEventListener("click", function (e) {
 document.getElementById("resetBtn").addEventListener("click", function () {
   filterState.category = "all";
   filterState.status = "all";
+  filterState.sort = "featured";
   filterState.query = "";
   document.getElementById("search").value = "";
   resetGps();
