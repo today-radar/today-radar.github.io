@@ -152,6 +152,11 @@
     }
     .post a { text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--border); }
     .post a:hover { text-decoration-color: var(--accent); }
+    @media (max-width: 600px) {
+      .post code { white-space: normal; overflow-wrap: anywhere; }
+    }
+    .post .checklist { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
+    .post .checklist li { min-width: 0; overflow-wrap: anywhere; }
 
     /* ── 콜아웃 ── */
     .callout {
@@ -226,6 +231,7 @@
     <a class="nav-brand" href="index.html"><span class="ndot"></span>오늘의 공짜 레이더</a>
     <div class="nav-links">
       <a href="index.html">오늘의 이벤트</a>
+      <a href="guides/index.html">가이드</a>
       <a href="guide.html" aria-current="page">당첨 가이드</a>
       <a href="about.html">사이트 소개</a>
       <a href="privacy.html">개인정보처리방침</a>
@@ -597,6 +603,7 @@
 
     <div class="next-box">
       <a href="index.html"><span>오늘의 목록 →</span>매일 18:30 갱신되는 무료 이벤트 보기</a>
+      <a href="guides/index.html"><span>가이드 7편 →</span>이벤트 찾는 법부터 쿠폰 관리, 2027년 시즌 캘린더까지</a>
       <a href="about.html"><span>소개 →</span>이 사이트를 만든 사람과 운영 원칙</a>
     </div>
   </main>
@@ -604,6 +611,7 @@
   <footer class="site-footer">
     <div class="foot-links">
       <a href="index.html">오늘의 이벤트</a>
+      <a href="guides/index.html">가이드</a>
       <a href="guide.html">당첨 가이드</a>
       <a href="about.html">사이트 소개</a>
       <a href="privacy.html">개인정보처리방침</a>

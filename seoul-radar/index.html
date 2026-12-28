@@ -380,6 +380,11 @@
   .foot-link.is-quiet { color: var(--muted); font-weight: 500; }
   .foot-link.is-quiet:hover { color: var(--accent); }
 
+  /* ---------- Guides link (under the subtitle) ---------- */
+  .guides-link { margin: 12px 0 0; font-size: 13px; font-weight: 600; }
+  .guides-link a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-line); padding-bottom: 2px; }
+  .guides-link a:hover { border-bottom-color: var(--accent); }
+
   /* ---------- Mobile ---------- */
   @media (max-width: 680px) {
     :root { --pad: 18px; }
@@ -436,6 +441,7 @@
     <div class="hero-main">
       <h1><img class="hero-logo" src="logo-seoul-now.png?v=2" alt="SEOUL NOW" width="1976" height="409" decoding="async" /></h1>
       <p class="sub" data-i18n="subtitle">Pop-ups, beauty drops and season sales across Seoul — Seongsu, The Hyundai, Hongdae and beyond.</p>
+      <p class="guides-link"><a href="guides/index.html">Read our Seoul shopping guides →</a></p>
     </div>
     <aside class="hero-side" data-i18n-aria="ariaIssue" aria-label="Issue">
       <div class="hero-meta">
@@ -527,7 +533,8 @@
   <footer class="foot">
     <p class="foot-note" data-i18n="footerNote">Dates, hours and entry rules can change — check the official source before you go. SEOUL NOW is an independent guide and is not affiliated with any brand.</p>
     <div class="foot-links">
-      <a class="foot-link is-quiet" href="https://today-radar.github.io/privacy.html" data-i18n="footerPrivacy">Privacy</a>
+      <a class="foot-link" href="guides/index.html">Guides</a>
+      <a class="foot-link is-quiet" href="privacy.html" data-i18n="footerPrivacy">Privacy</a>
       <a class="foot-link" href="/" data-i18n="footerToday">Today Radar ↗</a>
     </div>
   </footer>

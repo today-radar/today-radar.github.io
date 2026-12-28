@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js) - GA4 today-radar.github.io -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FZWT0B7XDR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FZWT0B7XDR');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4185242267313836"
+       crossorigin="anonymous"></script>
+  <title>사칭·스팸 이벤트 구별 체크리스트 | 오늘의 공짜 레이더</title>
+  <meta name="description" content="공공기관·브랜드를 사칭하는 가짜 기프티콘 이벤트·스미싱을 거르는 기준. 돈을 요구하는 패턴, 개인정보 요구 항목, 도메인·발신번호 확인법, 의심될 때 3단계 대처와 피해 발생 시 신고 창구를 정리했습니다." />
+  <meta name="theme-color" content="#121316" />
+  <link rel="canonical" href="https://today-radar.github.io/guides/scam-check.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="오늘의 공짜 레이더" />
+  <meta property="og:title" content="사칭·스팸 이벤트 구별 체크리스트" />
+  <meta property="og:description" content="배송비·주민번호·단축링크 — 가짜 이벤트의 위험 신호 8가지와 의심될 때 확인하는 3단계." />
+  <meta property="og:url" content="https://today-radar.github.io/guides/scam-check.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="article:published_time" content="2026-12-29" />
+  <meta property="article:modified_time" content="2026-12-29" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="사칭·스팸 이벤트 구별 체크리스트" />
+  <meta name="twitter:description" content="배송비·주민번호·단축링크 — 가짜 이벤트의 위험 신호 8가지와 의심될 때 확인하는 3단계." />
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-2: #f1efe9;
+      --charcoal: #121316;
+      --text: #121316;
+      --muted: #6b6e76;
+      --border: #e6e3dc;
+      --accent: #f94e1f;
+      --accent-soft: rgba(249, 78, 31, 0.1);
+      --warn: #c0392b;
+      --warn-soft: rgba(192, 57, 43, 0.09);
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e0f12;
+        --surface: #16181d;
+        --surface-2: #20232a;
+        --charcoal: #1a1c22;
+        --text: #f5f5f4;
+        --muted: #9ca3af;
+        --border: #262932;
+        --accent: #ff6b42;
+        --accent-soft: rgba(255, 107, 66, 0.14);
+        --warn: #f87171;
+        --warn-soft: rgba(248, 113, 113, 0.12);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      padding: 16px 18px calc(40px + env(safe-area-inset-bottom));
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 760px; margin: 0 auto; }
+
+    /* ── 공통 내비게이션 ── */
+    .site-nav {
+      max-width: 960px;
+      margin: 0 auto 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+      padding: 12px 2px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-brand {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 14px; font-weight: 800; letter-spacing: -0.01em;
+      text-decoration: none; color: var(--text);
+    }
+    .nav-brand .ndot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .nav-links {
+      display: flex; flex-wrap: wrap; gap: 4px 15px;
+      margin-left: auto; font-size: 13px; font-weight: 600; color: var(--muted);
+    }
+    .nav-links a { text-decoration: none; padding: 2px 0; border-bottom: 1.5px solid transparent; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); }
+    @media (max-width: 600px) {
+      .nav-links { margin-left: 0; width: 100%; font-size: 12.5px; gap: 2px 13px; }
+      .site-nav { gap: 8px; }
+    }
+
+    /* ── 헤드 ── */
+    .page-head { padding: 14px 0 8px; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em;
+      color: var(--accent); background: var(--accent-soft);
+      padding: 5px 11px; border-radius: 999px; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(26px, 6.4vw, 39px); line-height: 1.22; letter-spacing: -0.04em; font-weight: 800; }
+    .dek { font-size: 15px; color: var(--muted); margin-top: 14px; }
+    .byline {
+      font-size: 12px; color: var(--muted);
+      margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .byline b { color: var(--text); font-weight: 700; }
+
+    /* ── 목차 ── */
+    .toc {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 16px; margin: 22px 0 34px;
+    }
+    .toc-t {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em;
+      color: var(--muted); margin-bottom: 9px;
+    }
+    .toc ol { list-style: none; display: grid; gap: 7px; font-size: 13.5px; }
+    .toc ol a { text-decoration: none; display: flex; gap: 9px; align-items: baseline; }
+    .toc ol a:hover { color: var(--accent); }
+    .toc .num { color: var(--accent); font-weight: 800; flex-shrink: 0; font-size: 12px; font-variant-numeric: tabular-nums; }
+
+    /* ── 글 ── */
+    .post { padding-top: 28px; border-top: 1px solid var(--border); margin-top: 28px; }
+    .post:first-of-type { border-top: none; margin-top: 0; padding-top: 0; }
+    .post h2 { font-size: clamp(20px, 4.8vw, 27px); line-height: 1.3; letter-spacing: -0.03em; font-weight: 800; }
+    .post .sub { font-size: 13px; color: var(--muted); margin: 7px 0 20px; }
+    .post h3 {
+      font-size: 16.5px; font-weight: 800; line-height: 1.42; letter-spacing: -0.015em;
+      margin: 28px 0 9px; padding-left: 11px; border-left: 3px solid var(--accent);
+    }
+    .post h4 { font-size: 14.5px; font-weight: 800; margin: 20px 0 6px; }
+    .post p { margin: 0 0 14px; font-size: 15px; }
+    .post ul, .post ol { margin: 0 0 16px; padding-left: 20px; font-size: 15px; }
+    .post li { margin-bottom: 7px; }
+    .post li::marker { color: var(--accent); }
+    .post strong { font-weight: 800; background: linear-gradient(transparent 68%, var(--accent-soft) 68%); }
+    .post em { font-style: normal; color: var(--accent); font-weight: 700; }
+    .post code {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12.4px; background: var(--surface-2);
+      padding: 2px 6px; border-radius: 5px; border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .post a { text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--border); }
+    .post a:hover { text-decoration-color: var(--accent); }
+    @media (max-width: 600px) {
+      .post code { white-space: normal; overflow-wrap: anywhere; }
+    }
+    .post .checklist { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
+    .post .checklist li { min-width: 0; overflow-wrap: anywhere; }
+
+    /* ── 콜아웃 ── */
+    .callout {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 3px solid var(--accent); border-radius: 12px;
+      padding: 14px 16px; margin: 20px 0; font-size: 14px;
+    }
+    .callout .ct {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
+      color: var(--accent); margin-bottom: 6px;
+    }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+    .callout.warn .ct { color: var(--warn); }
+
+    /* ── 표 ── */
+    .table-wrap {
+      overflow-x: auto; margin: 20px 0;
+      border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 440px; }
+    th, td { padding: 11px 13px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); line-height: 1.6; }
+    th { font-size: 11.5px; font-weight: 800; color: var(--muted); background: var(--surface-2); letter-spacing: 0.02em; }
+    tr:last-child td { border-bottom: none; }
+
+    /* ── 체크리스트 ── */
+    .checklist { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 8px; }
+    .checklist li {
+      display: flex; gap: 10px; align-items: flex-start;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 11px; padding: 11px 14px; font-size: 14px;
+    }
+    .checklist li::before { content: "✓"; color: var(--accent); font-weight: 800; flex-shrink: 0; line-height: 1.6; }
+
+    /* ── 프롬프트 블록 ── */
+    .prompt {
+      position: relative; background: var(--charcoal); color: #ecebe7;
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 18px; margin: 20px 0;
+      font-size: 13px; line-height: 1.68; white-space: pre-wrap;
+      user-select: text; -webkit-user-select: text;
+    }
+    .prompt .plabel {
+      display: block; font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10px; letter-spacing: 0.13em; font-weight: 700;
+      color: #ff7a55; margin-bottom: 11px;
+      user-select: none; -webkit-user-select: none;
+    }
+
+    /* ── 다음 글 ── */
+    .next-box { margin-top: 40px; display: grid; gap: 10px; }
+    .next-box a {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 15px 17px; text-decoration: none; font-size: 14px; font-weight: 700;
+    }
+    .next-box a:hover { border-color: var(--accent); }
+    .next-box span { font-size: 12px; font-weight: 700; color: var(--accent); flex-shrink: 0; }
+
+    /* ── 푸터 ── */
+    .site-footer {
+      max-width: 960px; margin: 46px auto 0; padding-top: 22px;
+      border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted);
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-weight: 700; margin-bottom: 13px; }
+    .foot-links a { text-decoration: none; color: var(--text); }
+    .site-footer p { margin-bottom: 7px; line-height: 1.62; }
+  
+    /* ── 가이드 허브·개별 글 추가 스타일 ── */
+    .crumb { margin: 6px 0 16px; font-size: 12.5px; font-weight: 700; }
+    .crumb a { color: var(--muted); text-decoration: none; }
+    .crumb a:hover { color: var(--accent); }
+    .post h2 { scroll-margin-top: 16px; margin-top: 36px; }
+    .post h3 { scroll-margin-top: 16px; }
+    .summary-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 18px; margin: 22px 0 6px;
+    }
+    .summary-box .st {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+      color: var(--accent); margin-bottom: 8px;
+    }
+    .summary-box ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; font-size: 14px; }
+    .summary-box li { display: flex; gap: 9px; margin: 0; }
+    .summary-box li::before { content: "•"; color: var(--accent); font-weight: 800; flex-shrink: 0; }
+    .qa-list { display: grid; gap: 10px; margin: 18px 0; }
+    .qa-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 13px 16px; }
+    .qa-item .q { font-size: 14.5px; font-weight: 800; display: flex; gap: 8px; }
+    .qa-item .q::before { content: "Q"; color: var(--accent); font-weight: 800; flex-shrink: 0; }
+    .qa-item .a { margin: 7px 0 0; font-size: 14px; }
+    .post .step-list { counter-reset: st; list-style: none; padding: 0; display: grid; gap: 10px; }
+    .post .step-list li { counter-increment: st; position: relative; padding-left: 34px; margin: 0; font-size: 14.5px; }
+    .post .step-list li::before {
+      content: counter(st); position: absolute; left: 0; top: 3px;
+      width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff;
+      font-size: 11.5px; font-weight: 800; display: grid; place-items: center; line-height: 1;
+    }
+    .post .step-list li::marker { content: none; }
+    .note { font-size: 12.5px; color: var(--muted); margin: 10px 0 16px; }
+    .post a.inline { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    .hub-head { padding: 22px 0 4px; }
+    .hub-intro { font-size: 15px; color: var(--muted); max-width: 640px; margin-top: 12px; }
+    .hub-banner {
+      background: var(--charcoal); color: #fff; border-radius: 18px; padding: 17px 20px;
+      margin: 22px 0 8px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between;
+    }
+    .hub-banner strong { display: block; font-size: 14.5px; margin-bottom: 3px; }
+    .hub-banner p { font-size: 12.5px; color: #c9c9cf; margin: 0; max-width: 520px; }
+    .hub-banner a {
+      display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+      font-size: 13px; font-weight: 800; padding: 10px 15px; border-radius: 10px; flex-shrink: 0;
+    }
+    .hub-label { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; color: var(--muted); margin: 30px 0 10px; }
+    .hub-grid { display: grid; gap: 12px; margin: 0 0 8px; }
+    .g-card {
+      display: flex; gap: 14px; align-items: flex-start; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 16px; padding: 17px 18px;
+      text-decoration: none; color: inherit; transition: border-color 0.15s ease;
+    }
+    .g-card:hover { border-color: var(--accent); }
+    .g-num { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; font-weight: 700; color: var(--accent); padding-top: 3px; flex-shrink: 0; }
+    .g-body { min-width: 0; flex: 1; }
+    .g-meta { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 5px; }
+    .g-card h2 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; margin: 0 0 5px; }
+    .g-card p { font-size: 13.5px; color: var(--muted); margin: 0; line-height: 1.62; }
+    .g-arrow { color: var(--accent); font-weight: 800; flex-shrink: 0; padding-top: 2px; }
+    .post .checklist { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
+    .post .checklist li { min-width: 0; overflow-wrap: anywhere; }
+    .summary-box ul { grid-template-columns: minmax(0, 1fr); }
+    .summary-box li { min-width: 0; overflow-wrap: anywhere; }
+    @media (max-width: 600px) {
+      .post code { white-space: normal; overflow-wrap: anywhere; }
+      .g-card { padding: 15px 14px; gap: 10px; }
+      .g-card h2 { font-size: 16px; }
+      .hub-banner { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="주요 메뉴">
+    <a class="nav-brand" href="../index.html"><span class="ndot"></span>오늘의 공짜 레이더</a>
+    <div class="nav-links">
+        <a href="../index.html">오늘의 이벤트</a>
+        <a href="../guides/index.html" aria-current="page">가이드</a>
+        <a href="../guide.html">당첨 가이드</a>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <article class="post article">
+      <nav class="crumb" aria-label="위치"><a href="index.html">← 가이드 목록</a></nav>
+      <header class="page-head">
+        <span class="kicker">GUIDE 03 · 안전 편</span>
+        <h1>사칭·스팸 이벤트 구별 체크리스트</h1>
+        <p class="dek">“당첨되셨습니다” 문자에 링크가 붙어 있으면 일단 멈추세요. 가짜 이벤트는 진짜보다 더 그럴듯하게 생겼습니다. 돈, 개인정보, 도메인 — 세 가지만 봐도 대부분 걸러집니다.</p>
+        <div class="byline"><b>닝디</b> · 2026년 12월 29일 발행 · 읽는 시간 약 4분</div>
+      </header>
+
+    <nav class="toc" aria-label="목차">
+      <div class="toc-t">CONTENTS</div>
+      <ol>
+        <li><a href="#c1"><span class="num">01</span>가짜 이벤트가 노리는 세 가지</a></li>
+        <li><a href="#c2"><span class="num">02</span>위험 신호 8가지</a></li>
+        <li><a href="#c3"><span class="num">03</span>진짜 공공기관 이벤트의 공통점</a></li>
+        <li><a href="#c4"><span class="num">04</span>의심될 때 3단계 확인법</a></li>
+        <li><a href="#c5"><span class="num">05</span>이미 클릭했거나 정보를 넣었다면</a></li>
+      </ol>
+    </nav>
+
+
+      <div class="summary-box">
+        <div class="st">이 글의 요약</div>
+        <ul>
+          <li><strong>돈(배송비·수수료·보증금)</strong>을 먼저 요구하는 당첨 안내는 가짜입니다.</li>
+          <li><strong>주민등록번호·카드번호·CVC·계좌 비밀번호</strong>를 묻는 이벤트 폼은 응모가 아니라 수집입니다.</li>
+          <li>링크를 누르지 말고 도메인을 직접 확인합니다. <strong>.go.kr · .or.kr</strong>이 아니면 공공기관이 아닙니다.</li>
+          <li>의심되면 기관 홈페이지 공지와 공식 SNS에서 같은 공고가 있는지 대조합니다.</li>
+        </ul>
+      </div>
+
+      <h2 id="c1">01. 가짜 이벤트가 노리는 세 가지</h2>
+      <p>가짜 기프티콘 이벤트의 목적은 크게 셋입니다. <strong>① 결제 정보(카드번호·비밀번호·OTP)</strong>, <strong>② 개인정보(주민등록번호·계좌·신분증)</strong>, <strong>③ 악성 앱 설치</strong>입니다. 그래서 진짜 이벤트와 가짜 이벤트는 겉모양이 비슷해도 <strong>요구하는 것</strong>이 다릅니다. 진짜 공공기관 이벤트는 대개 이름과 휴대폰 번호, 많아도 주소 정도만 받습니다.</p>
+      <p>특히 명절·연말·신학기처럼 “경품”이 많이 돌아다니는 시기에는 “○○시청 설문조사 참여하고 10만원 상품권”, “국민연금 환급금 조회”, “배달앱 5만원 쿠폰” 같은 문자가 늘어납니다. 기관 이름을 그대로 쓰고 로고를 도용하기 때문에 문자만 봐서는 구분이 어렵습니다.</p>
+
+      <h2 id="c2">02. 위험 신호 8가지</h2>
+      <ul class="checklist">
+        <li><strong>돈을 먼저 요구한다</strong> — 배송비 5,000원, 확인비 1원 결제, 제세공과금, 보증금. 공공기관 기프티콘 응모에는 어떤 명목의 결제도 없습니다.</li>
+        <li><strong>카드번호·CVC·계좌 비밀번호·OTP를 묻는다</strong> — 경품 발송에 카드 정보나 계좌 비밀번호가 필요한 경우는 없습니다.</li>
+        <li><strong>주민등록번호·신분증 사진을 요구한다</strong> — 휴대폰 번호 기프티콘 발송에는 불필요합니다. 세금 신고를 위한 제세공과금 처리도 당첨 후 기관이 별도로 안내합니다.</li>
+        <li><strong>도메인이 미묘하게 다르다</strong> — go.kr·or.kr이 아니라 .com·.net·.xyz에 기관 이름만 들어간 주소, 또는 발신 번호가 기관 대표번호가 아닌 개인 번호·해외 번호.</li>
+        <li><strong>단축 URL·이미지 공지뿐이다</strong> — 원문 기관 홈페이지에서 같은 공고를 찾을 수 없고, 카카오톡으로 도는 이미지나 bit.ly 같은 단축 링크만 있습니다.</li>
+        <li><strong>앱 설치를 유도한다</strong> — 출처가 불분명한 APK 파일, 플레이스토어·앱스토어가 아닌 경로의 설치 링크.</li>
+        <li><strong>당첨 금액이 비현실적이다</strong> — “축하합니다! 100만원 상품권에 당첨되셨습니다”처럼 응모한 적 없거나 규모가 맞지 않는 당첨 안내.</li>
+        <li><strong>오늘 24시까지만·선착순 10명 같은 압박</strong> — 결정할 시간을 주지 않고 바로 링크를 누르게 만드는 문구.</li>
+      </ul>
+
+      <div class="callout warn">
+        <div class="ct">한 가지만 기억해도 충분합니다</div>
+        <p>“당첨됐으니 <strong>돈을 내라</strong>” 또는 “<strong>카드·주민번호를 넣으라</strong>” — 둘 중 하나라도 나오면 그 화면을 닫으세요.</p>
+      </div>
+
+      <h2 id="c3">03. 진짜 공공기관 이벤트의 공통점</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>항목</th><th>진짜 공공기관·공식 이벤트</th><th>가짜 이벤트</th></tr></thead>
+          <tbody>
+            <tr><td>도메인</td><td>.go.kr, .or.kr, 기관 공식 홈페이지 연결</td><td>기관명만 넣은 .com·.xyz, 단축 URL</td></tr>
+            <tr><td>응모 폼</td><td>네이버폼, Google Forms, 기관 자체 설문</td><td>외부 결제창, 앱 설치 페이지</td></tr>
+            <tr><td>요구 정보</td><td>이름, 휴대폰 번호 (필요 시 주소)</td><td>주민등록번호, 카드번호, 계좌 비밀번호, OTP</td></tr>
+            <tr><td>비용</td><td>0원</td><td>배송비·수수료·보증금 명목의 결제</td></tr>
+            <tr><td>경품 규모</td><td>커피·편의점·온누리·지역사랑상품권·기념품</td><td>현금 100만원, 해외여행, 명품</td></tr>
+            <tr><td>공지</td><td>기관 홈페이지·공식 SNS에 같은 공고</td><td>홈페이지에 없음, 카톡으로만 유포</td></tr>
+            <tr><td>발표</td><td>홈페이지 공지·문자(링크 없이 안내)</td><td>발표 즉시 링크 클릭·결제 유도</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>지역 특산품·상품권처럼 <strong>해당 지역에서만 쓰는 경품</strong>이면 정상일 가능성이 더 높습니다. 남해군이 남해사랑상품권을, 지자체가 온누리상품권을 거는 식입니다. 반대로 전 국민에게 현금성 100만원을 주는 공공기관 이벤트는 거의 없습니다.</p>
+
+      <h2 id="c4">04. 의심될 때 3단계 확인법</h2>
+      <ol class="step-list">
+        <li><strong>링크를 누르지 말고 기관 홈페이지에서 검색</strong> — 기관명을 직접 검색해 들어가 공지사항·이벤트 메뉴에서 같은 공고를 찾습니다. 웹진 이벤트라면 해당 호 웹진을 열어 마지막 페이지까지 봅니다.</li>
+        <li><strong>도메인과 발신 번호를 직접 입력해 확인</strong> — 문자에 적힌 주소를 복사하지 말고, 주소의 도메인 부분만 읽어 봅니다. 예: <code>webzine.smc.seoul.kr</code>처럼 기관 도메인으로 끝나는지. 발신 번호가 기관 대표번호인지도 대조합니다.</li>
+        <li><strong>기관에 문의</strong> — 대표번호(지역번호-120 등)로 전화해 “이 이벤트가 맞는지” 물어보면 됩니다. 의심스러운 문자가 왔다면 <strong>한국인터넷진흥원(118)</strong> 또는 <strong>금융감독원(1332)</strong>, 경찰(112)에 신고·상담할 수 있습니다.</li>
+      </ol>
+
+      <h2 id="c5">05. 이미 클릭했거나 정보를 넣었다면</h2>
+      <p>당황하지 말고 순서대로 처리하세요. 늦었다고 생각해도 지금 하는 것이 가장 빠릅니다.</p>
+      <ul>
+        <li><strong>카드 정보를 넣었다면</strong> — 카드사에 즉시 연락해 정지·재발급을 요청하고, 해외 승인 내역을 확인합니다.</li>
+        <li><strong>앱을 설치했다면</strong> — 비행기 모드로 전환하고 즉시 삭제한 뒤, 휴대폰 보안 점검(백신)을 돌립니다. 은행 앱 비밀번호와 중요 사이트 비밀번호를 바꿉니다.</li>
+        <li><strong>계좌·주민번호를 넣었다면</strong> — 계좌 비밀번호 변경, 명의도용 확인(운영 중인 신용정보사 명의도용 탐지 서비스), 금융감독원 1332에 상담합니다.</li>
+        <li><strong>비밀번호를 넣었다면</strong> — 같은 비밀번호를 쓰는 다른 사이트도 함께 바꾸고, 2단계 인증을 켭니다.</li>
+        <li><strong>신고와 기록</strong> — 문자·화면을 캡처해 두고 118(사이버 상담)이나 112에 신고합니다. 같은 문자가 지인에게도 돌고 있을 수 있으니 주변에 알려 줍니다.</li>
+      </ul>
+
+      <h3>제출 전 마지막 점검</h3>
+      <ul class="checklist">
+        <li>이 화면이 기관 홈페이지 또는 공식 SNS에서 연결됐는가</li>
+        <li>돈을 요구하지 않는가</li>
+        <li>카드·주민번호·계좌 비밀번호를 묻지 않는가</li>
+        <li>선택 동의(마케팅·제3자 제공)를 체크하지 않았는가</li>
+        <li>출처를 확인할 수 없는 링크는 누르지 않았는가</li>
+      </ul>
+
+      <div class="next-box">
+        <a href="consent-checklist.html"><span>다음 가이드 →</span>필수 동의 vs 선택 마케팅 동의 완벽 정리</a>
+        <a href="public-event-guide.html"><span>함께 읽기 →</span>공공기관·지자체 기프티콘 이벤트 찾는 법</a>
+        <a href="index.html"><span>가이드 목록 →</span>가이드 7편 한눈에 보기</a>
+        <a href="../index.html"><span>오늘의 목록 →</span>매일 18:30 갱신되는 무료 이벤트 보기</a>
+      </div>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="foot-links">
+      <a href="../index.html">오늘의 이벤트</a>
+      <a href="../guides/index.html">가이드</a>
+      <a href="../guide.html">당첨 가이드</a>
+      <a href="../about.html">사이트 소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+    </div>
+    <p>오늘의 공짜 레이더는 공공기관과 공식 채널의 무료 이벤트를 매일 18:30에 정리해 안내합니다. 당첨을 보장하지 않으며, 이벤트 조건과 결과는 각 원문 공지를 따릅니다.</p>
+    <p>이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p>© 2026 오늘의 공짜 레이더 · 운영 닝디</p>
+  </footer>
+</body>
+</html>
