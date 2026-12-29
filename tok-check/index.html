@@ -10,27 +10,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F7F7F5">
-<meta name="description" content="카톡 .txt·인스타 DM을 올리면 호감도·온도 추이·답장 텐션·단톡방 서열을 3초 만에 판독. 대화 파일은 서버로 전송되지 않고 기기 안에서만 분석돼요.">
+<meta name="description" content="몇도야 — 카톡·인스타 DM 하나로, 우리 사이 온도 확인. 썸·호감·재회·단톡방 대화를 통계로 읽어 주고, 대화 파일은 서버로 전송되지 않고 기기 안에서만 분석돼요.">
 <link rel="canonical" href="https://today-radar.github.io/tok-check/">
 <!-- Open Graph / 공유 카드 -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="카톡 판독기">
+<meta property="og:site_name" content="몇도야">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="카톡 판독기 — 대화 파일 하나로 우리 사이 온도 읽기">
-<meta property="og:description" content="카톡 .txt·인스타 DM을 올리면 호감도·온도 추이·답장 텐션·단톡방 서열을 3초 만에 판독. 대화 파일은 서버로 전송되지 않고 기기 안에서만 분석돼요.">
+<meta property="og:title" content="몇도야 — 카톡·인스타 DM 하나로, 우리 사이 온도 확인">
+<meta property="og:description" content="몇도야 — 카톡·인스타 DM 하나로, 우리 사이 온도 확인. 썸·호감·재회·단톡방 대화를 통계로 읽어 주고, 대화 파일은 서버로 전송되지 않고 기기 안에서만 분석돼요.">
 <meta property="og:url" content="https://today-radar.github.io/tok-check/">
 <meta property="og:image" content="https://today-radar.github.io/tok-check/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="카톡 판독기 — 대화 파일 하나로 우리 사이 온도 읽기">
+<meta property="og:image:alt" content="몇도야 — 카톡·인스타 DM 하나로, 우리 사이 온도 확인">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="카톡 판독기 — 대화 파일 하나로 우리 사이 온도 읽기">
-<meta name="twitter:description" content="카톡 .txt·인스타 DM을 올리면 호감도·온도 추이·답장 텐션·단톡방 서열을 3초 만에 판독. 대화 파일은 서버 전송 0, 기기 안에서만 분석돼요.">
+<meta name="twitter:title" content="몇도야 — 카톡·인스타 DM 하나로, 우리 사이 온도 확인">
+<meta name="twitter:description" content="몇도야 — 카톡·인스타 DM 하나로, 우리 사이 온도 확인. 대화 파일은 서버 전송 0, 기기 안에서만 분석돼요.">
 <meta name="twitter:image" content="https://today-radar.github.io/tok-check/og-image.png">
-<title>카톡 판독기 — 대화 파일 하나로 우리 사이 온도 읽기</title>
+<title>몇도야 — 카톡·인스타 DM 하나로, 우리 사이 온도 확인</title>
 <style>
 /* ============================================================
-   카톡 판독기 v4 — 조용한 화이트 · 차콜 · 세이지 그린 포인트
+   몇도야 v4 — 조용한 화이트 · 차콜 · 세이지 그린 포인트
    오프화이트 바탕 · 흰 카드 · 1px 헤어라인 · 큰 여백 · 이모지 최소화
    영수증 카드는 다크 모드에서도 종이(흰색) 그대로 남는다.
    ============================================================ */
@@ -47,6 +47,7 @@
   --accent: #1F7A5C;
   --accent-ink: #175E47;
   --accent-soft: #EAF4EF;
+  --accent-line: #B7D6CA;
   --red: #B44235;
   --red-bg: #FBEDEA;
   --amber: #946200;
@@ -70,6 +71,7 @@
     --accent: #5DC29E;
     --accent-ink: #8AD9BC;
     --accent-soft: rgba(93, 194, 158, .13);
+    --accent-line: rgba(93, 194, 158, .42);
     --red: #E38579;
     --red-bg: rgba(227, 133, 121, .14);
     --amber: #E6B45C;
@@ -136,7 +138,7 @@ a { color: inherit; }
 
 /* ── STEP 1: 홈 ───────────────────────────── */
 .home-head { padding: 8px 2px 0; }
-.wordmark { font-size: 27px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.15; text-wrap: balance; }
+.wordmark { font-size: 30px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.15; text-wrap: balance; }
 .home-sub { margin-top: 6px; font-size: 15px; color: var(--muted); line-height: 1.45; }
 
 .cat-list { display: flex; flex-direction: column; gap: 12px; margin-top: 30px; }
@@ -147,6 +149,8 @@ a { color: inherit; }
   transition: transform .12s ease-out, border-color .15s ease-out;
 }
 .cat-card:active { transform: scale(.985); border-color: var(--line-strong); }
+.cat-card.is-primary { border-color: var(--accent-line); }
+.cat-card.is-primary .cat-chev { color: var(--accent); }
 .cat-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .cat-title { font-size: 18px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.3; }
 .cat-desc { font-size: 14px; color: var(--muted); line-height: 1.45; }
@@ -611,14 +615,14 @@ a { color: inherit; }
 </style>
 <script>
 /* ============================================================
- * 카톡 판독기 설정 — 배포·유료화 시 여기만 바꾸면 됩니다.
+ * 몇도야 설정 — 배포·유료화 시 여기만 바꾸면 됩니다.
  * - GA4_MEASUREMENT_ID: 지금은 오공레와 같은 속성 + service:'tok_check'로 구분.
  *   별도 GA4 속성을 만들면 이 값만 교체하면 돼요.
  * - WAITLIST_*: 얼리버드 이메일을 받는 Google Form(필드: 이메일).
  * ============================================================ */
 window.TOK_CONFIG = {
   SERVICE: 'tok_check',
-  PAGE_TITLE: '카톡 판독기',
+  PAGE_TITLE: '몇도야',
   ANALYTICS: true,
   GA4_MEASUREMENT_ID: 'G-FZWT0B7XDR',
   WAITLIST_FORM_ACTION: 'https://docs.google.com/forms/d/e/1FAIpQLSdKRpifDrXH7nLTEXijbregbYeja98sVlT6MrGti_62m7vhFg/formResponse',
@@ -644,10 +648,10 @@ window.TOK_CONFIG = {
 <div class="wrap">
 
   <!-- ═════════════ STEP 1 · 홈 ═════════════ -->
-  <section class="screen" id="screen-home" aria-label="카톡 판독기 홈">
+  <section class="screen" id="screen-home" aria-label="몇도야 홈">
     <header class="home-head">
-      <h1 class="wordmark">카톡 판독기</h1>
-      <p class="home-sub">대화 파일 하나로, 우리 사이 온도 읽기</p>
+      <h1 class="wordmark">몇도야</h1>
+      <p class="home-sub">카톡·인스타 DM 하나로, 우리 사이 온도 확인</p>
     </header>
 
     <p class="privacy-line" role="note">
@@ -656,20 +660,11 @@ window.TOK_CONFIG = {
     </p>
 
     <div class="cat-list">
-      <button type="button" class="cat-card" id="cat-love" data-cat="love">
+      <button type="button" class="cat-card is-primary" id="cat-love" data-cat="love">
         <span class="cat-main">
           <span class="cat-title">썸·호감 판독기</span>
           <span class="cat-desc">“이 사람, 나 좋아하는 거 맞아?”</span>
           <span class="cat-meta">카톡 .txt · 인스타 DM .json</span>
-        </span>
-        <span class="cat-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
-      </button>
-
-      <button type="button" class="cat-card" id="cat-group" data-cat="group">
-        <span class="cat-main">
-          <span class="cat-title">단톡방 판독기</span>
-          <span class="cat-desc">“우리 방 1등·읽씹 장인·투명인간은?”</span>
-          <span class="cat-meta">3명 이상 · 카톡 .txt</span>
         </span>
         <span class="cat-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
       </button>
@@ -679,6 +674,15 @@ window.TOK_CONFIG = {
           <span class="cat-title">재회 판독기</span>
           <span class="cat-desc">“미련 남았을까? 연락해도 될까?”</span>
           <span class="cat-meta">이별·연락두절 .txt · 정밀 리포트 준비 중</span>
+        </span>
+        <span class="cat-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </button>
+
+      <button type="button" class="cat-card" id="cat-group" data-cat="group">
+        <span class="cat-main">
+          <span class="cat-title">단톡방 판독기</span>
+          <span class="cat-desc">“우리 방 1등·읽씹 장인·투명인간은?”</span>
+          <span class="cat-meta">3명 이상 · 카톡 .txt</span>
         </span>
         <span class="cat-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
       </button>
@@ -759,8 +763,8 @@ window.TOK_CONFIG = {
       </div>
       <div class="export-fallback" id="export-fallback" hidden>
         <p class="ef-note" id="export-note">영수증 이미지를 만들었어요. 저장이 안 되면 아래 이미지를 길게 눌러 저장해 주세요.</p>
-        <img id="export-img" alt="카톡 판독기 영수증 이미지">
-        <a id="export-download" class="btn btn-soft btn-lg" download="카톡판독기_영수증.png" href="#">이미지 다시 내려받기</a>
+        <img id="export-img" alt="몇도야 영수증 이미지">
+        <a id="export-download" class="btn btn-soft btn-lg" download="몇도야_영수증.png" href="#">이미지 다시 내려받기</a>
       </div>
 
       <article class="card" id="trend-card">
@@ -820,7 +824,7 @@ window.TOK_CONFIG = {
       <button type="button" class="foot-link" id="foot-privacy">개인정보처리방침</button>
     </div>
     <p class="foot-note">대화 파일 100% 로컬 처리 · 서버 저장 없음</p>
-    <p class="foot-copy">© 2026 카톡 판독기</p>
+    <p class="foot-copy">© 2026 몇도야</p>
   </footer>
 </div>
 
@@ -837,7 +841,7 @@ window.TOK_CONFIG = {
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script id="tok-engine">/* ============================================================
- * 톡판독기 v2 엔진 (TokEngine v2)
+ * 몇도야 엔진 (TokEngine v2)
  * - 카카오톡 PC / 모바일(Android·iOS) .txt, 인스타 DM message_1.json, 빠른 복붙 파서
  * - 썸·호감 심층 분석(온도 추이·시간대 리듬·증거 3컷·항목 근거·시그널)
  * - 단톡방 서열 분석(랭킹 타이틀 6종)
@@ -2556,7 +2560,7 @@ window.TOK_CONFIG = {
       var cfg = window.TOK_CONFIG || {};
       var payload = Object.assign({
         service: cfg.SERVICE || 'tok_check',
-        page_title: cfg.PAGE_TITLE || '카톡 판독기'
+        page_title: cfg.PAGE_TITLE || '몇도야'
       }, params || {});
       if (typeof window.gtag === 'function') {
         window.gtag('event', eventName, payload);
@@ -3021,7 +3025,7 @@ window.TOK_CONFIG = {
     const el = $('#receipt-dom');
     el.innerHTML = `
       <div class="r-top">
-        <div class="r-logo">카톡 판독기<span>RECEIPT</span></div>
+        <div class="r-logo">몇도야<span>RECEIPT</span></div>
         <div class="r-no">NO. ${escapeHtml(meta.no)}<br>${escapeHtml(meta.dateStr)}</div>
       </div>
       <div class="r-dash"></div>
@@ -3386,7 +3390,7 @@ window.TOK_CONFIG = {
 
     $('#group-receipt-dom').innerHTML = `
       <div class="r-top">
-        <div class="r-logo">카톡 판독기 <span>GROUP</span></div>
+        <div class="r-logo">몇도야 <span>GROUP</span></div>
         <div class="r-no">${escapeHtml(state.groupMeta.dateStr)}</div>
       </div>
       <div class="r-dash"></div>
@@ -3417,7 +3421,7 @@ window.TOK_CONFIG = {
     g.participants.forEach((p, i) => {
       lines.push(`${i + 1}. ${p.name} — ${p.count}개 (${p.sharePct}%) · 질문 ${p.qPct}% · ㅋㅋ ${p.tPct}%${noTime ? '' : ' · 심야 ' + p.nightPct + '%'}`);
     });
-    lines.push('', '100% 로컬 분석 · 카톡 판독기');
+    lines.push('', '100% 로컬 분석 · 몇도야');
     return lines.join('\n');
   }
 
@@ -3589,8 +3593,8 @@ window.TOK_CONFIG = {
     const r = state.reunion;
 
     // 헤더
-    text('카톡 판독기', L, y, { size: 34, weight: 800 });
-    text('RECEIPT', L + measure('카톡 판독기', { size: 34, weight: 800 }) + 14, y - 2, { size: 21, weight: 700, mono: true, color: MUTED });
+    text('몇도야', L, y, { size: 34, weight: 800 });
+    text('RECEIPT', L + measure('몇도야', { size: 34, weight: 800 }) + 14, y - 2, { size: 21, weight: 700, mono: true, color: MUTED });
     text('NO. ' + meta.no, R, y - 6, { size: 20, weight: 500, mono: true, color: MUTED, align: 'right' });
     text(meta.dateStr, R, y + 23, { size: 20, weight: 500, mono: true, color: MUTED, align: 'right' });
     y += 50; pushDash();
@@ -3676,7 +3680,7 @@ window.TOK_CONFIG = {
     y += 30;
     text('서버 전송 0 · 기기 안에서만 분석 · 창 닫으면 삭제', W / 2, y, { size: 19, weight: 500, color: MUTED, align: 'center' });
     y += 28;
-    text('재미로 보는 통계 기반 분석이에요 · 카톡 판독기', W / 2, y, { size: 18, weight: 500, color: MUTED, align: 'center' });
+    text('재미로 보는 통계 기반 분석이에요 · 몇도야', W / 2, y, { size: 18, weight: 500, color: MUTED, align: 'center' });
 
     const PAPER_BOTTOM = y + 44;
     const H = PAPER_BOTTOM + 16 + 36;
@@ -3699,8 +3703,8 @@ window.TOK_CONFIG = {
     const text = (str, x, yy, o) => { ops.push(Object.assign({ kind: 'text', str: String(str), x, y: yy, align: 'left', color: INK, size: 26, weight: 600, mono: false }, o || {})); };
     const pushDash = () => { ops.push({ kind: 'dash', y }); y += 34; };
 
-    text('카톡 판독기', L, y, { size: 34, weight: 800 });
-    text('GROUP RECEIPT', L + measure('카톡 판독기', { size: 34, weight: 800 }) + 14, y - 2, { size: 21, weight: 700, mono: true, color: MUTED });
+    text('몇도야', L, y, { size: 34, weight: 800 });
+    text('GROUP RECEIPT', L + measure('몇도야', { size: 34, weight: 800 }) + 14, y - 2, { size: 21, weight: 700, mono: true, color: MUTED });
     text(state.groupMeta.dateStr, R, y - 4, { size: 20, weight: 500, mono: true, color: MUTED, align: 'right' });
     y += 50; pushDash();
 
@@ -3736,7 +3740,7 @@ window.TOK_CONFIG = {
 
     text('서버 전송 0 · 기기 안에서만 분석 · 창 닫으면 삭제', W / 2, y + 6, { size: 19, weight: 500, color: MUTED, align: 'center' });
     y += 28;
-    text('재미로 보는 통계 기반 분석이에요 · 카톡 판독기', W / 2, y + 6, { size: 18, weight: 500, color: MUTED, align: 'center' });
+    text('재미로 보는 통계 기반 분석이에요 · 몇도야', W / 2, y + 6, { size: 18, weight: 500, color: MUTED, align: 'center' });
 
     const PAPER_BOTTOM = y + 44;
     const H = PAPER_BOTTOM + 16 + 36;
@@ -3904,7 +3908,7 @@ window.TOK_CONFIG = {
         <h2 class="policy-title" id="modal-title">서비스 안내</h2>
         <p class="policy-updated">최종 업데이트 2026.12.29</p>
         <div class="policy-sec">
-          <h3>카톡 판독기란</h3>
+          <h3>몇도야란</h3>
           <p>카톡 .txt·인스타 DM .json 대화 파일을 올리면 답장 텐션·호감도·온도 추이·단톡방 서열을 통계로 읽어 주는 무료 웹 도구예요. 재미로 보는 통계 기반 분석이며, 상대방의 실제 마음이나 심리를 사실대로 판단하지 않아요.</p>
         </div>
         <div class="policy-sec">
