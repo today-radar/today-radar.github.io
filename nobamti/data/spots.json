@@ -1,95 +1,118 @@
 {
  "updated": "2026-12-29",
+ "total": 217,
+ "clean_count": 167,
+ "franchise_count": 50,
  "areas": [
   {
    "key": "seongsu",
    "label": "성수",
    "short": "성동구",
    "desc": "빈티지·베이커리·소품숍이 모인 핫플",
-   "count": 17,
+   "count": 22,
    "lat": 37.54456,
-   "lng": 127.05302
+   "lng": 127.05302,
+   "clean_count": 17,
+   "franchise_count": 5
   },
   {
    "key": "yeonnam",
    "label": "연남",
    "short": "마포구",
    "desc": "경의선숲길 옆 카페·다이닝 골목",
-   "count": 17,
+   "count": 22,
    "lat": 37.56231,
-   "lng": 126.92333
+   "lng": 126.92333,
+   "clean_count": 17,
+   "franchise_count": 5
   },
   {
    "key": "mangwon",
    "label": "망원",
    "short": "마포구",
    "desc": "망리단길·시장 골목의 동네 감성",
-   "count": 15,
+   "count": 20,
    "lat": 37.55574,
-   "lng": 126.90689
+   "lng": 126.90689,
+   "clean_count": 15,
+   "franchise_count": 5
   },
   {
    "key": "hannam",
    "label": "한남·이태원",
    "short": "용산구",
    "desc": "한남·경리단·이태원 다이닝 스트리트",
-   "count": 17,
+   "count": 22,
    "lat": 37.53584,
-   "lng": 126.99854
+   "lng": 126.99854,
+   "clean_count": 17,
+   "franchise_count": 5
   },
   {
    "key": "euljiro",
    "label": "을지로",
    "short": "을지로·익선동",
    "desc": "옛 상가 골목과 익선동 한옥 카페",
-   "count": 17,
+   "count": 22,
    "lat": 37.56624,
-   "lng": 126.99121
+   "lng": 126.99121,
+   "clean_count": 17,
+   "franchise_count": 5
   },
   {
    "key": "seochon",
    "label": "서촌·안국",
    "short": "종로구",
    "desc": "서촌·북촌·삼청동 서점·와인바",
-   "count": 18,
+   "count": 23,
    "lat": 37.57851,
-   "lng": 126.98135
+   "lng": 126.98135,
+   "clean_count": 18,
+   "franchise_count": 5
   },
   {
    "key": "cheonho",
    "label": "천호·성내",
    "short": "강동구",
    "desc": "천호·성내 동네 스팟 — 집 근처 산책",
-   "count": 15,
+   "count": 20,
    "lat": 37.53484,
-   "lng": 127.12853
+   "lng": 127.12853,
+   "clean_count": 15,
+   "franchise_count": 5
   },
   {
    "key": "gangnam",
    "label": "강남·신사",
    "short": "강남구",
    "desc": "가로수길·압구정 빈티지·다이닝",
-   "count": 17,
+   "count": 22,
    "lat": 37.52158,
-   "lng": 127.02547
+   "lng": 127.02547,
+   "clean_count": 17,
+   "franchise_count": 5
   },
   {
    "key": "jamsil",
    "label": "잠실·송리단길",
    "short": "송파구",
    "desc": "석촌호수와 송리단길 카페 거리",
-   "count": 16,
+   "count": 21,
    "lat": 37.50967,
-   "lng": 127.10546
+   "lng": 127.10546,
+   "clean_count": 16,
+   "franchise_count": 5
   },
   {
    "key": "hongdae",
    "label": "홍대·합정",
    "short": "마포구",
    "desc": "홍대·합정 카페·빈티지·서점",
-   "count": 18,
+   "count": 23,
    "lat": 37.55147,
-   "lng": 126.92015
+   "lng": 126.92015,
+   "clean_count": 18,
+   "franchise_count": 5
   }
  ],
  "spots": [
@@ -110,7 +133,12 @@
    "maps_url": "https://maps.google.com/?cid=16399518467326764911&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/cafe.onion/",
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 3634,
+   "insta_profile_url": "https://www.instagram.com/cafe.onion/"
   },
   {
    "id": "seongsu-cafe-02",
@@ -129,7 +157,12 @@
    "maps_url": "https://maps.google.com/?cid=14170008591868291551&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/5to7__seongsu/",
    "price": "moderate",
-   "kcat": "카페"
+   "kcat": "카페",
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 1101,
+   "insta_profile_url": "https://www.instagram.com/5to7__seongsu/"
   },
   {
    "id": "seongsu-cafe-03",
@@ -148,7 +181,12 @@
    "maps_url": "https://maps.google.com/?cid=12449080222256022522&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 388,
+   "insta_profile_url": null
   },
   {
    "id": "seongsu-cafe-04",
@@ -167,7 +205,12 @@
    "maps_url": "https://maps.google.com/?cid=17587656690463420951&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "inexpensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 253,
+   "insta_profile_url": null
   },
   {
    "id": "seongsu-food-05",
@@ -186,7 +229,12 @@
    "maps_url": "https://maps.google.com/?cid=16209414298226664783&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 3609,
+   "insta_profile_url": null
   },
   {
    "id": "seongsu-food-06",
@@ -205,7 +253,12 @@
    "maps_url": "https://maps.google.com/?cid=6861061915008956218&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 2863,
+   "insta_profile_url": null
   },
   {
    "id": "seongsu-food-07",
@@ -224,7 +277,12 @@
    "maps_url": "https://maps.google.com/?cid=10571417404189760081&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 1049,
+   "insta_profile_url": null
   },
   {
    "id": "seongsu-food-08",
@@ -243,7 +301,12 @@
    "maps_url": "https://maps.google.com/?cid=12550476259557580789&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "inexpensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 908,
+   "insta_profile_url": null
   },
   {
    "id": "seongsu-bar-09",
@@ -262,7 +325,12 @@
    "maps_url": "https://maps.google.com/?cid=12127851257901862881&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "inexpensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 297,
+   "insta_profile_url": null
   },
   {
    "id": "seongsu-bar-10",
@@ -281,7 +349,12 @@
    "maps_url": "https://maps.google.com/?cid=8953427212105701134&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/cinderella.seoul/",
    "price": "expensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 286,
+   "insta_profile_url": "https://www.instagram.com/cinderella.seoul/"
   },
   {
    "id": "seongsu-bar-11",
@@ -300,7 +373,12 @@
    "maps_url": "https://maps.google.com/?cid=3100724943816565286&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/podori_bar/",
    "price": "expensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 195,
+   "insta_profile_url": "https://www.instagram.com/podori_bar/"
   },
   {
    "id": "seongsu-shop-12",
@@ -319,7 +397,12 @@
    "maps_url": "https://maps.google.com/?cid=17568394914320693017&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/luvluvluv.seoul/",
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 677,
+   "insta_profile_url": "https://www.instagram.com/luvluvluv.seoul/"
   },
   {
    "id": "seongsu-shop-13",
@@ -338,7 +421,12 @@
    "maps_url": "https://maps.google.com/?cid=17069994836673929419&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 497,
+   "insta_profile_url": null
   },
   {
    "id": "seongsu-shop-14",
@@ -357,7 +445,12 @@
    "maps_url": "https://maps.google.com/?cid=8411587396190321932&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 234,
+   "insta_profile_url": null
   },
   {
    "id": "seongsu-photo-15",
@@ -376,7 +469,12 @@
    "maps_url": "https://maps.google.com/?cid=16312228113552476098&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 398,
+   "insta_profile_url": null
   },
   {
    "id": "seongsu-photo-16",
@@ -395,7 +493,12 @@
    "maps_url": "https://maps.google.com/?cid=15624031668796048340&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 349,
+   "insta_profile_url": null
   },
   {
    "id": "seongsu-photo-17",
@@ -414,7 +517,12 @@
    "maps_url": "https://maps.google.com/?cid=4598275486823525145&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 222,
+   "insta_profile_url": null
   },
   {
    "id": "yeonnam-cafe-01",
@@ -433,7 +541,12 @@
    "maps_url": "https://maps.google.com/?cid=11390049236941433987&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/centralsite_/",
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 1368,
+   "insta_profile_url": "https://www.instagram.com/centralsite_/"
   },
   {
    "id": "yeonnam-cafe-02",
@@ -452,7 +565,12 @@
    "maps_url": "https://maps.google.com/?cid=6718181266558852220&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 404,
+   "insta_profile_url": null
   },
   {
    "id": "yeonnam-cafe-03",
@@ -471,7 +589,12 @@
    "maps_url": "https://maps.google.com/?cid=16841757414587331882&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "inexpensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 312,
+   "insta_profile_url": null
   },
   {
    "id": "yeonnam-cafe-04",
@@ -490,7 +613,12 @@
    "maps_url": "https://maps.google.com/?cid=162337832056554121&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 230,
+   "insta_profile_url": null
   },
   {
    "id": "yeonnam-food-05",
@@ -509,7 +637,12 @@
    "maps_url": "https://maps.google.com/?cid=9484934182109664094&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/seoyangmyunok.seoul/",
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 1552,
+   "insta_profile_url": "https://www.instagram.com/seoyangmyunok.seoul/"
   },
   {
    "id": "yeonnam-food-06",
@@ -528,7 +661,12 @@
    "maps_url": "https://maps.google.com/?cid=12895600122991149914&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 994,
+   "insta_profile_url": null
   },
   {
    "id": "yeonnam-food-07",
@@ -547,7 +685,12 @@
    "maps_url": "https://maps.google.com/?cid=1261583937877239804&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/langt.official/",
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 492,
+   "insta_profile_url": "https://www.instagram.com/langt.official/"
   },
   {
    "id": "yeonnam-bar-08",
@@ -566,7 +709,12 @@
    "maps_url": "https://maps.google.com/?cid=13067915663288238773&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 606,
+   "insta_profile_url": null
   },
   {
    "id": "yeonnam-bar-09",
@@ -585,7 +733,12 @@
    "maps_url": "https://maps.google.com/?cid=5739182530470651622&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/bbiddak_yeonnam/",
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 384,
+   "insta_profile_url": "https://www.instagram.com/bbiddak_yeonnam/"
   },
   {
    "id": "yeonnam-bar-10",
@@ -604,7 +757,12 @@
    "maps_url": "https://maps.google.com/?cid=7450873348738322168&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/bistro_ora/",
    "price": "expensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 347,
+   "insta_profile_url": "https://www.instagram.com/bistro_ora/"
   },
   {
    "id": "yeonnam-shop-11",
@@ -623,7 +781,12 @@
    "maps_url": "https://maps.google.com/?cid=10357344178934257003&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 98,
+   "insta_profile_url": null
   },
   {
    "id": "yeonnam-shop-12",
@@ -642,7 +805,12 @@
    "maps_url": "https://maps.google.com/?cid=8562055688171252492&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": "생활용품점 · 인테리어장식판매"
+   "kcat": "생활용품점 · 인테리어장식판매",
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 31,
+   "insta_profile_url": null
   },
   {
    "id": "yeonnam-shop-13",
@@ -661,7 +829,12 @@
    "maps_url": "https://maps.google.com/?cid=12073790297644333746&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 10,
+   "insta_profile_url": null
   },
   {
    "id": "yeonnam-shop-14",
@@ -680,7 +853,12 @@
    "maps_url": "https://maps.google.com/?cid=4704175905180246383&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 100,
+   "insta_profile_url": null
   },
   {
    "id": "yeonnam-photo-15",
@@ -699,7 +877,12 @@
    "maps_url": "https://maps.google.com/?cid=17140027595732721722&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 170,
+   "insta_profile_url": null
   },
   {
    "id": "yeonnam-photo-16",
@@ -718,7 +901,12 @@
    "maps_url": "https://maps.google.com/?cid=9793233029704116886&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 46,
+   "insta_profile_url": null
   },
   {
    "id": "yeonnam-photo-17",
@@ -737,7 +925,12 @@
    "maps_url": "https://maps.google.com/?cid=858344511432592751&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 34,
+   "insta_profile_url": null
   },
   {
    "id": "mangwon-cafe-01",
@@ -756,7 +949,12 @@
    "maps_url": "https://maps.google.com/?cid=2810201876428856180&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/deepbluelakecoffee/",
    "price": "inexpensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 363,
+   "insta_profile_url": "https://www.instagram.com/deepbluelakecoffee/"
   },
   {
    "id": "mangwon-cafe-02",
@@ -775,7 +973,12 @@
    "maps_url": "https://maps.google.com/?cid=2920281238062852674&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 245,
+   "insta_profile_url": null
   },
   {
    "id": "mangwon-cafe-03",
@@ -794,7 +997,12 @@
    "maps_url": "https://maps.google.com/?cid=16633764818470124246&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/cafegm_/",
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 140,
+   "insta_profile_url": "https://www.instagram.com/cafegm_/"
   },
   {
    "id": "mangwon-food-04",
@@ -813,7 +1021,12 @@
    "maps_url": "https://maps.google.com/?cid=12133951227123146956&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 1338,
+   "insta_profile_url": null
   },
   {
    "id": "mangwon-food-05",
@@ -832,7 +1045,12 @@
    "maps_url": "https://maps.google.com/?cid=11170384364024927404&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "inexpensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 505,
+   "insta_profile_url": null
   },
   {
    "id": "mangwon-food-06",
@@ -851,7 +1069,12 @@
    "maps_url": "https://maps.google.com/?cid=5704172892742295395&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/nojudining/",
    "price": "expensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 203,
+   "insta_profile_url": "https://www.instagram.com/nojudining/"
   },
   {
    "id": "mangwon-bar-07",
@@ -870,7 +1093,12 @@
    "maps_url": "https://maps.google.com/?cid=18060219749275656196&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": "술집 · 칵테일바"
+   "kcat": "술집 · 칵테일바",
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 114,
+   "insta_profile_url": null
   },
   {
    "id": "mangwon-bar-08",
@@ -889,7 +1117,12 @@
    "maps_url": "https://maps.google.com/?cid=8853074606350190529&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "expensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 59,
+   "insta_profile_url": null
   },
   {
    "id": "mangwon-bar-09",
@@ -908,7 +1141,12 @@
    "maps_url": "https://maps.google.com/?cid=356581845212353533&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 38,
+   "insta_profile_url": null
   },
   {
    "id": "mangwon-shop-10",
@@ -927,7 +1165,12 @@
    "maps_url": "https://maps.google.com/?cid=15207865740356472151&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/danginbookplant/",
    "price": "inexpensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 312,
+   "insta_profile_url": "https://www.instagram.com/danginbookplant/"
   },
   {
    "id": "mangwon-shop-11",
@@ -946,7 +1189,12 @@
    "maps_url": "https://maps.google.com/?cid=14637885576061924485&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 181,
+   "insta_profile_url": null
   },
   {
    "id": "mangwon-shop-12",
@@ -965,7 +1213,12 @@
    "maps_url": "https://maps.google.com/?cid=14379046372290030213&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 42,
+   "insta_profile_url": null
   },
   {
    "id": "mangwon-photo-13",
@@ -984,7 +1237,12 @@
    "maps_url": "https://maps.google.com/?cid=3848812054812764260&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 15,
+   "insta_profile_url": null
   },
   {
    "id": "mangwon-photo-14",
@@ -1003,7 +1261,12 @@
    "maps_url": "https://maps.google.com/?cid=2310468549085693100&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/goigoi_pic/",
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 10,
+   "insta_profile_url": "https://www.instagram.com/goigoi_pic/"
   },
   {
    "id": "mangwon-photo-15",
@@ -1022,7 +1285,12 @@
    "maps_url": "https://maps.google.com/?cid=1149504240974056955&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 7,
+   "insta_profile_url": null
   },
   {
    "id": "hannam-cafe-01",
@@ -1041,7 +1309,12 @@
    "maps_url": "https://maps.google.com/?cid=14943382454264612877&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "inexpensive",
-   "kcat": "카페"
+   "kcat": "카페",
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 1333,
+   "insta_profile_url": null
   },
   {
    "id": "hannam-cafe-02",
@@ -1060,7 +1333,12 @@
    "maps_url": "https://maps.google.com/?cid=6999096976000602047&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/rainreport_official/",
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 556,
+   "insta_profile_url": "https://www.instagram.com/rainreport_official/"
   },
   {
    "id": "hannam-cafe-03",
@@ -1079,7 +1357,12 @@
    "maps_url": "https://maps.google.com/?cid=4497065661460420041&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/notbadcoffee.official/",
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 223,
+   "insta_profile_url": "https://www.instagram.com/notbadcoffee.official/"
   },
   {
    "id": "hannam-cafe-04",
@@ -1098,7 +1381,12 @@
    "maps_url": "https://maps.google.com/?cid=18178787512883750910&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 184,
+   "insta_profile_url": null
   },
   {
    "id": "hannam-food-05",
@@ -1117,7 +1405,12 @@
    "maps_url": "https://maps.google.com/?cid=9423810500957563965&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": "양식"
+   "kcat": "양식",
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 8806,
+   "insta_profile_url": null
   },
   {
    "id": "hannam-food-06",
@@ -1136,7 +1429,12 @@
    "maps_url": "https://maps.google.com/?cid=16073354953576492639&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 3552,
+   "insta_profile_url": null
   },
   {
    "id": "hannam-food-07",
@@ -1155,7 +1453,12 @@
    "maps_url": "https://maps.google.com/?cid=10820981526891786177&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "expensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 3490,
+   "insta_profile_url": null
   },
   {
    "id": "hannam-food-08",
@@ -1174,7 +1477,12 @@
    "maps_url": "https://maps.google.com/?cid=437541829316542192&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/pipeground.official/",
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 1523,
+   "insta_profile_url": "https://www.instagram.com/pipeground.official/"
   },
   {
    "id": "hannam-bar-09",
@@ -1193,7 +1501,12 @@
    "maps_url": "https://maps.google.com/?cid=767505114477808&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "expensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 570,
+   "insta_profile_url": null
   },
   {
    "id": "hannam-bar-10",
@@ -1212,7 +1525,12 @@
    "maps_url": "https://maps.google.com/?cid=11039430834624100605&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/onesize.seoul/",
    "price": "inexpensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 281,
+   "insta_profile_url": "https://www.instagram.com/onesize.seoul/"
   },
   {
    "id": "hannam-bar-11",
@@ -1231,7 +1549,12 @@
    "maps_url": "https://maps.google.com/?cid=9390523892544630060&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 269,
+   "insta_profile_url": null
   },
   {
    "id": "hannam-shop-12",
@@ -1250,7 +1573,12 @@
    "maps_url": "https://maps.google.com/?cid=11150864616512247254&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 300,
+   "insta_profile_url": null
   },
   {
    "id": "hannam-shop-13",
@@ -1269,7 +1597,12 @@
    "maps_url": "https://maps.google.com/?cid=18240498650462016131&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 164,
+   "insta_profile_url": null
   },
   {
    "id": "hannam-shop-14",
@@ -1288,7 +1621,12 @@
    "maps_url": "https://maps.google.com/?cid=6303355657711301934&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/something_vintageshop/",
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 125,
+   "insta_profile_url": "https://www.instagram.com/something_vintageshop/"
   },
   {
    "id": "hannam-photo-15",
@@ -1307,7 +1645,12 @@
    "maps_url": "https://maps.google.com/?cid=5083425207916096594&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": "사진 · 사진관,포토스튜디오"
+   "kcat": "사진 · 사진관,포토스튜디오",
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 113,
+   "insta_profile_url": null
   },
   {
    "id": "hannam-photo-16",
@@ -1326,7 +1669,12 @@
    "maps_url": "https://maps.google.com/?cid=2249202469309983580&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/inraw_studio/",
    "price": null,
-   "kcat": "사진 · 사진관,포토스튜디오"
+   "kcat": "사진 · 사진관,포토스튜디오",
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 7,
+   "insta_profile_url": "https://www.instagram.com/inraw_studio/"
   },
   {
    "id": "hannam-photo-17",
@@ -1345,7 +1693,12 @@
    "maps_url": "https://maps.google.com/?cid=16776267680747533841&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 6,
+   "insta_profile_url": null
   },
   {
    "id": "euljiro-cafe-01",
@@ -1364,7 +1717,12 @@
    "maps_url": "https://maps.google.com/?cid=13731582665575015173&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": "카페 · 커피전문점"
+   "kcat": "카페 · 커피전문점",
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 2448,
+   "insta_profile_url": null
   },
   {
    "id": "euljiro-cafe-02",
@@ -1383,7 +1741,12 @@
    "maps_url": "https://maps.google.com/?cid=6866984292403809692&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/cheongsudang_/",
    "price": "moderate",
-   "kcat": "카페 · 테마카페 · 디저트카페"
+   "kcat": "카페 · 테마카페 · 디저트카페",
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 2231,
+   "insta_profile_url": "https://www.instagram.com/cheongsudang_/"
   },
   {
    "id": "euljiro-cafe-03",
@@ -1402,7 +1765,12 @@
    "maps_url": "https://maps.google.com/?cid=1227546493459855818&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 527,
+   "insta_profile_url": null
   },
   {
    "id": "euljiro-cafe-04",
@@ -1421,7 +1789,12 @@
    "maps_url": "https://maps.google.com/?cid=10681241952583603180&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/sikmul/",
    "price": "inexpensive",
-   "kcat": "카페 · 테마카페"
+   "kcat": "카페 · 테마카페",
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 312,
+   "insta_profile_url": "https://www.instagram.com/sikmul/"
   },
   {
    "id": "euljiro-food-05",
@@ -1440,7 +1813,12 @@
    "maps_url": "https://maps.google.com/?cid=5059494535325175658&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/menchuru_euljiro/",
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 747,
+   "insta_profile_url": "https://www.instagram.com/menchuru_euljiro/"
   },
   {
    "id": "euljiro-food-06",
@@ -1459,7 +1837,12 @@
    "maps_url": "https://maps.google.com/?cid=852358230735984516&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 566,
+   "insta_profile_url": null
   },
   {
    "id": "euljiro-food-07",
@@ -1478,7 +1861,12 @@
    "maps_url": "https://maps.google.com/?cid=15867536882217035941&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "expensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 345,
+   "insta_profile_url": null
   },
   {
    "id": "euljiro-bar-08",
@@ -1497,7 +1885,12 @@
    "maps_url": "https://maps.google.com/?cid=1003564773213735116&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/fabrik_seoul/",
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 404,
+   "insta_profile_url": "https://www.instagram.com/fabrik_seoul/"
   },
   {
    "id": "euljiro-bar-09",
@@ -1516,7 +1909,12 @@
    "maps_url": "https://maps.google.com/?cid=1259875005214268375&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/bar_moss_https/",
    "price": "expensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 306,
+   "insta_profile_url": "https://www.instagram.com/bar_moss_https/"
   },
   {
    "id": "euljiro-bar-10",
@@ -1535,7 +1933,12 @@
    "maps_url": "https://maps.google.com/?cid=7802114782241303548&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/another_lv_/",
    "price": "expensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 247,
+   "insta_profile_url": "https://www.instagram.com/another_lv_/"
   },
   {
    "id": "euljiro-shop-11",
@@ -1554,7 +1957,12 @@
    "maps_url": "https://maps.google.com/?cid=2036691169010094249&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 176,
+   "insta_profile_url": null
   },
   {
    "id": "euljiro-shop-12",
@@ -1573,7 +1981,12 @@
    "maps_url": "https://maps.google.com/?cid=12709673245304886222&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 239,
+   "insta_profile_url": null
   },
   {
    "id": "euljiro-shop-13",
@@ -1592,7 +2005,12 @@
    "maps_url": "https://maps.google.com/?cid=5270273997251025286&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 19,
+   "insta_profile_url": null
   },
   {
    "id": "euljiro-photo-14",
@@ -1611,7 +2029,12 @@
    "maps_url": "https://maps.google.com/?cid=5309358518045480996&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 283,
+   "insta_profile_url": null
   },
   {
    "id": "euljiro-photo-15",
@@ -1630,7 +2053,12 @@
    "maps_url": "https://maps.google.com/?cid=17461985853182071488&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/ohnstudio_seoul/",
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 228,
+   "insta_profile_url": "https://www.instagram.com/ohnstudio_seoul/"
   },
   {
    "id": "euljiro-photo-16",
@@ -1649,7 +2077,12 @@
    "maps_url": "https://maps.google.com/?cid=11885578575924281615&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/mangwoosamlim/",
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 117,
+   "insta_profile_url": "https://www.instagram.com/mangwoosamlim/"
   },
   {
    "id": "euljiro-photo-17",
@@ -1668,7 +2101,12 @@
    "maps_url": "https://maps.google.com/?cid=8929067673131751226&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/9wang9ak_official/",
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 26,
+   "insta_profile_url": "https://www.instagram.com/9wang9ak_official/"
   },
   {
    "id": "seochon-cafe-01",
@@ -1687,7 +2125,12 @@
    "maps_url": "https://maps.google.com/?cid=5123135895525407385&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/cafe.onion/",
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 4828,
+   "insta_profile_url": "https://www.instagram.com/cafe.onion/"
   },
   {
    "id": "seochon-cafe-02",
@@ -1706,7 +2149,12 @@
    "maps_url": "https://maps.google.com/?cid=10751610816347573634&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/cafe_layered/",
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 1419,
+   "insta_profile_url": "https://www.instagram.com/cafe_layered/"
   },
   {
    "id": "seochon-cafe-03",
@@ -1725,7 +2173,12 @@
    "maps_url": "https://maps.google.com/?cid=10349989089117494257&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/komfortabelcoffee/",
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 531,
+   "insta_profile_url": "https://www.instagram.com/komfortabelcoffee/"
   },
   {
    "id": "seochon-cafe-04",
@@ -1744,7 +2197,12 @@
    "maps_url": "https://maps.google.com/?cid=13735165043605843417&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/tonti_coffee/",
    "price": "inexpensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 403,
+   "insta_profile_url": "https://www.instagram.com/tonti_coffee/"
   },
   {
    "id": "seochon-food-05",
@@ -1763,7 +2221,12 @@
    "maps_url": "https://maps.google.com/?cid=14835104268521189986&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "inexpensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 2043,
+   "insta_profile_url": null
   },
   {
    "id": "seochon-food-06",
@@ -1782,7 +2245,12 @@
    "maps_url": "https://maps.google.com/?cid=4167805195347280134&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/usoba.kr/",
    "price": "inexpensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 930,
+   "insta_profile_url": "https://www.instagram.com/usoba.kr/"
   },
   {
    "id": "seochon-food-07",
@@ -1801,7 +2269,12 @@
    "maps_url": "https://maps.google.com/?cid=14010712150328445783&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "inexpensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 461,
+   "insta_profile_url": null
   },
   {
    "id": "seochon-food-08",
@@ -1820,7 +2293,12 @@
    "maps_url": "https://maps.google.com/?cid=106282475304078046&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "inexpensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 182,
+   "insta_profile_url": null
   },
   {
    "id": "seochon-bar-09",
@@ -1839,7 +2317,12 @@
    "maps_url": "https://maps.google.com/?cid=3045896610506521960&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 163,
+   "insta_profile_url": null
   },
   {
    "id": "seochon-bar-10",
@@ -1858,7 +2341,12 @@
    "maps_url": "https://maps.google.com/?cid=15105878039824126763&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/tafelrunde_seoul/",
    "price": "expensive",
-   "kcat": "술집 · 와인바"
+   "kcat": "술집 · 와인바",
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 151,
+   "insta_profile_url": "https://www.instagram.com/tafelrunde_seoul/"
   },
   {
    "id": "seochon-bar-11",
@@ -1877,7 +2365,12 @@
    "maps_url": "https://maps.google.com/?cid=5851297375979472758&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "expensive",
-   "kcat": "술집 · 칵테일바"
+   "kcat": "술집 · 칵테일바",
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 201,
+   "insta_profile_url": null
   },
   {
    "id": "seochon-shop-12",
@@ -1896,7 +2389,12 @@
    "maps_url": "https://maps.google.com/?cid=13787647932011202209&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 146,
+   "insta_profile_url": null
   },
   {
    "id": "seochon-shop-13",
@@ -1915,7 +2413,12 @@
    "maps_url": "https://maps.google.com/?cid=11383103926096791241&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 81,
+   "insta_profile_url": null
   },
   {
    "id": "seochon-shop-14",
@@ -1934,7 +2437,12 @@
    "maps_url": "https://maps.google.com/?cid=3899575632970574818&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 59,
+   "insta_profile_url": null
   },
   {
    "id": "seochon-shop-15",
@@ -1953,7 +2461,12 @@
    "maps_url": "https://maps.google.com/?cid=11097607388789621415&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/seochonbooks/",
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 41,
+   "insta_profile_url": "https://www.instagram.com/seochonbooks/"
   },
   {
    "id": "seochon-photo-16",
@@ -1972,7 +2485,12 @@
    "maps_url": "https://maps.google.com/?cid=4566259861206789454&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/studio_bukchon/",
    "price": null,
-   "kcat": "사진 · 사진관,포토스튜디오"
+   "kcat": "사진 · 사진관,포토스튜디오",
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 1077,
+   "insta_profile_url": "https://www.instagram.com/studio_bukchon/"
   },
   {
    "id": "seochon-photo-17",
@@ -1991,7 +2509,12 @@
    "maps_url": "https://maps.google.com/?cid=12836065875206583184&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 33,
+   "insta_profile_url": null
   },
   {
    "id": "seochon-photo-18",
@@ -2010,7 +2533,12 @@
    "maps_url": "https://maps.google.com/?cid=10038612629529967818&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 11,
+   "insta_profile_url": null
   },
   {
    "id": "cheonho-cafe-01",
@@ -2029,7 +2557,12 @@
    "maps_url": "https://maps.google.com/?cid=8551839751424990257&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": "카페 · 테마카페 · 디저트카페"
+   "kcat": "카페 · 테마카페 · 디저트카페",
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 577,
+   "insta_profile_url": null
   },
   {
    "id": "cheonho-cafe-02",
@@ -2048,7 +2581,12 @@
    "maps_url": "https://maps.google.com/?cid=141253116086196454&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "inexpensive",
-   "kcat": "카페"
+   "kcat": "카페",
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 406,
+   "insta_profile_url": null
   },
   {
    "id": "cheonho-cafe-03",
@@ -2067,7 +2605,12 @@
    "maps_url": "https://maps.google.com/?cid=2656527060102733192&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/damgeum_/",
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 200,
+   "insta_profile_url": "https://www.instagram.com/damgeum_/"
   },
   {
    "id": "cheonho-food-04",
@@ -2086,7 +2629,12 @@
    "maps_url": "https://maps.google.com/?cid=17333125237730908482&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 773,
+   "insta_profile_url": null
   },
   {
    "id": "cheonho-food-05",
@@ -2105,7 +2653,12 @@
    "maps_url": "https://maps.google.com/?cid=10328066731750117759&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 427,
+   "insta_profile_url": null
   },
   {
    "id": "cheonho-food-06",
@@ -2124,7 +2677,12 @@
    "maps_url": "https://maps.google.com/?cid=15896629885817829057&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "inexpensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 344,
+   "insta_profile_url": null
   },
   {
    "id": "cheonho-bar-07",
@@ -2143,7 +2701,12 @@
    "maps_url": "https://maps.google.com/?cid=6786295848818481601&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 1186,
+   "insta_profile_url": null
   },
   {
    "id": "cheonho-bar-08",
@@ -2162,7 +2725,12 @@
    "maps_url": "https://maps.google.com/?cid=1162401973445728034&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "expensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 51,
+   "insta_profile_url": null
   },
   {
    "id": "cheonho-bar-09",
@@ -2181,7 +2749,12 @@
    "maps_url": "https://maps.google.com/?cid=1593362550188576401&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 47,
+   "insta_profile_url": null
   },
   {
    "id": "cheonho-shop-10",
@@ -2200,7 +2773,12 @@
    "maps_url": "https://maps.google.com/?cid=13989776819695178050&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 469,
+   "insta_profile_url": null
   },
   {
    "id": "cheonho-shop-11",
@@ -2219,7 +2797,12 @@
    "maps_url": "https://maps.google.com/?cid=15715404180225536708&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 48,
+   "insta_profile_url": null
   },
   {
    "id": "cheonho-shop-12",
@@ -2238,7 +2821,12 @@
    "maps_url": "https://maps.google.com/?cid=663080584225952612&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/song_for_earth/",
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 10,
+   "insta_profile_url": "https://www.instagram.com/song_for_earth/"
   },
   {
    "id": "cheonho-photo-13",
@@ -2257,7 +2845,12 @@
    "maps_url": "https://maps.google.com/?cid=3530830339053492687&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 495,
+   "insta_profile_url": null
   },
   {
    "id": "cheonho-photo-14",
@@ -2276,7 +2869,12 @@
    "maps_url": "https://maps.google.com/?cid=15601408228481085988&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": "사진 · 사진관,포토스튜디오"
+   "kcat": "사진 · 사진관,포토스튜디오",
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 47,
+   "insta_profile_url": null
   },
   {
    "id": "cheonho-photo-15",
@@ -2295,7 +2893,12 @@
    "maps_url": "https://maps.google.com/?cid=11197600801185248516&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 33,
+   "insta_profile_url": null
   },
   {
    "id": "gangnam-cafe-01",
@@ -2314,7 +2917,12 @@
    "maps_url": "https://maps.google.com/?cid=2190136828111905418&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/milestone_coffee/",
    "price": "inexpensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 610,
+   "insta_profile_url": "https://www.instagram.com/milestone_coffee/"
   },
   {
    "id": "gangnam-cafe-02",
@@ -2333,7 +2941,12 @@
    "maps_url": "https://maps.google.com/?cid=15343517166260336649&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/cheongsudang_gallery/",
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 412,
+   "insta_profile_url": "https://www.instagram.com/cheongsudang_gallery/"
   },
   {
    "id": "gangnam-cafe-03",
@@ -2352,7 +2965,12 @@
    "maps_url": "https://maps.google.com/?cid=12207811116730134985&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 565,
+   "insta_profile_url": null
   },
   {
    "id": "gangnam-cafe-04",
@@ -2371,7 +2989,12 @@
    "maps_url": "https://maps.google.com/?cid=17850269819354593175&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 229,
+   "insta_profile_url": null
   },
   {
    "id": "gangnam-food-05",
@@ -2390,7 +3013,12 @@
    "maps_url": "https://maps.google.com/?cid=4710213284303875739&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 4391,
+   "insta_profile_url": null
   },
   {
    "id": "gangnam-food-06",
@@ -2409,7 +3037,12 @@
    "maps_url": "https://maps.google.com/?cid=3198678212778476684&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/jikang_ap9jeong/",
    "price": "expensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 1709,
+   "insta_profile_url": "https://www.instagram.com/jikang_ap9jeong/"
   },
   {
    "id": "gangnam-food-07",
@@ -2428,7 +3061,12 @@
    "maps_url": "https://maps.google.com/?cid=52255943082623656&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "expensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 757,
+   "insta_profile_url": null
   },
   {
    "id": "gangnam-food-08",
@@ -2447,7 +3085,12 @@
    "maps_url": "https://maps.google.com/?cid=2906757591871693673&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/sinsa_hwaro/",
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 438,
+   "insta_profile_url": "https://www.instagram.com/sinsa_hwaro/"
   },
   {
    "id": "gangnam-bar-09",
@@ -2466,7 +3109,12 @@
    "maps_url": "https://maps.google.com/?cid=18393051482160604694&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/birdman.seoul/",
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 189,
+   "insta_profile_url": "https://www.instagram.com/birdman.seoul/"
   },
   {
    "id": "gangnam-bar-10",
@@ -2485,7 +3133,12 @@
    "maps_url": "https://maps.google.com/?cid=5912668787488643438&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/sav.seoul/",
    "price": "very expensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 86,
+   "insta_profile_url": "https://www.instagram.com/sav.seoul/"
   },
   {
    "id": "gangnam-bar-11",
@@ -2504,7 +3157,12 @@
    "maps_url": "https://maps.google.com/?cid=6461530159375508470&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "expensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 79,
+   "insta_profile_url": null
   },
   {
    "id": "gangnam-shop-12",
@@ -2523,7 +3181,12 @@
    "maps_url": "https://maps.google.com/?cid=16069277718187710377&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 1433,
+   "insta_profile_url": null
   },
   {
    "id": "gangnam-shop-13",
@@ -2542,7 +3205,12 @@
    "maps_url": "https://maps.google.com/?cid=4263186566956619616&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 1261,
+   "insta_profile_url": null
   },
   {
    "id": "gangnam-shop-14",
@@ -2561,7 +3229,12 @@
    "maps_url": "https://maps.google.com/?cid=10363397084432078967&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 481,
+   "insta_profile_url": null
   },
   {
    "id": "gangnam-photo-15",
@@ -2580,7 +3253,12 @@
    "maps_url": "https://maps.google.com/?cid=8519121871565150076&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/leej_foto/",
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 1237,
+   "insta_profile_url": "https://www.instagram.com/leej_foto/"
   },
   {
    "id": "gangnam-photo-16",
@@ -2599,7 +3277,12 @@
    "maps_url": "https://maps.google.com/?cid=18361464896660413744&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/seoyeon_foto/",
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 52,
+   "insta_profile_url": "https://www.instagram.com/seoyeon_foto/"
   },
   {
    "id": "gangnam-photo-17",
@@ -2618,7 +3301,12 @@
    "maps_url": "https://maps.google.com/?cid=6642026569178643094&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 40,
+   "insta_profile_url": null
   },
   {
    "id": "jamsil-cafe-01",
@@ -2637,7 +3325,12 @@
    "maps_url": "https://maps.google.com/?cid=5327346516937710564&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "expensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 483,
+   "insta_profile_url": null
   },
   {
    "id": "jamsil-cafe-02",
@@ -2656,7 +3349,12 @@
    "maps_url": "https://maps.google.com/?cid=13473524974542538000&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/half__pound/",
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 154,
+   "insta_profile_url": "https://www.instagram.com/half__pound/"
   },
   {
    "id": "jamsil-cafe-03",
@@ -2675,7 +3373,12 @@
    "maps_url": "https://maps.google.com/?cid=13276838884433482019&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/kafferep_official/",
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 47,
+   "insta_profile_url": "https://www.instagram.com/kafferep_official/"
   },
   {
    "id": "jamsil-food-04",
@@ -2694,7 +3397,12 @@
    "maps_url": "https://maps.google.com/?cid=11364082974739478582&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 1002,
+   "insta_profile_url": null
   },
   {
    "id": "jamsil-food-05",
@@ -2713,7 +3421,12 @@
    "maps_url": "https://maps.google.com/?cid=9622712092462449934&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/ellieslittleitaly/",
    "price": "expensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 748,
+   "insta_profile_url": "https://www.instagram.com/ellieslittleitaly/"
   },
   {
    "id": "jamsil-food-06",
@@ -2732,7 +3445,12 @@
    "maps_url": "https://maps.google.com/?cid=9193147818475148168&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "expensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 353,
+   "insta_profile_url": null
   },
   {
    "id": "jamsil-food-07",
@@ -2751,7 +3469,12 @@
    "maps_url": "https://maps.google.com/?cid=5531039559269665626&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "expensive",
-   "kcat": "양식"
+   "kcat": "양식",
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 238,
+   "insta_profile_url": null
   },
   {
    "id": "jamsil-bar-08",
@@ -2770,7 +3493,12 @@
    "maps_url": "https://maps.google.com/?cid=7224448011654081509&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 99,
+   "insta_profile_url": null
   },
   {
    "id": "jamsil-bar-09",
@@ -2789,7 +3517,12 @@
    "maps_url": "https://maps.google.com/?cid=9816545893478838549&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/by_the_lake_2018/",
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 95,
+   "insta_profile_url": "https://www.instagram.com/by_the_lake_2018/"
   },
   {
    "id": "jamsil-bar-10",
@@ -2808,7 +3541,12 @@
    "maps_url": "https://maps.google.com/?cid=11736236062394623669&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/g_gyeot/",
    "price": "expensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 37,
+   "insta_profile_url": "https://www.instagram.com/g_gyeot/"
   },
   {
    "id": "jamsil-shop-11",
@@ -2827,7 +3565,12 @@
    "maps_url": "https://maps.google.com/?cid=1455192208005680214&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/seoulism_official/",
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 707,
+   "insta_profile_url": "https://www.instagram.com/seoulism_official/"
   },
   {
    "id": "jamsil-shop-12",
@@ -2846,7 +3589,12 @@
    "maps_url": "https://maps.google.com/?cid=2430790161173708723&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 1561,
+   "insta_profile_url": null
   },
   {
    "id": "jamsil-shop-13",
@@ -2865,7 +3613,12 @@
    "maps_url": "https://maps.google.com/?cid=11162672858652798243&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 169,
+   "insta_profile_url": null
   },
   {
    "id": "jamsil-photo-14",
@@ -2884,7 +3637,12 @@
    "maps_url": "https://maps.google.com/?cid=7394427663027795154&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/becauz.friends/",
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 863,
+   "insta_profile_url": "https://www.instagram.com/becauz.friends/"
   },
   {
    "id": "jamsil-photo-15",
@@ -2903,7 +3661,12 @@
    "maps_url": "https://maps.google.com/?cid=6323321211941515975&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 169,
+   "insta_profile_url": null
   },
   {
    "id": "jamsil-photo-16",
@@ -2922,7 +3685,12 @@
    "maps_url": "https://maps.google.com/?cid=14200809920250536631&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 49,
+   "insta_profile_url": null
   },
   {
    "id": "hongdae-cafe-01",
@@ -2941,7 +3709,12 @@
    "maps_url": "https://maps.google.com/?cid=334873896536134182&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 838,
+   "insta_profile_url": null
   },
   {
    "id": "hongdae-cafe-02",
@@ -2960,7 +3733,12 @@
    "maps_url": "https://maps.google.com/?cid=1041606633367415340&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/debunk.official/",
    "price": "inexpensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 220,
+   "insta_profile_url": "https://www.instagram.com/debunk.official/"
   },
   {
    "id": "hongdae-cafe-03",
@@ -2979,7 +3757,12 @@
    "maps_url": "https://maps.google.com/?cid=6595898450226732684&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/blurr.project/",
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 198,
+   "insta_profile_url": "https://www.instagram.com/blurr.project/"
   },
   {
    "id": "hongdae-cafe-04",
@@ -2998,7 +3781,12 @@
    "maps_url": "https://maps.google.com/?cid=16256022892985091666&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "cafe",
+   "category_label": "카페",
+   "reviews": 146,
+   "insta_profile_url": null
   },
   {
    "id": "hongdae-food-05",
@@ -3017,7 +3805,12 @@
    "maps_url": "https://maps.google.com/?cid=12850826503095152494&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "expensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 3903,
+   "insta_profile_url": null
   },
   {
    "id": "hongdae-food-06",
@@ -3036,7 +3829,12 @@
    "maps_url": "https://maps.google.com/?cid=9804321912341947143&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "expensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 3242,
+   "insta_profile_url": null
   },
   {
    "id": "hongdae-food-07",
@@ -3055,7 +3853,12 @@
    "maps_url": "https://maps.google.com/?cid=3011693938231933996&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "inexpensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 1253,
+   "insta_profile_url": null
   },
   {
    "id": "hongdae-food-08",
@@ -3074,7 +3877,12 @@
    "maps_url": "https://maps.google.com/?cid=8960246395291342314&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "inexpensive",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "food",
+   "category_label": "밥집",
+   "reviews": 1032,
+   "insta_profile_url": null
   },
   {
    "id": "hongdae-bar-09",
@@ -3093,7 +3901,12 @@
    "maps_url": "https://maps.google.com/?cid=8105853851627884188&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 940,
+   "insta_profile_url": null
   },
   {
    "id": "hongdae-bar-10",
@@ -3112,7 +3925,12 @@
    "maps_url": "https://maps.google.com/?cid=10612269655708780125&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 834,
+   "insta_profile_url": null
   },
   {
    "id": "hongdae-bar-11",
@@ -3131,7 +3949,12 @@
    "maps_url": "https://maps.google.com/?cid=16466470441901554684&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": "moderate",
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "bar",
+   "category_label": "술집",
+   "reviews": 203,
+   "insta_profile_url": null
   },
   {
    "id": "hongdae-shop-12",
@@ -3150,7 +3973,12 @@
    "maps_url": "https://maps.google.com/?cid=14008834869736430657&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 581,
+   "insta_profile_url": null
   },
   {
    "id": "hongdae-shop-13",
@@ -3169,7 +3997,12 @@
    "maps_url": "https://maps.google.com/?cid=8341700961988221437&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 1799,
+   "insta_profile_url": null
   },
   {
    "id": "hongdae-shop-14",
@@ -3188,7 +4021,12 @@
    "maps_url": "https://maps.google.com/?cid=1452995005176975426&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/4f_vintage/",
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 830,
+   "insta_profile_url": "https://www.instagram.com/4f_vintage/"
   },
   {
    "id": "hongdae-shop-15",
@@ -3207,7 +4045,12 @@
    "maps_url": "https://maps.google.com/?cid=15085473090101124258&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "shop",
+   "category_label": "소품·서점",
+   "reviews": 267,
+   "insta_profile_url": null
   },
   {
    "id": "hongdae-photo-16",
@@ -3226,7 +4069,12 @@
    "maps_url": "https://maps.google.com/?cid=2743159387021616557&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/modelro.studio/",
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 2026,
+   "insta_profile_url": "https://www.instagram.com/modelro.studio/"
   },
   {
    "id": "hongdae-photo-17",
@@ -3245,7 +4093,12 @@
    "maps_url": "https://maps.google.com/?cid=15145084205045061253&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": "https://www.instagram.com/becauz.friends/",
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 1325,
+   "insta_profile_url": "https://www.instagram.com/becauz.friends/"
   },
   {
    "id": "hongdae-photo-18",
@@ -3264,7 +4117,1362 @@
    "maps_url": "https://maps.google.com/?cid=13000073632991763014&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "insta_url": null,
    "price": null,
-   "kcat": null
+   "kcat": null,
+   "is_franchise": false,
+   "category": "photo",
+   "category_label": "사진관",
+   "reviews": 577,
+   "insta_profile_url": null
+  },
+  {
+   "id": "seongsu-fr-01",
+   "area": "성수",
+   "area_key": "seongsu",
+   "cat": "cafe",
+   "category": "cafe",
+   "category_label": "카페",
+   "name": "배스킨라빈스 성수역점",
+   "address": "서울특별시 성동구 아차산로7길 4",
+   "lat": 37.545564,
+   "lng": 127.054397,
+   "rating": 3.7,
+   "review_count": 140,
+   "reviews": 140,
+   "summary": "배스킨라빈스 — 아이스크림 체인",
+   "bamti_tag": "국민 밤티",
+   "brand": "배스킨라빈스",
+   "naver_url": "https://map.naver.com/p/search/%EB%B0%B0%EC%8A%A4%ED%82%A8%EB%9D%BC%EB%B9%88%EC%8A%A4%20%EC%84%B1%EC%88%98%EC%97%AD%EC%A0%90%20%EC%84%B1%EB%8F%99%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EB%B0%B0%EC%8A%A4%ED%82%A8%EB%9D%BC%EB%B9%88%EC%8A%A4%20%EC%84%B1%EC%88%98%EC%97%AD%EC%A0%90%20%EC%84%B1%EB%8F%99%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=8464371181690611714&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJDdmTWJakfDURAui4W758d3U",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "seongsu-fr-02",
+   "area": "성수",
+   "area_key": "seongsu",
+   "cat": "cafe",
+   "category": "cafe",
+   "category_label": "카페",
+   "name": "스타벅스 성수역점",
+   "address": "서울특별시 성동구 성수이로 94 세림빌딩",
+   "lat": 37.543193,
+   "lng": 127.056943,
+   "rating": 4.1,
+   "review_count": 1000,
+   "reviews": 1000,
+   "summary": "스타벅스 매장 — 어디서나 보는 대표 체인 카페",
+   "bamti_tag": "국민 밤티",
+   "brand": "스타벅스",
+   "naver_url": "https://map.naver.com/p/search/%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%EC%84%B1%EC%88%98%EC%97%AD%EC%A0%90%20%EC%84%B1%EB%8F%99%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%EC%84%B1%EC%88%98%EC%97%AD%EC%A0%90%20%EC%84%B1%EB%8F%99%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=8677284727667067678&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJS4UlF5SkfDURHouET3zoa3g",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "seongsu-fr-03",
+   "area": "성수",
+   "area_key": "seongsu",
+   "cat": "shop",
+   "category": "shop",
+   "category_label": "소품·서점",
+   "name": "아트박스 성수역점",
+   "address": "서울특별시 성동구 아차산로 92",
+   "lat": 37.544862,
+   "lng": 127.054285,
+   "rating": 4.8,
+   "review_count": 4,
+   "reviews": 4,
+   "summary": "아트박스 — 문구·소품 체인숍",
+   "bamti_tag": "국민 밤티",
+   "brand": "아트박스",
+   "naver_url": "https://map.naver.com/p/search/%EC%95%84%ED%8A%B8%EB%B0%95%EC%8A%A4%20%EC%84%B1%EC%88%98%EC%97%AD%EC%A0%90%20%EC%84%B1%EB%8F%99%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EC%95%84%ED%8A%B8%EB%B0%95%EC%8A%A4%20%EC%84%B1%EC%88%98%EC%97%AD%EC%A0%90%20%EC%84%B1%EB%8F%99%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=8256274197819564360&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJv_9adwClfDURSCFCqaMtlHI",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "seongsu-fr-04",
+   "area": "성수",
+   "area_key": "seongsu",
+   "cat": "shop",
+   "category": "shop",
+   "category_label": "소품·서점",
+   "name": "올리브영N 성수",
+   "address": "서울특별시 성동구 연무장7길 13",
+   "lat": 37.544115,
+   "lng": 127.054556,
+   "rating": 4.3,
+   "review_count": 670,
+   "reviews": 670,
+   "summary": "올리브영 — 화장품·뷰티 체인숍",
+   "bamti_tag": "국민 밤티",
+   "brand": "올리브영",
+   "naver_url": "https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81N%20%EC%84%B1%EC%88%98%20%EC%84%B1%EB%8F%99%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81N%20%EC%84%B1%EC%88%98%20%EC%84%B1%EB%8F%99%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=5819355147860464207&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJ14znQAClfDURT1IQuqyAwlA",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "seongsu-fr-05",
+   "area": "성수",
+   "area_key": "seongsu",
+   "cat": "food",
+   "category": "food",
+   "category_label": "밥집",
+   "name": "교촌치킨 성수역점",
+   "address": "서울특별시 성동구 성수동2가 289-251",
+   "lat": 37.546096,
+   "lng": 127.054571,
+   "rating": 4.1,
+   "review_count": 142,
+   "reviews": 142,
+   "summary": "교촌치킨 — 프랜차이즈 치킨",
+   "bamti_tag": "실패는 안 함 근데 노잼",
+   "brand": "교촌치킨",
+   "naver_url": "https://map.naver.com/p/search/%EA%B5%90%EC%B4%8C%EC%B9%98%ED%82%A8%20%EC%84%B1%EC%88%98%EC%97%AD%EC%A0%90%20%EC%84%B1%EB%8F%99%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EA%B5%90%EC%B4%8C%EC%B9%98%ED%82%A8%20%EC%84%B1%EC%88%98%EC%97%AD%EC%A0%90%20%EC%84%B1%EB%8F%99%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=8998605207125518552&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJKd_utwalfDUR2GiyXMJ34Xw",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "yeonnam-fr-01",
+   "area": "연남",
+   "area_key": "yeonnam",
+   "cat": "cafe",
+   "category": "cafe",
+   "category_label": "카페",
+   "name": "할리스 연트럴파크점",
+   "address": "서울특별시 마포구 연남동 259-4",
+   "lat": 37.560848,
+   "lng": 126.92405,
+   "rating": 4.2,
+   "review_count": 84,
+   "reviews": 84,
+   "summary": "할리스커피 — 카페 체인",
+   "bamti_tag": "실패는 안 함 근데 노잼",
+   "brand": "할리스",
+   "naver_url": "https://map.naver.com/p/search/%ED%95%A0%EB%A6%AC%EC%8A%A4%20%EC%97%B0%ED%8A%B8%EB%9F%B4%ED%8C%8C%ED%81%AC%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%ED%95%A0%EB%A6%AC%EC%8A%A4%20%EC%97%B0%ED%8A%B8%EB%9F%B4%ED%8C%8C%ED%81%AC%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=12589137130455026956&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJGbKTC9KZfDURDM1zIYWZta4",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "yeonnam-fr-02",
+   "area": "연남",
+   "area_key": "yeonnam",
+   "cat": "cafe",
+   "category": "cafe",
+   "category_label": "카페",
+   "name": "투썸플레이스 홍대입구역점",
+   "address": "서울특별시 마포구 월드컵북로2길 57 금화빌딩 1층",
+   "lat": 37.557499,
+   "lng": 126.923296,
+   "rating": 4,
+   "review_count": 543,
+   "reviews": 543,
+   "summary": "투썸플레이스 — 디저트 카페 체인",
+   "bamti_tag": "실패는 안 함 근데 노잼",
+   "brand": "투썸플레이스",
+   "naver_url": "https://map.naver.com/p/search/%ED%88%AC%EC%8D%B8%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4%20%ED%99%8D%EB%8C%80%EC%9E%85%EA%B5%AC%EC%97%AD%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%ED%88%AC%EC%8D%B8%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4%20%ED%99%8D%EB%8C%80%EC%9E%85%EA%B5%AC%EC%97%AD%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=9316000907349287977&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJlafR6sKYfDURKWTFiXcVSYE",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "yeonnam-fr-03",
+   "area": "연남",
+   "area_key": "yeonnam",
+   "cat": "shop",
+   "category": "shop",
+   "category_label": "소품·서점",
+   "name": "다이소 홍대2호점",
+   "address": "서울특별시 마포구 양화로 182",
+   "lat": 37.557849,
+   "lng": 126.925546,
+   "rating": 4.2,
+   "review_count": 1112,
+   "reviews": 1112,
+   "summary": "다이소 — 생활용품·문구 천원숍 체인",
+   "bamti_tag": "실패는 안 함 근데 노잼",
+   "brand": "다이소",
+   "naver_url": "https://map.naver.com/p/search/%EB%8B%A4%EC%9D%B4%EC%86%8C%20%ED%99%8D%EB%8C%802%ED%98%B8%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EB%8B%A4%EC%9D%B4%EC%86%8C%20%ED%99%8D%EB%8C%802%ED%98%B8%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=7339194531025143073&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJB46y2OmYfDURIUU-j4oO2mU",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "yeonnam-fr-04",
+   "area": "연남",
+   "area_key": "yeonnam",
+   "cat": "shop",
+   "category": "shop",
+   "category_label": "소품·서점",
+   "name": "올리브영 홍대 타운",
+   "address": "서울특별시 마포구 홍익로6길 57",
+   "lat": 37.556573,
+   "lng": 126.924382,
+   "rating": 4.3,
+   "review_count": 241,
+   "reviews": 241,
+   "summary": "올리브영 — 화장품·뷰티 체인숍",
+   "bamti_tag": "국민 밤티",
+   "brand": "올리브영",
+   "naver_url": "https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%ED%99%8D%EB%8C%80%20%ED%83%80%EC%9A%B4%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%ED%99%8D%EB%8C%80%20%ED%83%80%EC%9A%B4%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=6545635566783841459&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJS599ZQCZfDURs0RQI97E1lo",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "yeonnam-fr-05",
+   "area": "연남",
+   "area_key": "yeonnam",
+   "cat": "food",
+   "category": "food",
+   "category_label": "밥집",
+   "name": "교촌치킨 연남점",
+   "address": "서울특별시 마포구 연남동 369-20",
+   "lat": 37.563339,
+   "lng": 126.925287,
+   "rating": 3.9,
+   "review_count": 40,
+   "reviews": 40,
+   "summary": "교촌치킨 — 프랜차이즈 치킨",
+   "bamti_tag": "실패는 안 함 근데 노잼",
+   "brand": "교촌치킨",
+   "naver_url": "https://map.naver.com/p/search/%EA%B5%90%EC%B4%8C%EC%B9%98%ED%82%A8%20%EC%97%B0%EB%82%A8%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EA%B5%90%EC%B4%8C%EC%B9%98%ED%82%A8%20%EC%97%B0%EB%82%A8%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=12787870247711074982&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJ_WT8GuaYfDURpuqavDykd7E",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "mangwon-fr-01",
+   "area": "망원",
+   "area_key": "mangwon",
+   "cat": "cafe",
+   "category": "cafe",
+   "category_label": "카페",
+   "name": "스타벅스 망원역점",
+   "address": "서울특별시 마포구 월드컵로 74",
+   "lat": 37.55573,
+   "lng": 126.9107,
+   "rating": 4,
+   "review_count": 665,
+   "reviews": 665,
+   "summary": "스타벅스 매장 — 어디서나 보는 대표 체인 카페",
+   "bamti_tag": "국민 밤티",
+   "brand": "스타벅스",
+   "naver_url": "https://map.naver.com/p/search/%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%EB%A7%9D%EC%9B%90%EC%97%AD%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%EB%A7%9D%EC%9B%90%EC%97%AD%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=11111327082772166590&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJaXLehSeZfDURvvfPhxxdM5o",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "mangwon-fr-02",
+   "area": "망원",
+   "area_key": "mangwon",
+   "cat": "cafe",
+   "category": "cafe",
+   "category_label": "카페",
+   "name": "투썸플레이스 망원역점",
+   "address": "서울특별시 마포구 서교동 476-21",
+   "lat": 37.554843,
+   "lng": 126.911507,
+   "rating": 3.9,
+   "review_count": 250,
+   "reviews": 250,
+   "summary": "투썸플레이스 — 디저트 카페 체인",
+   "bamti_tag": "실패는 안 함 근데 노잼",
+   "brand": "투썸플레이스",
+   "naver_url": "https://map.naver.com/p/search/%ED%88%AC%EC%8D%B8%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4%20%EB%A7%9D%EC%9B%90%EC%97%AD%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%ED%88%AC%EC%8D%B8%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4%20%EB%A7%9D%EC%9B%90%EC%97%AD%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=166097731399510388&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJYf1Lc9iYfDURdOkQtgEZTgI",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "mangwon-fr-03",
+   "area": "망원",
+   "area_key": "mangwon",
+   "cat": "cafe",
+   "category": "cafe",
+   "category_label": "카페",
+   "name": "스타벅스 망원한강공원점",
+   "address": "서울특별시 마포구 마포나루길 435",
+   "lat": 37.553726,
+   "lng": 126.895674,
+   "rating": 4.5,
+   "review_count": 604,
+   "reviews": 604,
+   "summary": "스타벅스 매장 — 어디서나 보는 대표 체인 카페",
+   "bamti_tag": "국민 밤티",
+   "brand": "스타벅스",
+   "naver_url": "https://map.naver.com/p/search/%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%EB%A7%9D%EC%9B%90%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%EB%A7%9D%EC%9B%90%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=16440701039908999377&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJL3GPbTuZfDUR0dArPn0aKeQ",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "mangwon-fr-04",
+   "area": "망원",
+   "area_key": "mangwon",
+   "cat": "shop",
+   "category": "shop",
+   "category_label": "소품·서점",
+   "name": "올리브영 망원역점",
+   "address": "서울특별시 마포구 월드컵로 75",
+   "lat": 37.555697,
+   "lng": 126.910245,
+   "rating": 4.2,
+   "review_count": 17,
+   "reviews": 17,
+   "summary": "올리브영 — 화장품·뷰티 체인숍",
+   "bamti_tag": "국민 밤티",
+   "brand": "올리브영",
+   "naver_url": "https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EB%A7%9D%EC%9B%90%EC%97%AD%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EB%A7%9D%EC%9B%90%EC%97%AD%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=16988302027195881318&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJG-HYiyeZfDURZhcPlK-Swus",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "mangwon-fr-05",
+   "area": "망원",
+   "area_key": "mangwon",
+   "cat": "food",
+   "category": "food",
+   "category_label": "밥집",
+   "name": "맥도날드 망원점",
+   "address": "서울특별시 마포구 월드컵로 81",
+   "lat": 37.556063,
+   "lng": 126.909726,
+   "rating": 3.9,
+   "review_count": 698,
+   "reviews": 698,
+   "summary": "맥도날드 — 패스트푸드 버거 체인",
+   "bamti_tag": "어디 가도 있음",
+   "brand": "맥도날드",
+   "naver_url": "https://map.naver.com/p/search/%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C%20%EB%A7%9D%EC%9B%90%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C%20%EB%A7%9D%EC%9B%90%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=9172033133804749869&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJHcetoieZfDURLYSLKIqbSX8",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "hannam-fr-01",
+   "area": "한남·이태원",
+   "area_key": "hannam",
+   "cat": "cafe",
+   "category": "cafe",
+   "category_label": "카페",
+   "name": "스타벅스 순천향입구점",
+   "address": "서울특별시 용산구 대사관로 67",
+   "lat": 37.533465,
+   "lng": 127.005653,
+   "rating": 4,
+   "review_count": 695,
+   "reviews": 695,
+   "summary": "스타벅스 매장 — 어디서나 보는 대표 체인 카페",
+   "bamti_tag": "국민 밤티",
+   "brand": "스타벅스",
+   "naver_url": "https://map.naver.com/p/search/%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%EC%88%9C%EC%B2%9C%ED%96%A5%EC%9E%85%EA%B5%AC%EC%A0%90%20%EC%9A%A9%EC%82%B0%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%EC%88%9C%EC%B2%9C%ED%96%A5%EC%9E%85%EA%B5%AC%EC%A0%90%20%EC%9A%A9%EC%82%B0%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=16301004712849146880&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJSQQf07CjfDURAIRXf2vNOOI",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "hannam-fr-02",
+   "area": "한남·이태원",
+   "area_key": "hannam",
+   "cat": "cafe",
+   "category": "cafe",
+   "category_label": "카페",
+   "name": "폴바셋 한남 커피스테이션",
+   "address": "서울특별시 용산구 한남동 한남대로 48",
+   "lat": 37.533305,
+   "lng": 127.008161,
+   "rating": 4.3,
+   "review_count": 736,
+   "reviews": 736,
+   "summary": "폴바셋 — 커피 체인",
+   "bamti_tag": "실패는 안 함 근데 노잼",
+   "brand": "폴바셋",
+   "naver_url": "https://map.naver.com/p/search/%ED%8F%B4%EB%B0%94%EC%85%8B%20%ED%95%9C%EB%82%A8%20%EC%BB%A4%ED%94%BC%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%85%98%20%EC%9A%A9%EC%82%B0%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%ED%8F%B4%EB%B0%94%EC%85%8B%20%ED%95%9C%EB%82%A8%20%EC%BB%A4%ED%94%BC%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%85%98%20%EC%9A%A9%EC%82%B0%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=15107117668841174985&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJ-w4KDLqjfDURyTdOl3pDp9E",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "hannam-fr-03",
+   "area": "한남·이태원",
+   "area_key": "hannam",
+   "cat": "shop",
+   "category": "shop",
+   "category_label": "소품·서점",
+   "name": "다이소 이태원점",
+   "address": "서울특별시 용산구 이태원로15길 1",
+   "lat": 37.53448,
+   "lng": 126.99017,
+   "rating": 4.5,
+   "review_count": 733,
+   "reviews": 733,
+   "summary": "다이소 — 생활용품·문구 천원숍 체인",
+   "bamti_tag": "실패는 안 함 근데 노잼",
+   "brand": "다이소",
+   "naver_url": "https://map.naver.com/p/search/%EB%8B%A4%EC%9D%B4%EC%86%8C%20%EC%9D%B4%ED%83%9C%EC%9B%90%EC%A0%90%20%EC%9A%A9%EC%82%B0%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EB%8B%A4%EC%9D%B4%EC%86%8C%20%EC%9D%B4%ED%83%9C%EC%9B%90%EC%A0%90%20%EC%9A%A9%EC%82%B0%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=16404390433210867615&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJHSV83kmifDURn59ZUC8aqOM",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "hannam-fr-04",
+   "area": "한남·이태원",
+   "area_key": "hannam",
+   "cat": "shop",
+   "category": "shop",
+   "category_label": "소품·서점",
+   "name": "올리브영 한남오거리점",
+   "address": "서울특별시 용산구 독서당로 65-1",
+   "lat": 37.533879,
+   "lng": 127.007701,
+   "rating": 4.5,
+   "review_count": 2,
+   "reviews": 2,
+   "summary": "올리브영 — 화장품·뷰티 체인숍",
+   "bamti_tag": "국민 밤티",
+   "brand": "올리브영",
+   "naver_url": "https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%ED%95%9C%EB%82%A8%EC%98%A4%EA%B1%B0%EB%A6%AC%EC%A0%90%20%EC%9A%A9%EC%82%B0%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%ED%95%9C%EB%82%A8%EC%98%A4%EA%B1%B0%EB%A6%AC%EC%A0%90%20%EC%9A%A9%EC%82%B0%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=11150354279939603603&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJT1-rn7CjfDURk3yO9yMEvpo",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "hannam-fr-05",
+   "area": "한남·이태원",
+   "area_key": "hannam",
+   "cat": "food",
+   "category": "food",
+   "category_label": "밥집",
+   "name": "맥도날드 이태원점",
+   "address": "서울특별시 용산구 이태원로 142-1",
+   "lat": 37.533998,
+   "lng": 126.989734,
+   "rating": 4,
+   "review_count": 1750,
+   "reviews": 1750,
+   "summary": "맥도날드 — 패스트푸드 버거 체인",
+   "bamti_tag": "어디 가도 있음",
+   "brand": "맥도날드",
+   "naver_url": "https://map.naver.com/p/search/%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C%20%EC%9D%B4%ED%83%9C%EC%9B%90%EC%A0%90%20%EC%9A%A9%EC%82%B0%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C%20%EC%9D%B4%ED%83%9C%EC%9B%90%EC%A0%90%20%EC%9A%A9%EC%82%B0%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=4082133473190697312&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJiSr3LzaifDURYFlDC8Smpjg",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "euljiro-fr-01",
+   "area": "을지로",
+   "area_key": "euljiro",
+   "cat": "cafe",
+   "category": "cafe",
+   "category_label": "카페",
+   "name": "스타벅스 중구저동점",
+   "address": "서울특별시 중구 수표로 34",
+   "lat": 37.564505,
+   "lng": 126.990244,
+   "rating": 4.1,
+   "review_count": 558,
+   "reviews": 558,
+   "summary": "스타벅스 매장 — 어디서나 보는 대표 체인 카페",
+   "bamti_tag": "국민 밤티",
+   "brand": "스타벅스",
+   "naver_url": "https://map.naver.com/p/search/%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%EC%A4%91%EA%B5%AC%EC%A0%80%EB%8F%99%EC%A0%90%20%EC%9D%84%EC%A7%80%EB%A1%9C%C2%B7%EC%9D%B5%EC%84%A0%EB%8F%99",
+   "kakao_url": "https://map.kakao.com/?q=%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%EC%A4%91%EA%B5%AC%EC%A0%80%EB%8F%99%EC%A0%90%20%EC%9D%84%EC%A7%80%EB%A1%9C%C2%B7%EC%9D%B5%EC%84%A0%EB%8F%99",
+   "maps_url": "https://maps.google.com/?cid=279134234570764532&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJLRLoX-SifDUR9LA9gBuv3wM",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "euljiro-fr-02",
+   "area": "을지로",
+   "area_key": "euljiro",
+   "cat": "cafe",
+   "category": "cafe",
+   "category_label": "카페",
+   "name": "폴 바셋 을지로파인에비뉴점",
+   "address": "서울특별시 중구 을지로 100",
+   "lat": 37.565822,
+   "lng": 126.988115,
+   "rating": 4.2,
+   "review_count": 611,
+   "reviews": 611,
+   "summary": "폴바셋 — 커피 체인",
+   "bamti_tag": "실패는 안 함 근데 노잼",
+   "brand": "폴바셋",
+   "naver_url": "https://map.naver.com/p/search/%ED%8F%B4%20%EB%B0%94%EC%85%8B%20%EC%9D%84%EC%A7%80%EB%A1%9C%ED%8C%8C%EC%9D%B8%EC%97%90%EB%B9%84%EB%89%B4%EC%A0%90%20%EC%9D%84%EC%A7%80%EB%A1%9C%C2%B7%EC%9D%B5%EC%84%A0%EB%8F%99",
+   "kakao_url": "https://map.kakao.com/?q=%ED%8F%B4%20%EB%B0%94%EC%85%8B%20%EC%9D%84%EC%A7%80%EB%A1%9C%ED%8C%8C%EC%9D%B8%EC%97%90%EB%B9%84%EB%89%B4%EC%A0%90%20%EC%9D%84%EC%A7%80%EB%A1%9C%C2%B7%EC%9D%B5%EC%84%A0%EB%8F%99",
+   "maps_url": "https://maps.google.com/?cid=9656670152302885968&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJh_Sdu-WifDURUHwhHVdiA4Y",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "euljiro-fr-03",
+   "area": "을지로",
+   "area_key": "euljiro",
+   "cat": "shop",
+   "category": "shop",
+   "category_label": "소품·서점",
+   "name": "올리브영 명동 타운",
+   "address": "서울특별시 중구 명동길 53",
+   "lat": 37.563946,
+   "lng": 126.985162,
+   "rating": 4.4,
+   "review_count": 4200,
+   "reviews": 4200,
+   "summary": "올리브영 — 화장품·뷰티 체인숍",
+   "bamti_tag": "국민 밤티",
+   "brand": "올리브영",
+   "naver_url": "https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EB%AA%85%EB%8F%99%20%ED%83%80%EC%9A%B4%20%EC%9D%84%EC%A7%80%EB%A1%9C%C2%B7%EC%9D%B5%EC%84%A0%EB%8F%99",
+   "kakao_url": "https://map.kakao.com/?q=%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EB%AA%85%EB%8F%99%20%ED%83%80%EC%9A%B4%20%EC%9D%84%EC%A7%80%EB%A1%9C%C2%B7%EC%9D%B5%EC%84%A0%EB%8F%99",
+   "maps_url": "https://maps.google.com/?cid=2221994947731337770&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJ9XDV4O-ifDURKjI94KEc1h4",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "euljiro-fr-04",
+   "area": "을지로",
+   "area_key": "euljiro",
+   "cat": "shop",
+   "category": "shop",
+   "category_label": "소품·서점",
+   "name": "다이소 명동역점",
+   "address": "서울특별시 중구 퇴계로 134-1",
+   "lat": 37.560751,
+   "lng": 126.986677,
+   "rating": 4.2,
+   "review_count": 3772,
+   "reviews": 3772,
+   "summary": "다이소 — 생활용품·문구 천원숍 체인",
+   "bamti_tag": "실패는 안 함 근데 노잼",
+   "brand": "다이소",
+   "naver_url": "https://map.naver.com/p/search/%EB%8B%A4%EC%9D%B4%EC%86%8C%20%EB%AA%85%EB%8F%99%EC%97%AD%EC%A0%90%20%EC%9D%84%EC%A7%80%EB%A1%9C%C2%B7%EC%9D%B5%EC%84%A0%EB%8F%99",
+   "kakao_url": "https://map.kakao.com/?q=%EB%8B%A4%EC%9D%B4%EC%86%8C%20%EB%AA%85%EB%8F%99%EC%97%AD%EC%A0%90%20%EC%9D%84%EC%A7%80%EB%A1%9C%C2%B7%EC%9D%B5%EC%84%A0%EB%8F%99",
+   "maps_url": "https://maps.google.com/?cid=11509674286054874139&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJB3adfvqifDURG5y_RMiTup8",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "euljiro-fr-05",
+   "area": "을지로",
+   "area_key": "euljiro",
+   "cat": "food",
+   "category": "food",
+   "category_label": "밥집",
+   "name": "맥도날드 서울시청점",
+   "address": "서울특별시 중구 남대문로9길 51",
+   "lat": 37.566862,
+   "lng": 126.979303,
+   "rating": 4,
+   "review_count": 2561,
+   "reviews": 2561,
+   "summary": "맥도날드 — 패스트푸드 버거 체인",
+   "bamti_tag": "어디 가도 있음",
+   "brand": "맥도날드",
+   "naver_url": "https://map.naver.com/p/search/%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C%20%EC%84%9C%EC%9A%B8%EC%8B%9C%EC%B2%AD%EC%A0%90%20%EC%9D%84%EC%A7%80%EB%A1%9C%C2%B7%EC%9D%B5%EC%84%A0%EB%8F%99",
+   "kakao_url": "https://map.kakao.com/?q=%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C%20%EC%84%9C%EC%9A%B8%EC%8B%9C%EC%B2%AD%EC%A0%90%20%EC%9D%84%EC%A7%80%EB%A1%9C%C2%B7%EC%9D%B5%EC%84%A0%EB%8F%99",
+   "maps_url": "https://maps.google.com/?cid=1069486240827804442&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJyzH4k-2ifDURGou11BGU1w4",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "seochon-fr-01",
+   "area": "서촌·안국",
+   "area_key": "seochon",
+   "cat": "cafe",
+   "category": "cafe",
+   "category_label": "카페",
+   "name": "폴바셋 광화문점 폴&밀도",
+   "address": "서울특별시 종로구 종로1길 50",
+   "lat": 37.57462,
+   "lng": 126.978861,
+   "rating": 4.2,
+   "review_count": 642,
+   "reviews": 642,
+   "summary": "폴바셋 — 커피 체인",
+   "bamti_tag": "실패는 안 함 근데 노잼",
+   "brand": "폴바셋",
+   "naver_url": "https://map.naver.com/p/search/%ED%8F%B4%EB%B0%94%EC%85%8B%20%EA%B4%91%ED%99%94%EB%AC%B8%EC%A0%90%20%ED%8F%B4%26%EB%B0%80%EB%8F%84%20%EC%A2%85%EB%A1%9C%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%ED%8F%B4%EB%B0%94%EC%85%8B%20%EA%B4%91%ED%99%94%EB%AC%B8%EC%A0%90%20%ED%8F%B4%26%EB%B0%80%EB%8F%84%20%EC%A2%85%EB%A1%9C%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=1632399700632788079&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJR7XYb-qifDURb9yr_-BypxY",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "seochon-fr-02",
+   "area": "서촌·안국",
+   "area_key": "seochon",
+   "cat": "cafe",
+   "category": "cafe",
+   "category_label": "카페",
+   "name": "스타벅스 경복궁역점",
+   "address": "서울특별시 종로구 자하문로4길 6",
+   "lat": 37.577212,
+   "lng": 126.972555,
+   "rating": 4,
+   "review_count": 863,
+   "reviews": 863,
+   "summary": "스타벅스 매장 — 어디서나 보는 대표 체인 카페",
+   "bamti_tag": "국민 밤티",
+   "brand": "스타벅스",
+   "naver_url": "https://map.naver.com/p/search/%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%EA%B2%BD%EB%B3%B5%EA%B6%81%EC%97%AD%EC%A0%90%20%EC%A2%85%EB%A1%9C%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%EA%B2%BD%EB%B3%B5%EA%B6%81%EC%97%AD%EC%A0%90%20%EC%A2%85%EB%A1%9C%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=7253107217298159442&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJ_4iCg5WifDURUvfg5JU2qGQ",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "seochon-fr-03",
+   "area": "서촌·안국",
+   "area_key": "seochon",
+   "cat": "shop",
+   "category": "shop",
+   "category_label": "소품·서점",
+   "name": "다이소 경복궁역점",
+   "address": "서울특별시 종로구 자하문로2길 4",
+   "lat": 37.57616,
+   "lng": 126.972866,
+   "rating": 4,
+   "review_count": 509,
+   "reviews": 509,
+   "summary": "다이소 — 생활용품·문구 천원숍 체인",
+   "bamti_tag": "실패는 안 함 근데 노잼",
+   "brand": "다이소",
+   "naver_url": "https://map.naver.com/p/search/%EB%8B%A4%EC%9D%B4%EC%86%8C%20%EA%B2%BD%EB%B3%B5%EA%B6%81%EC%97%AD%EC%A0%90%20%EC%A2%85%EB%A1%9C%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EB%8B%A4%EC%9D%B4%EC%86%8C%20%EA%B2%BD%EB%B3%B5%EA%B6%81%EC%97%AD%EC%A0%90%20%EC%A2%85%EB%A1%9C%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=13204117745004160445&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJbf-1oJWifDURvaVncyFzPrc",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "seochon-fr-04",
+   "area": "서촌·안국",
+   "area_key": "seochon",
+   "cat": "shop",
+   "category": "shop",
+   "category_label": "소품·서점",
+   "name": "올리브영 경복궁역점",
+   "address": "서울특별시 종로구 자하문로 9",
+   "lat": 37.57692,
+   "lng": 126.972144,
+   "rating": 5,
+   "review_count": 5,
+   "reviews": 5,
+   "summary": "올리브영 — 화장품·뷰티 체인숍",
+   "bamti_tag": "국민 밤티",
+   "brand": "올리브영",
+   "naver_url": "https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EA%B2%BD%EB%B3%B5%EA%B6%81%EC%97%AD%EC%A0%90%20%EC%A2%85%EB%A1%9C%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EA%B2%BD%EB%B3%B5%EA%B6%81%EC%97%AD%EC%A0%90%20%EC%A2%85%EB%A1%9C%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=10112963273713347141&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJQ4hZTACjfDURRWpBRIR2WIw",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "seochon-fr-05",
+   "area": "서촌·안국",
+   "area_key": "seochon",
+   "cat": "food",
+   "category": "food",
+   "category_label": "밥집",
+   "name": "버거킹 종로구청점",
+   "address": "서울특별시 종로구 삼봉로 57",
+   "lat": 37.572511,
+   "lng": 126.980507,
+   "rating": 3.9,
+   "review_count": 1438,
+   "reviews": 1438,
+   "summary": "버거킹 — 패스트푸드 버거 체인",
+   "bamti_tag": "국민 밤티",
+   "brand": "버거킹",
+   "naver_url": "https://map.naver.com/p/search/%EB%B2%84%EA%B1%B0%ED%82%B9%20%EC%A2%85%EB%A1%9C%EA%B5%AC%EC%B2%AD%EC%A0%90%20%EC%A2%85%EB%A1%9C%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EB%B2%84%EA%B1%B0%ED%82%B9%20%EC%A2%85%EB%A1%9C%EA%B5%AC%EC%B2%AD%EC%A0%90%20%EC%A2%85%EB%A1%9C%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=14934667860124851865&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJzeLfLOqifDURmV4voUqZQs8",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "cheonho-fr-01",
+   "area": "천호·성내",
+   "area_key": "cheonho",
+   "cat": "cafe",
+   "category": "cafe",
+   "category_label": "카페",
+   "name": "스타벅스 천호이마트점",
+   "address": "서울특별시 강동구 천호제2동 455-4",
+   "lat": 37.538917,
+   "lng": 127.125213,
+   "rating": 4,
+   "review_count": 331,
+   "reviews": 331,
+   "summary": "스타벅스 매장 — 어디서나 보는 대표 체인 카페",
+   "bamti_tag": "국민 밤티",
+   "brand": "스타벅스",
+   "naver_url": "https://map.naver.com/p/search/%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%EC%B2%9C%ED%98%B8%EC%9D%B4%EB%A7%88%ED%8A%B8%EC%A0%90%20%EA%B0%95%EB%8F%99%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%EC%B2%9C%ED%98%B8%EC%9D%B4%EB%A7%88%ED%8A%B8%EC%A0%90%20%EA%B0%95%EB%8F%99%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=622636801586715855&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJBePzZVWlfDURz1ypRt8MpAg",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "cheonho-fr-02",
+   "area": "천호·성내",
+   "area_key": "cheonho",
+   "cat": "cafe",
+   "category": "cafe",
+   "category_label": "카페",
+   "name": "폴바셋 올림픽공원북2문점",
+   "address": "서울특별시 강동구 강동대로 199 다성빌딩 1층",
+   "lat": 37.524182,
+   "lng": 127.128706,
+   "rating": 4.2,
+   "review_count": 394,
+   "reviews": 394,
+   "summary": "폴바셋 — 커피 체인",
+   "bamti_tag": "실패는 안 함 근데 노잼",
+   "brand": "폴바셋",
+   "naver_url": "https://map.naver.com/p/search/%ED%8F%B4%EB%B0%94%EC%85%8B%20%EC%98%AC%EB%A6%BC%ED%94%BD%EA%B3%B5%EC%9B%90%EB%B6%812%EB%AC%B8%EC%A0%90%20%EA%B0%95%EB%8F%99%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%ED%8F%B4%EB%B0%94%EC%85%8B%20%EC%98%AC%EB%A6%BC%ED%94%BD%EA%B3%B5%EC%9B%90%EB%B6%812%EB%AC%B8%EC%A0%90%20%EA%B0%95%EB%8F%99%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=2530323962238169536&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJg7CKNfSvfDURwHHdxzyEHSM",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "cheonho-fr-03",
+   "area": "천호·성내",
+   "area_key": "cheonho",
+   "cat": "shop",
+   "category": "shop",
+   "category_label": "소품·서점",
+   "name": "올리브영 천호중앙점",
+   "address": "서울특별시 강동구 천호동 454-15",
+   "lat": 37.538241,
+   "lng": 127.126346,
+   "rating": 3.6,
+   "review_count": 8,
+   "reviews": 8,
+   "summary": "올리브영 — 화장품·뷰티 체인숍",
+   "bamti_tag": "국민 밤티",
+   "brand": "올리브영",
+   "naver_url": "https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EC%B2%9C%ED%98%B8%EC%A4%91%EC%95%99%EC%A0%90%20%EA%B0%95%EB%8F%99%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EC%B2%9C%ED%98%B8%EC%A4%91%EC%95%99%EC%A0%90%20%EA%B0%95%EB%8F%99%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=17772739002093587284&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJy3K2hf-vfDURVMuEWfVzpfY",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "cheonho-fr-04",
+   "area": "천호·성내",
+   "area_key": "cheonho",
+   "cat": "shop",
+   "category": "shop",
+   "category_label": "소품·서점",
+   "name": "다이소 천호본점",
+   "address": "서울특별시 강동구 천호대로 1012 지하 1층",
+   "lat": 37.537871,
+   "lng": 127.124364,
+   "rating": 4.2,
+   "review_count": 255,
+   "reviews": 255,
+   "summary": "다이소 — 생활용품·문구 천원숍 체인",
+   "bamti_tag": "실패는 안 함 근데 노잼",
+   "brand": "다이소",
+   "naver_url": "https://map.naver.com/p/search/%EB%8B%A4%EC%9D%B4%EC%86%8C%20%EC%B2%9C%ED%98%B8%EB%B3%B8%EC%A0%90%20%EA%B0%95%EB%8F%99%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EB%8B%A4%EC%9D%B4%EC%86%8C%20%EC%B2%9C%ED%98%B8%EB%B3%B8%EC%A0%90%20%EA%B0%95%EB%8F%99%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=1860444782450649169&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJnQfFvFWlfDURUSgzLqyg0Rk",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "cheonho-fr-05",
+   "area": "천호·성내",
+   "area_key": "cheonho",
+   "cat": "food",
+   "category": "food",
+   "category_label": "밥집",
+   "name": "롯데리아 천호역점",
+   "address": "서울특별시 강동구 올림픽로 654",
+   "lat": 37.539721,
+   "lng": 127.123993,
+   "rating": 3.7,
+   "review_count": 326,
+   "reviews": 326,
+   "summary": "롯데리아 — 패스트푸드 버거 체인",
+   "bamti_tag": "국민 밤티",
+   "brand": "롯데리아",
+   "naver_url": "https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EB%A6%AC%EC%95%84%20%EC%B2%9C%ED%98%B8%EC%97%AD%EC%A0%90%20%EA%B0%95%EB%8F%99%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EB%A1%AF%EB%8D%B0%EB%A6%AC%EC%95%84%20%EC%B2%9C%ED%98%B8%EC%97%AD%EC%A0%90%20%EA%B0%95%EB%8F%99%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=6965626683870648199&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJxfKBPVWlfDURh5cXQpDgqmA",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "gangnam-fr-01",
+   "area": "강남·신사",
+   "area_key": "gangnam",
+   "cat": "cafe",
+   "category": "cafe",
+   "category_label": "카페",
+   "name": "스타벅스 신사역점",
+   "address": "서울특별시 강남구 도산대로 108",
+   "lat": 37.516163,
+   "lng": 127.020677,
+   "rating": 3.9,
+   "review_count": 508,
+   "reviews": 508,
+   "summary": "스타벅스 매장 — 어디서나 보는 대표 체인 카페",
+   "bamti_tag": "국민 밤티",
+   "brand": "스타벅스",
+   "naver_url": "https://map.naver.com/p/search/%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%EC%8B%A0%EC%82%AC%EC%97%AD%EC%A0%90%20%EA%B0%95%EB%82%A8%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%EC%8B%A0%EC%82%AC%EC%97%AD%EC%A0%90%20%EA%B0%95%EB%82%A8%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=324765780936969371&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJOcPzUuijfDURm0zzz8HMgQQ",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "gangnam-fr-02",
+   "area": "강남·신사",
+   "area_key": "gangnam",
+   "cat": "cafe",
+   "category": "cafe",
+   "category_label": "카페",
+   "name": "폴 바셋 압구정2호점",
+   "address": "서울특별시 강남구 압구정로36길 8",
+   "lat": 37.527971,
+   "lng": 127.031363,
+   "rating": 4.2,
+   "review_count": 319,
+   "reviews": 319,
+   "summary": "폴바셋 — 커피 체인",
+   "bamti_tag": "실패는 안 함 근데 노잼",
+   "brand": "폴바셋",
+   "naver_url": "https://map.naver.com/p/search/%ED%8F%B4%20%EB%B0%94%EC%85%8B%20%EC%95%95%EA%B5%AC%EC%A0%952%ED%98%B8%EC%A0%90%20%EA%B0%95%EB%82%A8%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%ED%8F%B4%20%EB%B0%94%EC%85%8B%20%EC%95%95%EA%B5%AC%EC%A0%952%ED%98%B8%EC%A0%90%20%EA%B0%95%EB%82%A8%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=6155957647693448003&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJUzOumo-jfDURQwMea91ablU",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "gangnam-fr-03",
+   "area": "강남·신사",
+   "area_key": "gangnam",
+   "cat": "shop",
+   "category": "shop",
+   "category_label": "소품·서점",
+   "name": "올리브영 신사점",
+   "address": "서울특별시 강남구 도산대로 116 논현빌딩 1층",
+   "lat": 37.516539,
+   "lng": 127.021559,
+   "rating": 4.3,
+   "review_count": 71,
+   "reviews": 71,
+   "summary": "올리브영 — 화장품·뷰티 체인숍",
+   "bamti_tag": "국민 밤티",
+   "brand": "올리브영",
+   "naver_url": "https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EC%8B%A0%EC%82%AC%EC%A0%90%20%EA%B0%95%EB%82%A8%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EC%8B%A0%EC%82%AC%EC%A0%90%20%EA%B0%95%EB%82%A8%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=4382290288589613606&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJbWkTBumjfDURJioHkswF0Tw",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "gangnam-fr-04",
+   "area": "강남·신사",
+   "area_key": "gangnam",
+   "cat": "shop",
+   "category": "shop",
+   "category_label": "소품·서점",
+   "name": "다이소 신사역점",
+   "address": "서울특별시 강남구 강남대로 606",
+   "lat": 37.515861,
+   "lng": 127.020188,
+   "rating": 4.3,
+   "review_count": 397,
+   "reviews": 397,
+   "summary": "다이소 — 생활용품·문구 천원숍 체인",
+   "bamti_tag": "실패는 안 함 근데 노잼",
+   "brand": "다이소",
+   "naver_url": "https://map.naver.com/p/search/%EB%8B%A4%EC%9D%B4%EC%86%8C%20%EC%8B%A0%EC%82%AC%EC%97%AD%EC%A0%90%20%EA%B0%95%EB%82%A8%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EB%8B%A4%EC%9D%B4%EC%86%8C%20%EC%8B%A0%EC%82%AC%EC%97%AD%EC%A0%90%20%EA%B0%95%EB%82%A8%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=7953886462975125681&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJK0YQceijfDURsahruZjhYW4",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "gangnam-fr-05",
+   "area": "강남·신사",
+   "area_key": "gangnam",
+   "cat": "food",
+   "category": "food",
+   "category_label": "밥집",
+   "name": "맥도날드 신사역점",
+   "address": "서울특별시 강남구 도산대로 123",
+   "lat": 37.517415,
+   "lng": 127.021881,
+   "rating": 4,
+   "review_count": 1100,
+   "reviews": 1100,
+   "summary": "맥도날드 — 패스트푸드 버거 체인",
+   "bamti_tag": "어디 가도 있음",
+   "brand": "맥도날드",
+   "naver_url": "https://map.naver.com/p/search/%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C%20%EC%8B%A0%EC%82%AC%EC%97%AD%EC%A0%90%20%EA%B0%95%EB%82%A8%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C%20%EC%8B%A0%EC%82%AC%EC%97%AD%EC%A0%90%20%EA%B0%95%EB%82%A8%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=3226014578025622003&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJVyDScemjfDUR8-lyoyobxSw",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "jamsil-fr-01",
+   "area": "잠실·송리단길",
+   "area_key": "jamsil",
+   "cat": "cafe",
+   "category": "cafe",
+   "category_label": "카페",
+   "name": "투썸플레이스 잠실역점",
+   "address": "서울특별시 송파구 올림픽로35다길 32",
+   "lat": 37.51504,
+   "lng": 127.101955,
+   "rating": 4.1,
+   "review_count": 550,
+   "reviews": 550,
+   "summary": "투썸플레이스 — 디저트 카페 체인",
+   "bamti_tag": "실패는 안 함 근데 노잼",
+   "brand": "투썸플레이스",
+   "naver_url": "https://map.naver.com/p/search/%ED%88%AC%EC%8D%B8%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4%20%EC%9E%A0%EC%8B%A4%EC%97%AD%EC%A0%90%20%EC%86%A1%ED%8C%8C%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%ED%88%AC%EC%8D%B8%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4%20%EC%9E%A0%EC%8B%A4%EC%97%AD%EC%A0%90%20%EC%86%A1%ED%8C%8C%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=11018441979160802495&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJ-zbQCAulfDURv7QhEppe6Zg",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "jamsil-fr-02",
+   "area": "잠실·송리단길",
+   "area_key": "jamsil",
+   "cat": "cafe",
+   "category": "cafe",
+   "category_label": "카페",
+   "name": "스타벅스 잠실역점",
+   "address": "서울특별시 송파구 송파대로 562 1 층",
+   "lat": 37.515331,
+   "lng": 127.099542,
+   "rating": 3.9,
+   "review_count": 780,
+   "reviews": 780,
+   "summary": "스타벅스 매장 — 어디서나 보는 대표 체인 카페",
+   "bamti_tag": "국민 밤티",
+   "brand": "스타벅스",
+   "naver_url": "https://map.naver.com/p/search/%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%EC%9E%A0%EC%8B%A4%EC%97%AD%EC%A0%90%20%EC%86%A1%ED%8C%8C%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%EC%9E%A0%EC%8B%A4%EC%97%AD%EC%A0%90%20%EC%86%A1%ED%8C%8C%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=5448167391608199016&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJU3sC0wulfDURaFeshWDHm0s",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "jamsil-fr-03",
+   "area": "잠실·송리단길",
+   "area_key": "jamsil",
+   "cat": "shop",
+   "category": "shop",
+   "category_label": "소품·서점",
+   "name": "올리브영 롯데월드몰점",
+   "address": "서울특별시 송파구 올림픽로 300",
+   "lat": 37.513845,
+   "lng": 127.104169,
+   "rating": 4.4,
+   "review_count": 43,
+   "reviews": 43,
+   "summary": "올리브영 — 화장품·뷰티 체인숍",
+   "bamti_tag": "국민 밤티",
+   "brand": "올리브영",
+   "naver_url": "https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%EB%AA%B0%EC%A0%90%20%EC%86%A1%ED%8C%8C%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%EB%AA%B0%EC%A0%90%20%EC%86%A1%ED%8C%8C%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=14146953697154733891&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJl0PzxAqlfDURQ5fODG8TVMQ",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "jamsil-fr-04",
+   "area": "잠실·송리단길",
+   "area_key": "jamsil",
+   "cat": "shop",
+   "category": "shop",
+   "category_label": "소품·서점",
+   "name": "아트박스 교보문고핫트랙스 잠실점",
+   "address": "서울특별시 송파구 올림픽로 269 롯데캐슬골드플라자 B1",
+   "lat": 37.514337,
+   "lng": 127.100572,
+   "rating": 4.5,
+   "review_count": 126,
+   "reviews": 126,
+   "summary": "아트박스 — 문구·소품 체인숍",
+   "bamti_tag": "국민 밤티",
+   "brand": "아트박스",
+   "naver_url": "https://map.naver.com/p/search/%EC%95%84%ED%8A%B8%EB%B0%95%EC%8A%A4%20%EA%B5%90%EB%B3%B4%EB%AC%B8%EA%B3%A0%ED%95%AB%ED%8A%B8%EB%9E%99%EC%8A%A4%20%EC%9E%A0%EC%8B%A4%EC%A0%90%20%EC%86%A1%ED%8C%8C%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EC%95%84%ED%8A%B8%EB%B0%95%EC%8A%A4%20%EA%B5%90%EB%B3%B4%EB%AC%B8%EA%B3%A0%ED%95%AB%ED%8A%B8%EB%9E%99%EC%8A%A4%20%EC%9E%A0%EC%8B%A4%EC%A0%90%20%EC%86%A1%ED%8C%8C%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=13855810567366122566&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJt4MLV2WlfDURRhz2vky6ScA",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "jamsil-fr-05",
+   "area": "잠실·송리단길",
+   "area_key": "jamsil",
+   "cat": "food",
+   "category": "food",
+   "category_label": "밥집",
+   "name": "맥도날드 잠실역점",
+   "address": "서울특별시 송파구 송파대로 558",
+   "lat": 37.514949,
+   "lng": 127.099488,
+   "rating": 3.9,
+   "review_count": 1393,
+   "reviews": 1393,
+   "summary": "맥도날드 — 패스트푸드 버거 체인",
+   "bamti_tag": "어디 가도 있음",
+   "brand": "맥도날드",
+   "naver_url": "https://map.naver.com/p/search/%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C%20%EC%9E%A0%EC%8B%A4%EC%97%AD%EC%A0%90%20%EC%86%A1%ED%8C%8C%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C%20%EC%9E%A0%EC%8B%A4%EC%97%AD%EC%A0%90%20%EC%86%A1%ED%8C%8C%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=11880751628648245784&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJrzchLAqlfDURGOo4yqjo4KQ",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "hongdae-fr-01",
+   "area": "홍대·합정",
+   "area_key": "hongdae",
+   "cat": "cafe",
+   "category": "cafe",
+   "category_label": "카페",
+   "name": "스타벅스 홍대입구역사거리R점",
+   "address": "서울특별시 마포구 양화로 125",
+   "lat": 37.554688,
+   "lng": 126.92029,
+   "rating": 4.3,
+   "review_count": 960,
+   "reviews": 960,
+   "summary": "스타벅스 매장 — 어디서나 보는 대표 체인 카페",
+   "bamti_tag": "국민 밤티",
+   "brand": "스타벅스",
+   "naver_url": "https://map.naver.com/p/search/%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%ED%99%8D%EB%8C%80%EC%9E%85%EA%B5%AC%EC%97%AD%EC%82%AC%EA%B1%B0%EB%A6%ACR%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%ED%99%8D%EB%8C%80%EC%9E%85%EA%B5%AC%EC%97%AD%EC%82%AC%EA%B1%B0%EB%A6%ACR%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=17379506980188575353&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJKTrxZtuYfDURedaPlYRpMPE",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "hongdae-fr-02",
+   "area": "홍대·합정",
+   "area_key": "hongdae",
+   "cat": "cafe",
+   "category": "cafe",
+   "category_label": "카페",
+   "name": "커피빈 홍대역점",
+   "address": "서울특별시 마포구 홍익로6길 26",
+   "lat": 37.555471,
+   "lng": 126.92326,
+   "rating": 4.1,
+   "review_count": 598,
+   "reviews": 598,
+   "summary": "커피빈 — 카페 체인",
+   "bamti_tag": "실패는 안 함 근데 노잼",
+   "brand": "커피빈",
+   "naver_url": "https://map.naver.com/p/search/%EC%BB%A4%ED%94%BC%EB%B9%88%20%ED%99%8D%EB%8C%80%EC%97%AD%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EC%BB%A4%ED%94%BC%EB%B9%88%20%ED%99%8D%EB%8C%80%EC%97%AD%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=15824503608465737702&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJMeQIFsOYfDUR5sd8qTDum9s",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "hongdae-fr-03",
+   "area": "홍대·합정",
+   "area_key": "hongdae",
+   "cat": "shop",
+   "category": "shop",
+   "category_label": "소품·서점",
+   "name": "다이소 홍대입구점",
+   "address": "서울특별시 마포구 서교동 홍익로 25 빌딩 지하2층",
+   "lat": 37.554435,
+   "lng": 126.922117,
+   "rating": 4.3,
+   "review_count": 150,
+   "reviews": 150,
+   "summary": "다이소 — 생활용품·문구 천원숍 체인",
+   "bamti_tag": "실패는 안 함 근데 노잼",
+   "brand": "다이소",
+   "naver_url": "https://map.naver.com/p/search/%EB%8B%A4%EC%9D%B4%EC%86%8C%20%ED%99%8D%EB%8C%80%EC%9E%85%EA%B5%AC%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EB%8B%A4%EC%9D%B4%EC%86%8C%20%ED%99%8D%EB%8C%80%EC%9E%85%EA%B5%AC%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=15362623591856532756&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJKQlymKWZfDURFO2kGsMAM9U",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "hongdae-fr-04",
+   "area": "홍대·합정",
+   "area_key": "hongdae",
+   "cat": "shop",
+   "category": "shop",
+   "category_label": "소품·서점",
+   "name": "올리브영 홍대입구역점",
+   "address": "서울특별시 마포구 양화로 156 엘지팰리스빌딩",
+   "lat": 37.556079,
+   "lng": 126.92345,
+   "rating": 4.2,
+   "review_count": 314,
+   "reviews": 314,
+   "summary": "올리브영 — 화장품·뷰티 체인숍",
+   "bamti_tag": "국민 밤티",
+   "brand": "올리브영",
+   "naver_url": "https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%ED%99%8D%EB%8C%80%EC%9E%85%EA%B5%AC%EC%97%AD%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%ED%99%8D%EB%8C%80%EC%9E%85%EA%B5%AC%EC%97%AD%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=3747883110400914167&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJJ2HaH8OYfDUR9_Ih79QnAzQ",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
+  },
+  {
+   "id": "hongdae-fr-05",
+   "area": "홍대·합정",
+   "area_key": "hongdae",
+   "cat": "food",
+   "category": "food",
+   "category_label": "밥집",
+   "name": "교촌치킨 홍대점",
+   "address": "서울특별시 마포구 양화로16길 6",
+   "lat": 37.553594,
+   "lng": 126.920135,
+   "rating": 4,
+   "review_count": 2114,
+   "reviews": 2114,
+   "summary": "교촌치킨 — 프랜차이즈 치킨",
+   "bamti_tag": "실패는 안 함 근데 노잼",
+   "brand": "교촌치킨",
+   "naver_url": "https://map.naver.com/p/search/%EA%B5%90%EC%B4%8C%EC%B9%98%ED%82%A8%20%ED%99%8D%EB%8C%80%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "kakao_url": "https://map.kakao.com/?q=%EA%B5%90%EC%B4%8C%EC%B9%98%ED%82%A8%20%ED%99%8D%EB%8C%80%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+   "maps_url": "https://maps.google.com/?cid=14659453189588685498&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "insta_url": null,
+   "insta_profile_url": null,
+   "place_id": "ChIJOc4lEduYfDURupLmvgHXcMs",
+   "price": null,
+   "kcat": null,
+   "is_franchise": true
   }
  ]
 }
