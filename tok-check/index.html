@@ -1,10 +1,15 @@
 <!DOCTYPE html>
 <html lang="ko" data-wide>
 <head>
+<!-- Google tag (gtag.js) — GA4 (service: tok_check 로 오공레와 구분) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FZWT0B7XDR"></script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4185242267313836"
+     crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F7F6F2">
-<title>카톡 판독기 — 대화 파일 하나로 우리 사이 온도 읽기</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F7F5">
 <meta name="description" content="카톡 .txt·인스타 DM을 올리면 호감도·온도 추이·답장 텐션·단톡방 서열을 3초 만에 판독. 대화 파일은 서버로 전송되지 않고 기기 안에서만 분석돼요.">
 <link rel="canonical" href="https://today-radar.github.io/tok-check/">
 <!-- Open Graph / 공유 카드 -->
@@ -22,54 +27,55 @@
 <meta name="twitter:title" content="카톡 판독기 — 대화 파일 하나로 우리 사이 온도 읽기">
 <meta name="twitter:description" content="카톡 .txt·인스타 DM을 올리면 호감도·온도 추이·답장 텐션·단톡방 서열을 3초 만에 판독. 대화 파일은 서버 전송 0, 기기 안에서만 분석돼요.">
 <meta name="twitter:image" content="https://today-radar.github.io/tok-check/og-image.png">
+<title>카톡 판독기 — 대화 파일 하나로 우리 사이 온도 읽기</title>
 <style>
 /* ============================================================
-   카톡 판독기 v3 — 오프화이트(#F7F6F2) + 차콜(#1A1A1A) + 카카오 옐로(#FEE500)
-   3단계 화면(홈 → 업로드 → 결과) · 큰 글씨 · 짧은 문장 · 한 화면에 한 덩어리
-   영수증 카드는 다크 모드에서도 종이(밝게) 그대로 남는다.
+   카톡 판독기 v4 — 조용한 화이트 · 차콜 · 세이지 그린 포인트
+   오프화이트 바탕 · 흰 카드 · 1px 헤어라인 · 큰 여백 · 이모지 최소화
+   영수증 카드는 다크 모드에서도 종이(흰색) 그대로 남는다.
    ============================================================ */
 :root {
-  --bg: #F7F6F2;
+  color-scheme: light;
+  --bg: #F7F7F5;
   --surface: #FFFFFF;
-  --surface-2: #F1EFE8;
-  --ink: #1A1A1A;
-  --muted: #6B685F;
-  --line: #E6E3DA;
-  --line-strong: #CFCBC0;
-  --yellow: #FEE500;
-  --yellow-line: #E6CF00;
-  --yellow-soft: #FFF7C2;
-  --red: #D8432A;
-  --green: #2E7D32;
-  --amber: #A66A00;
-  --paper: #FFFDF8;
-  --paper-ink: #1A1A1A;
-  --paper-muted: #6B685F;
-  --paper-line: #D8D4C8;
-  --paper-soft: #F4F1E6;
-  --up-bg: #FBE9E4; --up-fg: #A32B16;
-  --ok-bg: #E7F3E7; --ok-fg: #1F6B2A;
-  --radius: 22px;
-  --shadow: 0 16px 34px -24px rgba(40, 34, 10, 0.28);
-  --shadow-paper: 0 18px 40px -26px rgba(40, 34, 10, 0.45);
+  --surface-2: #F3F4F3;
+  --ink: #191F28;
+  --muted: #5B6270;
+  --faint: #646B78;
+  --line: #E9EAEB;
+  --line-strong: #D5D8DC;
+  --accent: #1F7A5C;
+  --accent-ink: #175E47;
+  --accent-soft: #EAF4EF;
+  --red: #B44235;
+  --red-bg: #FBEDEA;
+  --amber: #946200;
+  --amber-bg: #FAF3E3;
+  --ok: #1F7A5C;
+  --ok-bg: #EAF4EF;
+  --radius: 20px;
+  --sheet-shadow: 0 8px 28px rgba(15, 20, 25, .16);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121211;
-    --surface: #1B1B19;
-    --surface-2: #24241F;
-    --ink: #F4F3ED;
-    --muted: #ABA89F;
-    --line: #2C2C27;
-    --line-strong: #47473F;
-    --yellow-soft: rgba(254, 229, 0, 0.14);
-    --red: #FF8A73;
-    --green: #7CD684;
-    --amber: #F2C14E;
-    --up-bg: rgba(255, 138, 115, 0.16); --up-fg: #FF9C87;
-    --ok-bg: rgba(124, 214, 132, 0.16); --ok-fg: #8BE294;
-    --shadow: 0 16px 34px -24px rgba(0, 0, 0, 0.7);
-    --shadow-paper: 0 18px 40px -26px rgba(0, 0, 0, 0.85);
+    color-scheme: dark;
+    --bg: #0F1113;
+    --surface: #191C20;
+    --surface-2: #22262B;
+    --ink: #F2F4F6;
+    --muted: #A3AAB4;
+    --faint: #8A919B;
+    --line: #2A2E34;
+    --line-strong: #3B4047;
+    --accent: #5DC29E;
+    --accent-ink: #8AD9BC;
+    --accent-soft: rgba(93, 194, 158, .13);
+    --red: #E38579;
+    --red-bg: rgba(227, 133, 121, .14);
+    --amber: #E6B45C;
+    --amber-bg: rgba(230, 180, 92, .14);
+    --ok: #7ED0AF;
+    --ok-bg: rgba(93, 194, 158, .14);
   }
 }
 
@@ -77,7 +83,7 @@
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body {
-  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
   background: var(--bg);
   color: var(--ink);
   font-size: 16px;
@@ -85,265 +91,247 @@ body {
   letter-spacing: -0.01em;
   word-break: keep-all;
   overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   min-height: 100dvh;
   padding-bottom: env(safe-area-inset-bottom);
 }
 body.modal-open { overflow: hidden; }
-button, input, select, textarea { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
 button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; cursor: pointer; background: none; border: none; }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 10px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 10px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
 
 .wrap {
   width: 100%;
   max-width: 460px;
   margin: 0 auto;
-  padding: 22px 18px calc(44px + env(safe-area-inset-bottom));
+  padding: 28px 20px calc(40px + env(safe-area-inset-bottom));
 }
 @media (min-width: 720px) {
-  .wrap { max-width: 520px; padding-top: 34px; }
+  .wrap { max-width: 520px; padding-top: 44px; }
 }
 
-/* ── 공용 버튼 ─────────────────────────────── */
+/* ── 버튼 ─────────────────────────────────── */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   min-height: 48px; padding: 0 18px;
-  border-radius: 14px; font-weight: 800; font-size: 16px; letter-spacing: -0.02em;
-  transition: transform .12s ease-out, opacity .12s ease-out, background-color .15s ease-out;
-  text-decoration: none; white-space: nowrap;
+  border-radius: 14px; font-weight: 700; font-size: 16px; letter-spacing: -0.02em;
+  transition: transform .12s ease-out, background-color .15s ease-out, opacity .15s ease-out;
+  text-decoration: none; white-space: nowrap; text-align: center;
 }
 .btn:active { transform: scale(.97); }
-.btn.btn-lg { min-height: 56px; width: 100%; font-size: 17px; border-radius: 16px; }
-.btn-yellow { background: var(--yellow); color: #1A1A1A; border: 1.5px solid var(--yellow-line); }
-.btn-ghost { background: var(--surface-2); color: var(--ink); }
+.btn-lg { min-height: 54px; width: 100%; font-size: 16.5px; border-radius: 16px; }
+.btn-primary { background: var(--ink); color: var(--bg); }
+.btn-soft { background: var(--surface-2); color: var(--ink); }
 .btn[disabled] { opacity: .45; pointer-events: none; }
 
-.pill {
-  display: inline-flex; align-items: center; justify-content: center;
-  font-size: 12px; font-weight: 800; line-height: 1; padding: 5px 9px; border-radius: 999px;
-  letter-spacing: -0.01em; white-space: nowrap;
+/* 작은 글씨 한 줄 */
+.privacy-line {
+  display: flex; align-items: center; gap: 6px;
+  margin-top: 12px; color: var(--muted); font-size: 12.5px; line-height: 1.45;
 }
-.pill-free { background: var(--yellow); color: #1A1A1A; border: 1px solid var(--yellow-line); }
-.pill-paid { background: var(--ink); color: var(--bg); }
-.pill-soft { background: var(--surface-2); color: var(--muted); }
+.privacy-line svg { flex: none; width: 14px; height: 14px; }
 
-/* ── STEP 1: 홈 ─────────────────────────────── */
-.home-head { display: flex; align-items: center; gap: 13px; padding: 4px 2px 0; }
-.brand-mark {
-  flex: none; width: 52px; height: 52px; border-radius: 16px;
-  background: var(--yellow); color: #1A1A1A; border: 1.5px solid var(--yellow-line);
-  display: grid; place-items: center;
-}
-.home-head h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.12; }
-.home-sub { font-size: 15px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+/* ── STEP 1: 홈 ───────────────────────────── */
+.home-head { padding: 8px 2px 0; }
+.wordmark { font-size: 27px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.15; text-wrap: balance; }
+.home-sub { margin-top: 6px; font-size: 15px; color: var(--muted); line-height: 1.45; }
 
-.trust-chip {
-  display: inline-flex; align-items: center; gap: 5px;
-  margin-top: 16px; padding: 8px 13px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
-  font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.2;
-  white-space: nowrap; max-width: 100%;
-}
-.trust-chip .tb-lock { font-size: 12px; }
-
-.cat-list { display: flex; flex-direction: column; gap: 14px; margin-top: 22px; }
+.cat-list { display: flex; flex-direction: column; gap: 12px; margin-top: 30px; }
 .cat-card {
-  display: flex; align-items: center; gap: 14px; width: 100%;
-  background: var(--surface); border: 1.5px solid var(--line); border-radius: 24px;
-  padding: 20px 16px 20px 18px; text-align: left; box-shadow: var(--shadow);
-  min-height: 116px; transition: transform .12s ease-out, border-color .15s ease-out;
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px 16px 20px 20px; text-align: left;
+  transition: transform .12s ease-out, border-color .15s ease-out;
 }
 .cat-card:active { transform: scale(.985); border-color: var(--line-strong); }
-.cat-emoji { font-size: 34px; line-height: 1; flex: none; width: 42px; text-align: center; }
-.cat-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.cat-title { font-size: 21px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
-.cat-desc { font-size: 14.5px; color: var(--muted); line-height: 1.4; }
-.cat-meta { display: flex; align-items: center; gap: 7px; margin-top: 5px; flex-wrap: wrap; }
-.cat-format { font-size: 12px; font-weight: 600; color: var(--muted); }
-.cat-chev { flex: none; width: 20px; height: 20px; color: var(--muted); display: grid; place-items: center; }
+.cat-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.cat-title { font-size: 18px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.3; }
+.cat-desc { font-size: 14px; color: var(--muted); line-height: 1.45; }
+.cat-meta { margin-top: 6px; font-size: 12px; color: var(--faint); line-height: 1.4; }
+.cat-chev { flex: none; width: 24px; height: 24px; color: var(--faint); display: grid; place-items: center; }
 .cat-chev svg { width: 20px; height: 20px; }
 
-.home-foot { margin-top: 22px; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.55; }
+.home-foot { margin-top: 26px; text-align: center; font-size: 12px; color: var(--faint); line-height: 1.55; }
 
-/* ── STEP 2: 업로드 ─────────────────────────── */
+/* ── STEP 2: 업로드 ───────────────────────── */
 .back-btn {
-  display: inline-flex; align-items: center; gap: 5px;
-  min-height: 44px; padding: 0 14px 0 8px; margin-left: -4px;
-  border-radius: 999px; font-size: 15px; font-weight: 700; color: var(--ink);
-  background: var(--surface-2);
-  transition: transform .12s ease-out;
+  display: inline-flex; align-items: center; gap: 2px;
+  min-height: 44px; padding: 0 12px 0 2px; margin-left: -2px;
+  border-radius: 10px; font-size: 15px; font-weight: 600; color: var(--ink);
+  transition: transform .12s ease-out, opacity .15s ease-out;
 }
-.back-btn:active { transform: scale(.96); }
+.back-btn:active { opacity: .55; }
 .back-btn svg { width: 20px; height: 20px; }
 
-.up-head { margin-top: 14px; padding: 0 2px; }
-.up-title { font-size: 27px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.2; }
-.up-sub { margin-top: 7px; font-size: 15px; color: var(--muted); line-height: 1.5; }
+.up-head { margin-top: 10px; padding: 0 2px; }
+.up-title { font-size: 24px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.2; text-wrap: balance; }
+.up-sub { margin-top: 6px; font-size: 14.5px; color: var(--muted); line-height: 1.5; }
 
 .upload-card {
-  margin-top: 18px; background: var(--surface); border: 1.5px solid var(--line);
-  border-radius: 24px; padding: 16px; box-shadow: var(--shadow);
+  margin-top: 18px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 14px;
 }
 .dropzone {
-  border: 1.5px dashed var(--line-strong); border-radius: 18px;
-  padding: 24px 14px 22px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  border: 1px dashed var(--line-strong); border-radius: 16px;
+  padding: 26px 16px 22px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px;
   transition: border-color .15s ease-out, background-color .15s ease-out;
+  cursor: pointer;
 }
-.dropzone.dragging { border-color: var(--ink); background: var(--yellow-soft); }
-.dz-icon {
-  width: 48px; height: 48px; border-radius: 14px; background: var(--surface-2);
-  display: grid; place-items: center; color: var(--ink); margin-bottom: 6px;
-}
-.dz-icon svg { width: 24px; height: 24px; }
-.dz-title { font-size: 17.5px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.35; }
-.dz-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
-.dropzone .btn { margin-top: 14px; width: 100%; max-width: 260px; }
-.dz-formats { margin-top: 12px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+.dropzone.dragging { border-color: var(--accent); background: var(--accent-soft); }
+.dz-icon { color: var(--ink); margin-bottom: 8px; display: grid; place-items: center; }
+.dz-icon svg { width: 26px; height: 26px; }
+.dz-title { font-size: 16.5px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.4; }
+.dz-sub { font-size: 13px; color: var(--muted); }
+.dropzone .btn { margin-top: 16px; width: 100%; max-width: 260px; }
+.dz-formats { margin-top: 12px; font-size: 12px; color: var(--faint); line-height: 1.5; }
 
 .error-box {
-  margin-top: 12px; background: var(--up-bg); color: var(--up-fg);
+  margin-top: 12px; background: var(--red-bg); color: var(--red);
   border-radius: 12px; padding: 12px 13px; font-size: 13.5px; font-weight: 600; line-height: 1.45;
 }
 
-.paste-box { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 4px; }
+.paste-box { margin-top: 8px; padding-top: 2px; }
 .paste-box summary {
   list-style: none; display: flex; align-items: center; justify-content: space-between;
-  min-height: 48px; padding: 0 4px; font-size: 15px; font-weight: 700; cursor: pointer;
-  border-radius: 10px;
+  min-height: 48px; padding: 0 6px; font-size: 15px; font-weight: 600; cursor: pointer;
+  border-radius: 12px; color: var(--ink);
 }
 .paste-box summary::-webkit-details-marker { display: none; }
 .paste-box summary::after {
-  content: "+"; font-size: 22px; font-weight: 600; color: var(--muted); line-height: 1;
+  content: ""; width: 18px; height: 18px; flex: none; margin-right: 4px;
+  background: currentColor; opacity: .55;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / contain no-repeat;
   transition: transform .15s ease-out;
 }
 .paste-box[open] summary::after { transform: rotate(45deg); }
-.paste-inner { padding: 2px 2px 4px; }
-.paste-hint { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-bottom: 8px; }
-.paste-hint code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
+.paste-inner { padding: 2px 4px 6px; }
+.paste-hint { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin-bottom: 8px; }
+.paste-hint code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
 .paste-area {
   width: 100%; min-height: 116px; resize: vertical; padding: 12px 13px;
-  border: 1.5px solid var(--line); border-radius: 14px; background: var(--bg);
+  border: 1px solid transparent; border-radius: 14px; background: var(--surface-2);
   font-size: 14px; line-height: 1.55; outline: none;
+  transition: border-color .15s ease-out, background-color .15s ease-out;
 }
-.paste-area:focus { border-color: var(--ink); }
-.paste-area::placeholder { color: var(--muted); opacity: .75; }
+.paste-area:focus { border-color: var(--ink); background: var(--surface); }
+.paste-area::placeholder { color: var(--faint); }
 .paste-actions { display: flex; gap: 8px; margin-top: 10px; }
-.paste-actions .btn { flex: 1; }
+.paste-actions .btn { flex: 1; min-height: 48px; }
 
-.samples { margin-top: 18px; }
-.samples-label { font-size: 13px; font-weight: 700; color: var(--muted); padding: 0 4px 8px; }
+.samples { margin-top: 26px; }
+.samples-label { font-size: 13px; font-weight: 600; color: var(--muted); padding: 0 2px 10px; }
 .sample-list { display: flex; flex-direction: column; gap: 10px; }
 .sample-btn {
   display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
-  background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px;
-  padding: 13px 15px; min-height: 64px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 14px 16px; min-height: 64px;
   transition: transform .12s ease-out, border-color .15s ease-out;
-  box-shadow: var(--shadow);
 }
 .sample-btn:active { transform: scale(.985); border-color: var(--line-strong); }
 .sb-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.sb-name { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+.sb-name { font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; }
 .sb-meta { font-size: 12px; color: var(--muted); }
-.sb-go { flex: none; font-size: 12.5px; font-weight: 800; color: var(--ink); background: var(--yellow); border: 1px solid var(--yellow-line); border-radius: 999px; padding: 7px 10px; }
+.sb-go { flex: none; font-size: 13px; font-weight: 700; color: var(--accent-ink); padding: 6px 2px; }
 
 /* ── STEP 3: 결과 공통 ─────────────────────── */
 .res-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .me-toggle {
-  display: inline-flex; align-items: center; gap: 4px; padding: 4px;
-  background: var(--surface-2); border-radius: 999px; min-height: 44px;
+  display: inline-flex; align-items: center; gap: 2px; padding: 2px;
+  background: var(--surface-2); border-radius: 999px; min-height: 48px;
 }
 .me-btn {
-  display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 12px;
-  border-radius: 999px; font-size: 14.5px; font-weight: 700; color: var(--muted);
+  display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 14px;
+  border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--muted);
   transition: background-color .15s ease-out, color .15s ease-out, transform .12s ease-out;
 }
 .me-btn:active { transform: scale(.96); }
-.me-btn.active { background: var(--yellow); color: #1A1A1A; border: 1px solid var(--yellow-line); font-weight: 800; }
-.me-badge { font-size: 10.5px; font-weight: 800; background: #1A1A1A; color: var(--yellow); border-radius: 999px; padding: 2px 5px; line-height: 1.1; }
-.multi-note { margin-top: 10px; font-size: 12.5px; color: var(--muted); line-height: 1.5; padding: 0 4px; }
+.me-btn.active { background: var(--ink); color: var(--bg); font-weight: 700; }
+.me-badge { font-size: 10.5px; font-weight: 700; background: var(--accent); color: #FFFFFF; border-radius: 999px; padding: 2px 5px; line-height: 1.15; }
+.multi-note { margin-top: 10px; font-size: 12.5px; color: var(--muted); line-height: 1.5; padding: 0 2px; }
 
-/* ── 영수증 카드 ───────────────────────────── */
+/* ── 영수증 카드 (종이는 다크 모드에서도 흰색) ── */
 .receipt {
-  margin-top: 14px;
-  background: #FFFDF8; color: #1A1A1A;
-  border-radius: 20px; padding: 20px 20px 18px;
-  box-shadow: var(--shadow-paper);
+  margin-top: 12px;
+  background: #FFFFFF; color: #191F28;
+  border: 1px solid #E6E8EA; border-radius: 20px; padding: 22px 20px 18px;
   position: relative; overflow: hidden;
-  --r-ink: #1A1A1A; --r-muted: #6B685F; --r-line: #D8D4C8; --r-soft: #F4F1E6;
+  --r-ink: #191F28; --r-muted: #636A72; --r-line: #E3E5E7; --r-soft: #F5F6F6;
+  --r-accent: #1F7A5C; --r-accent-soft: #EAF4EF; --r-red: #B44235;
 }
 .r-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-.r-logo { font-size: 15px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
-.r-logo span { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10.5px; font-weight: 700; color: var(--r-muted); margin-left: 5px; letter-spacing: .02em; }
-.r-no { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10.5px; color: var(--r-muted); text-align: right; line-height: 1.5; }
-.r-dash { border-top: 1.5px dashed var(--r-line); margin: 14px 0; }
-.r-headline { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
-.r-names { margin-top: 5px; font-size: 13px; color: #3B3933; }
-.r-names b { font-weight: 800; color: var(--r-ink); }
-.r-period { margin-top: 2px; font-size: 11.5px; color: var(--r-muted); line-height: 1.5; }
+.r-logo { font-size: 15px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; color: var(--r-ink); }
+.r-logo span { font-size: 10px; font-weight: 600; color: var(--r-muted); margin-left: 6px; letter-spacing: .08em; }
+.r-no { font-size: 10.5px; color: var(--r-muted); text-align: right; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.r-dash { border-top: 1px dashed var(--r-line); margin: 14px 0; }
+.r-headline { font-size: 12.5px; font-weight: 700; color: var(--r-muted); letter-spacing: 0; }
+.r-names { margin-top: 4px; font-size: 18px; font-weight: 700; letter-spacing: -0.03em; color: var(--r-ink); line-height: 1.35; }
+.r-names b { font-weight: 800; }
+.r-names .r-arrow { color: var(--r-muted); font-weight: 500; margin: 0 4px; }
+.r-period { margin-top: 3px; font-size: 12px; color: var(--r-muted); line-height: 1.5; }
 
-.r-score-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.r-score-label { font-size: 13px; font-weight: 800; }
-.r-score-note { font-size: 11.5px; color: var(--r-muted); }
-.r-score-row { display: flex; align-items: center; gap: 12px; margin-top: 2px; }
-.r-score-num { flex: none; display: flex; align-items: baseline; line-height: 1; }
-.r-score-num span { font-size: 66px; font-weight: 800; letter-spacing: -0.05em; font-family: "JetBrains Mono", Pretendard, ui-monospace, monospace; }
-.r-score-num small { font-size: 26px; font-weight: 800; margin-left: 2px; }
-.r-score-side { flex: 1; min-width: 0; }
-.r-score-band { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
-.r-meter { margin-top: 8px; height: 14px; border-radius: 999px; background: #EFEBE0; border: 1.5px solid var(--r-ink); overflow: hidden; }
-.r-meter span { display: block; height: 100%; background: var(--yellow); border-radius: 999px; }
-.r-reu-line { margin-top: 10px; font-size: 12px; color: #3B3933; background: var(--r-soft); border-radius: 10px; padding: 8px 10px; line-height: 1.45; }
-.r-reu-line b { font-weight: 800; }
+.r-score-row { display: flex; align-items: flex-end; gap: 14px; }
+.r-score-num { flex: none; display: flex; align-items: baseline; line-height: .95; color: var(--r-ink); }
+.r-score-num span { font-size: 64px; font-weight: 800; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; }
+.r-score-num small { font-size: 24px; font-weight: 700; margin-left: 2px; color: var(--r-muted); letter-spacing: -0.02em; }
+.r-score-side { flex: 1; min-width: 0; padding-bottom: 4px; }
+.r-score-label { font-size: 11.5px; font-weight: 600; color: var(--r-muted); line-height: 1.3; }
+.r-score-band { margin-top: 2px; font-size: 20px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.25; color: var(--r-ink); }
+.r-meter { margin-top: 12px; height: 8px; border-radius: 999px; background: #ECEEF0; overflow: hidden; }
+.r-meter span { display: block; height: 100%; background: var(--r-accent); border-radius: 999px; }
+.r-score-note { margin-top: 7px; font-size: 11.5px; color: var(--r-muted); line-height: 1.4; }
+.r-reu-line { margin-top: 12px; font-size: 12px; color: #3D434B; background: var(--r-soft); border-radius: 10px; padding: 9px 11px; line-height: 1.5; }
+.r-reu-line b { font-weight: 700; color: var(--r-ink); }
 
 .r-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.r-cell { background: var(--r-soft); border-radius: 12px; padding: 9px 11px; min-width: 0; }
-.r-cell .r-k { display: block; font-size: 11px; font-weight: 700; color: var(--r-muted); line-height: 1.3; }
-.r-cell .r-v { display: block; margin-top: 3px; font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; overflow-wrap: anywhere; }
+.r-cell { background: var(--r-soft); border-radius: 12px; padding: 10px 11px 11px; min-width: 0; }
+.r-cell .r-k { display: block; font-size: 11px; font-weight: 600; color: var(--r-muted); line-height: 1.3; }
+.r-cell .r-v { display: block; margin-top: 3px; font-size: 13.5px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; color: var(--r-ink); overflow-wrap: anywhere; }
 
-.r-oneline { background: #FFF7C2; border-radius: 12px; padding: 11px 12px 12px; }
-.r-tag { display: inline-block; font-size: 11px; font-weight: 800; background: var(--yellow); color: #1A1A1A; border: 1px solid var(--yellow-line); border-radius: 6px; padding: 2px 6px; line-height: 1.3; }
-.r-oneline p { margin-top: 7px; font-size: 14.5px; font-weight: 700; line-height: 1.55; letter-spacing: -0.02em; }
+.r-oneline { background: var(--r-accent-soft); border-radius: 14px; padding: 13px 14px 14px; }
+.r-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--r-accent); letter-spacing: -0.01em; line-height: 1.3; }
+.r-oneline p { margin-top: 5px; font-size: 14.5px; font-weight: 600; line-height: 1.6; letter-spacing: -0.02em; color: var(--r-ink); }
 
-.r-stamp-wrap { display: flex; flex-direction: column; align-items: center; padding: 2px 0 2px; }
+.r-stamp-wrap { display: flex; flex-direction: column; align-items: center; padding: 4px 0 2px; }
 .r-stamp {
-  border: 3.5px solid #D8432A; border-radius: 12px; padding: 8px 20px 7px; text-align: center;
-  transform: rotate(-5deg); color: #D8432A; box-shadow: inset 0 0 0 2px #FFFDF8, inset 0 0 0 3.5px #D8432A;
-  opacity: .92;
+  border: 2px solid var(--r-red); border-radius: 10px; padding: 8px 22px 7px; text-align: center;
+  transform: rotate(-4deg); color: var(--r-red);
+  box-shadow: inset 0 0 0 2px #FFFFFF, inset 0 0 0 3px var(--r-red);
+  opacity: .9;
 }
-.r-stamp-main { font-size: 24px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.2; }
-.r-stamp-date { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10px; font-weight: 600; margin-top: 2px; letter-spacing: .04em; }
-.r-stamp-cap { margin-top: 12px; font-size: 12.5px; color: var(--r-muted); text-align: center; line-height: 1.5; max-width: 280px; }
+.r-stamp-main { font-size: 22px; font-weight: 800; letter-spacing: 0.05em; line-height: 1.25; }
+.r-stamp-date { font-size: 10px; font-weight: 600; margin-top: 1px; letter-spacing: .08em; }
+.r-stamp-cap { margin-top: 14px; font-size: 12.5px; color: var(--r-muted); text-align: center; line-height: 1.55; max-width: 280px; }
 
-.r-barcode { display: flex; justify-content: center; align-items: stretch; height: 38px; overflow: hidden; }
+.r-barcode { display: flex; justify-content: center; align-items: stretch; height: 34px; overflow: hidden; }
 .r-barcode i { display: block; background: var(--r-ink); height: 100%; flex: none; }
-.r-code { margin-top: 7px; text-align: center; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10px; color: var(--r-muted); letter-spacing: .04em; }
-.r-footer { margin-top: 8px; text-align: center; font-size: 10.5px; color: var(--r-muted); line-height: 1.55; }
+.r-code { margin-top: 8px; text-align: center; font-size: 10px; color: var(--r-muted); letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.r-footer { margin-top: 8px; text-align: center; font-size: 10.5px; color: var(--r-muted); line-height: 1.6; }
 
 /* 단톡방 서열 영수증 내부 */
 .r-grow { display: flex; align-items: center; gap: 10px; }
-.r-grow + .r-grow { margin-top: 10px; }
-.r-gemoji { flex: none; width: 26px; text-align: center; font-size: 20px; line-height: 1; }
+.r-grow + .r-grow { margin-top: 12px; }
 .r-gbody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.r-glabel { font-size: 10.5px; font-weight: 700; color: var(--r-muted); line-height: 1.3; }
-.r-gname { font-size: 17px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; overflow-wrap: anywhere; }
-.r-gdetail { flex: none; max-width: 48%; text-align: right; font-size: 10.5px; color: var(--r-muted); line-height: 1.35; }
-.r-subhead { font-size: 12px; font-weight: 800; color: var(--r-muted); line-height: 1.3; margin-bottom: 2px; }
+.r-glabel { font-size: 11px; font-weight: 600; color: var(--r-muted); line-height: 1.3; }
+.r-gname { font-size: 17px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.3; color: var(--r-ink); overflow-wrap: anywhere; }
+.r-gdetail { flex: none; max-width: 48%; text-align: right; font-size: 11px; color: var(--r-muted); line-height: 1.4; }
+.r-subhead { font-size: 11.5px; font-weight: 700; color: var(--r-muted); line-height: 1.3; margin-bottom: 4px; }
 .r-rank { display: flex; align-items: center; gap: 8px; }
-.r-rank + .r-rank { margin-top: 9px; }
-.r-rk { flex: none; width: 12px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11.5px; font-weight: 700; color: var(--r-muted); }
-.r-rname { flex: none; width: 50px; font-size: 13px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.r-rtrack { flex: 1; min-width: 0; height: 10px; border-radius: 999px; background: #EFEBE0; overflow: hidden; }
-.r-rtrack > span { display: block; height: 100%; border-radius: 999px; background: #1A1A1A; opacity: .82; }
-.r-rtrack > span.top { background: var(--yellow); border: 1.5px solid #1A1A1A; opacity: 1; }
-.r-rval { flex: none; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10.5px; font-weight: 700; color: #3B3933; }
+.r-rank + .r-rank { margin-top: 10px; }
+.r-rk { flex: none; width: 12px; font-size: 11.5px; font-weight: 700; color: var(--r-muted); }
+.r-rname { flex: none; width: 52px; font-size: 13px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--r-ink); }
+.r-rtrack { flex: 1; min-width: 0; height: 8px; border-radius: 999px; background: #ECEEF0; overflow: hidden; }
+.r-rtrack > span { display: block; height: 100%; border-radius: 999px; background: #C2C7CD; }
+.r-rtrack > span.top { background: var(--r-accent); }
+.r-rval { flex: none; font-size: 10.5px; font-weight: 600; color: #3D434B; }
 
 .res-actions { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
 .export-fallback {
-  margin-top: 10px; background: var(--surface); border: 1.5px dashed var(--line-strong);
-  border-radius: 18px; padding: 14px;
+  margin-top: 10px; background: var(--surface); border: 1px dashed var(--line-strong);
+  border-radius: 16px; padding: 14px;
 }
 .ef-note { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; text-align: center; }
 .export-fallback img { display: block; width: 100%; border-radius: 12px; border: 1px solid var(--line); }
@@ -351,292 +339,271 @@ a { color: inherit; }
 
 /* ── 공용 카드 ─────────────────────────────── */
 .card {
-  margin-top: 14px; background: var(--surface); border: 1.5px solid var(--line);
-  border-radius: 22px; padding: 18px 16px; box-shadow: var(--shadow);
+  margin-top: 12px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 18px 18px 16px;
 }
 .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.card-title { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
+.card-title { font-size: 16.5px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.3; }
 .card-sub { margin-top: 3px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
-.sec-head { padding: 0 4px 4px; }
-.sec-title { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
+.sec-head { padding: 22px 2px 0; }
+.sec-title { font-size: 17px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.3; }
 .sec-sub { margin-top: 3px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
 
 .badge {
   display: inline-flex; align-items: center; gap: 3px; flex: none;
-  font-family: "JetBrains Mono", Pretendard, ui-monospace, monospace;
-  font-size: 13px; font-weight: 800; padding: 6px 10px; border-radius: 999px; line-height: 1;
+  font-size: 13px; font-weight: 700; padding: 5px 10px; border-radius: 999px; line-height: 1;
   background: var(--surface-2); color: var(--muted);
 }
-.badge.up { background: var(--ok-bg); color: var(--ok-fg); }
-.badge.down { background: var(--up-bg); color: var(--up-fg); }
+.badge.up { background: var(--accent-soft); color: var(--accent-ink); }
+.badge.down { background: var(--red-bg); color: var(--red); }
 .badge.flat { background: var(--surface-2); color: var(--muted); }
 
 /* ── 온도 추이 SVG ─────────────────────────── */
-#trend-chart { margin-top: 8px; }
+#trend-chart { margin-top: 10px; }
 .trend-svg { display: block; width: 100%; height: auto; color: var(--ink); }
-.trend-foot { margin-top: 4px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
-.trend-foot b { color: var(--ink); font-weight: 800; }
-.trend-empty { margin-top: 10px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+.trend-foot { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.trend-foot b { color: var(--ink); font-weight: 700; }
+.trend-empty { margin-top: 10px; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
 
-/* ── 요약 수치 4칸 ─────────────────────────── */
-.stat-grid { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.stat-tile {
-  background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px;
-  padding: 14px 13px 13px; box-shadow: var(--shadow); min-width: 0;
+/* ── 요약 수치 4칸 (한 장의 카드 안 2×2) ─────── */
+.stat-grid {
+  margin-top: 12px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
 }
-.st-label { font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.35; }
-.st-value { margin-top: 5px; font-size: 26px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.12; font-family: "JetBrains Mono", Pretendard, ui-monospace, monospace; }
-.st-value small { font-size: 14px; font-weight: 800; margin-left: 1px; letter-spacing: -0.02em; }
-.st-value.sm { font-size: 19px; line-height: 1.25; }
-.st-value.xs { font-size: 16px; line-height: 1.3; }
+.stat-tile { background: var(--surface-2); border-radius: 14px; padding: 14px 13px 13px; min-width: 0; }
+.st-label { font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.35; }
+.st-value { margin-top: 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.15; color: var(--ink); }
+.st-value small { font-size: 13px; font-weight: 700; margin-left: 2px; color: var(--muted); letter-spacing: -0.02em; }
+.st-value.sm { font-size: 18px; line-height: 1.25; }
+.st-value.xs { font-size: 15px; line-height: 1.3; }
 .st-sub { margin-top: 5px; font-size: 11.5px; color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; }
 
 /* ── 단톡방 결과 ───────────────────────────── */
-.group-section { margin-top: 16px; }
-.title-grid { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.title-card {
-  background: var(--surface); border: 1.5px solid var(--line); border-radius: 20px;
-  padding: 14px 13px 13px; box-shadow: var(--shadow); min-width: 0;
-}
-.tc-top { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.3; }
-.tc-emoji { font-size: 15px; }
-.tc-name { margin-top: 6px; font-size: 23px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.15; overflow-wrap: anywhere; }
+.group-section { }
+.title-grid { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.title-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 14px 13px; min-width: 0; }
+.tc-top { font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.3; }
+.tc-name { margin-top: 5px; font-size: 21px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.2; overflow-wrap: anywhere; }
 .tc-detail { margin-top: 5px; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
 
-.gb-list { margin-top: 12px; display: flex; flex-direction: column; gap: 11px; }
-.gb-row { display: flex; flex-direction: column; gap: 5px; }
+.gb-list { margin-top: 14px; display: flex; flex-direction: column; gap: 13px; }
+.gb-row { display: flex; flex-direction: column; gap: 6px; }
 .gb-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.gb-name { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
-.gb-val { font-family: "JetBrains Mono", Pretendard, ui-monospace, monospace; font-size: 12.5px; font-weight: 700; color: var(--muted); }
-.gb-track { height: 14px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
-.gb-fill { display: block; height: 100%; border-radius: 999px; background: var(--ink); opacity: .82; }
-.gb-fill.top { background: var(--yellow); border: 1.5px solid #1A1A1A; opacity: 1; }
+.gb-name { font-size: 14.5px; font-weight: 700; letter-spacing: -0.02em; }
+.gb-val { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.gb-track { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.gb-fill { display: block; height: 100%; border-radius: 999px; background: #C2C7CD; }
+.gb-fill.top { background: var(--accent); }
 
 .g-summary { margin-top: 10px; }
 .summary-text {
-  margin-top: 10px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px;
-  padding: 14px; font-family: Pretendard, -apple-system, sans-serif; font-size: 13px; line-height: 1.6;
+  margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 14px; font-family: inherit; font-size: 13px; line-height: 1.65;
   white-space: pre-wrap; word-break: break-word; color: var(--ink); overflow-wrap: anywhere;
 }
 
-/* ── 유료 유도 섹션 ────────────────────────── */
-.upsell { margin-top: 22px; }
-.upsell-head { padding: 0 4px 10px; }
-.upsell-title { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; }
-.upsell-sub { margin-top: 4px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
-.up-list { display: flex; flex-direction: column; gap: 10px; }
+/* ── 유료 리포트 목록 ──────────────────────── */
+.upsell { margin-top: 26px; }
+.upsell-head { padding: 0 2px 10px; }
+.upsell-title { font-size: 17px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.3; }
+.upsell-sub { margin-top: 4px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.up-list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px; display: flex; flex-direction: column; }
 .up-card {
-  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
-  background: var(--surface); border: 1.5px solid var(--line); border-radius: 20px;
-  padding: 15px 14px 15px 15px; min-height: 84px; box-shadow: var(--shadow);
-  transition: transform .12s ease-out, border-color .15s ease-out;
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  border-radius: 14px; padding: 13px 12px; min-height: 64px;
+  transition: transform .12s ease-out, background-color .12s ease-out;
 }
-.up-card:active { transform: scale(.985); border-color: var(--line-strong); }
-.up-emoji { flex: none; width: 32px; text-align: center; font-size: 26px; line-height: 1; }
-.up-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.up-title { font-size: 16.5px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.3; }
-.up-copy { font-size: 13px; color: var(--muted); line-height: 1.45; }
-.up-go { flex: none; width: 18px; height: 18px; color: var(--muted); display: grid; place-items: center; }
+.up-card:active { transform: scale(.99); background: var(--surface-2); }
+.up-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.up-title { font-size: 15.5px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.35; }
+.up-copy { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.up-meta { flex: none; font-size: 11.5px; font-weight: 600; color: var(--accent-ink); white-space: nowrap; }
+.up-go { flex: none; width: 18px; height: 18px; color: var(--faint); display: grid; place-items: center; }
 .up-go svg { width: 18px; height: 18px; }
-.up-foot { margin-top: 10px; padding: 0 4px; font-size: 11.5px; color: var(--muted); line-height: 1.5; text-align: center; }
+.up-foot { margin-top: 10px; padding: 0 2px; font-size: 11.5px; color: var(--faint); line-height: 1.5; text-align: center; }
 
-.res-foot { margin-top: 24px; text-align: center; font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+.res-foot { margin-top: 26px; text-align: center; font-size: 11.5px; color: var(--faint); line-height: 1.65; }
 
 /* ── 모달 ──────────────────────────────────── */
 .modal {
   position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center;
-  background: rgba(20, 18, 10, 0.46); opacity: 0; transition: opacity .18s ease-out;
+  background: rgba(10, 14, 18, 0.48); opacity: 0; transition: opacity .18s ease-out;
   padding: 0;
 }
 .modal.show { opacity: 1; }
 .modal-sheet {
   width: 100%; max-width: 460px; max-height: 90dvh; overflow: hidden;
   display: flex; flex-direction: column;
-  background: var(--bg); border-radius: 26px 26px 0 0; padding: 20px 18px calc(22px + env(safe-area-inset-bottom));
+  background: var(--bg); border-radius: 24px 24px 0 0; padding: 22px 20px calc(22px + env(safe-area-inset-bottom));
   position: relative; transform: translateY(16px); transition: transform .2s ease-out;
-  box-shadow: 0 -18px 44px -24px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--sheet-shadow);
 }
-#modal-body { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+#modal-body { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 2px; }
 .modal.show .modal-sheet { transform: translateY(0); }
 @media (min-width: 560px) {
   .modal { align-items: center; padding: 20px; }
-  .modal-sheet { border-radius: 26px; max-width: 440px; }
+  .modal-sheet { border-radius: 24px; max-width: 440px; }
 }
 .modal-x {
-  position: absolute; top: 12px; right: 12px; width: 44px; height: 44px;
+  position: absolute; top: 10px; right: 10px; width: 44px; height: 44px;
   display: grid; place-items: center; border-radius: 999px; background: var(--surface-2); color: var(--ink);
   transition: transform .12s ease-out;
 }
 .modal-x:active { transform: scale(.94); }
-.modal-x svg { width: 18px; height: 18px; }
+.modal-x svg { width: 16px; height: 16px; }
 
-.m-hero { padding: 4px 2px 0; }
-.m-emoji { font-size: 40px; line-height: 1; }
-.m-title { margin-top: 8px; font-size: 25px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.2; padding-right: 34px; }
-.m-offer { margin-top: 6px; display: inline-block; font-size: 13px; font-weight: 800; background: var(--yellow-soft); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; line-height: 1.3; }
-.m-lead { margin-top: 8px; font-size: 14.5px; color: var(--muted); line-height: 1.55; }
-.m-coupon + .wl-form { margin-top: 10px; }
-.m-coupon { margin-top: 14px; background: var(--yellow-soft); border-radius: 14px; padding: 12px 13px; font-size: 13.5px; font-weight: 600; line-height: 1.5; }
-.m-coupon b { font-weight: 800; }
+.m-hero { padding: 4px 38px 0 0; }
+.m-title { font-size: 21px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.3; text-wrap: balance; }
+.m-offer { margin-top: 6px; font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.4; }
+.m-lead { margin-top: 10px; padding-right: 2px; font-size: 14.5px; color: var(--muted); line-height: 1.6; }
+.m-lead b { color: var(--ink); font-weight: 700; }
+.m-list { margin-top: 12px; padding: 12px 14px 12px 30px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; font-size: 13px; color: var(--muted); line-height: 1.55; }
+.m-list li { margin-top: 5px; }
+.m-list li:first-child { margin-top: 0; }
+.m-list li::marker { color: var(--accent); font-weight: 700; }
+.m-coupon { margin-top: 16px; background: var(--accent-soft); border-radius: 14px; padding: 12px 14px; font-size: 13.5px; font-weight: 500; line-height: 1.55; color: var(--ink); }
+.m-coupon b { font-weight: 700; color: var(--accent-ink); }
 
-.wl-form { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
-.wl-label { font-size: 12.5px; font-weight: 700; color: var(--muted); padding: 0 2px; }
-.wl-input {
-  width: 100%; min-height: 52px; padding: 0 14px; border-radius: 14px;
-  border: 1.5px solid var(--line-strong); background: var(--surface); font-size: 16px; outline: none;
-  color: var(--ink);
-}
-.wl-input:focus { border-color: var(--ink); }
-.wl-input::placeholder { color: var(--muted); opacity: .7; }
-.wl-error { font-size: 13px; font-weight: 700; color: var(--up-fg); background: var(--up-bg); border-radius: 10px; padding: 9px 11px; line-height: 1.45; }
-.wl-submit { margin-top: 2px; }
-.wl-small { font-size: 11.5px; color: var(--muted); line-height: 1.5; text-align: center; }
-.wl-done { margin-top: 16px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px 14px; text-align: center; }
-.wl-done-emoji { font-size: 26px; line-height: 1; }
-.wl-done-title { margin-top: 6px; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; }
-.wl-done-desc { margin-top: 4px; font-size: 13px; color: var(--muted); line-height: 1.5; }
-.wl-done-desc b { color: var(--ink); }
+/* 오픈 알림 — 외부 구글 폼 링크 */
+.ext-box { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.m-coupon + .ext-box { margin-top: 10px; }
+.ext-note { font-size: 13px; color: var(--muted); line-height: 1.55; }
+.wl-small { font-size: 11.5px; color: var(--faint); line-height: 1.5; text-align: center; }
+.wl-error { font-size: 13px; font-weight: 600; color: var(--red); background: var(--red-bg); border-radius: 10px; padding: 9px 11px; line-height: 1.45; }
 
-/* 사주 무료 맛보기 */
-.saju-form { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+/* 사주 궁합 맛보기 */
+.saju-form { margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-.field > span { font-size: 12.5px; font-weight: 700; color: var(--muted); padding: 0 2px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field > span { font-size: 12.5px; font-weight: 600; color: var(--muted); padding: 0 2px; }
 .field input[type="date"] {
-  width: 100%; min-height: 50px; padding: 0 10px; border-radius: 14px;
-  border: 1.5px solid var(--line-strong); background: var(--surface); font-size: 14.5px; font-weight: 700;
-  color-scheme: light dark; outline: none; appearance: none; -webkit-appearance: none;
+  width: 100%; min-height: 50px; padding: 0 12px; border-radius: 12px;
+  border: 1px solid transparent; background: var(--surface); font-size: 14.5px; font-weight: 600;
+  color: var(--ink); outline: none; appearance: none; -webkit-appearance: none;
+  transition: border-color .15s ease-out;
 }
 .field input[type="date"]:focus { border-color: var(--ink); }
-.sp-card { margin-top: 16px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 20px; padding: 16px 14px; box-shadow: var(--shadow); }
-.sp-top { display: flex; align-items: center; gap: 12px; }
-.sp-num { flex: none; display: flex; align-items: baseline; line-height: 1; font-family: "JetBrains Mono", Pretendard, ui-monospace, monospace; }
-.sp-num b { font-size: 48px; font-weight: 800; letter-spacing: -0.05em; }
-.sp-num small { font-size: 20px; font-weight: 800; margin-left: 2px; }
+.sp-card { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 14px; }
+.sp-top { display: flex; align-items: center; gap: 14px; }
+.sp-num { flex: none; display: flex; align-items: baseline; line-height: .95; }
+.sp-num b { font-size: 46px; font-weight: 800; letter-spacing: -0.05em; }
+.sp-num small { font-size: 18px; font-weight: 700; margin-left: 2px; color: var(--muted); }
 .sp-side { flex: 1; min-width: 0; }
-.sp-band { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
+.sp-band { font-size: 17px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
 .sp-who { margin-top: 4px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
-.sp-break { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-.sp-break > div { background: var(--surface-2); border-radius: 12px; padding: 9px 6px; text-align: center; min-width: 0; }
-.sp-break b { display: block; font-family: "JetBrains Mono", Pretendard, ui-monospace, monospace; font-size: 19px; font-weight: 800; line-height: 1.2; }
+.sp-break { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.sp-break > div { background: var(--surface-2); border-radius: 12px; padding: 10px 6px; text-align: center; min-width: 0; }
+.sp-break b { display: block; font-size: 18px; font-weight: 800; line-height: 1.2; }
 .sp-break span { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
-.sp-one { margin-top: 12px; font-size: 13.5px; font-weight: 700; line-height: 1.55; }
-.sp-good { margin-top: 8px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
-.sp-cross { margin-top: 12px; background: var(--yellow-soft); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.5; }
-.sp-cross span { display: block; font-family: "JetBrains Mono", Pretendard, ui-monospace, monospace; font-weight: 700; color: var(--muted); font-size: 11.5px; }
-.sp-cross b { display: block; margin-top: 2px; font-size: 14px; font-weight: 800; letter-spacing: -0.02em; }
-.locked-row { margin-top: 14px; display: flex; align-items: flex-start; gap: 8px; background: var(--surface); border: 1.5px dashed var(--line-strong); border-radius: 14px; padding: 12px 13px; font-size: 13px; font-weight: 700; line-height: 1.45; }
-.locked-row span:first-child { flex: none; }
+.sp-one { margin-top: 14px; font-size: 13.5px; font-weight: 600; line-height: 1.6; }
+.sp-good { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.sp-cross { margin-top: 12px; background: var(--accent-soft); border-radius: 12px; padding: 11px 12px; font-size: 12.5px; line-height: 1.5; }
+.sp-cross span { display: block; font-weight: 600; color: var(--muted); font-size: 11.5px; }
+.sp-cross b { display: block; margin-top: 2px; font-size: 14px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.locked-row { margin-top: 14px; display: flex; align-items: flex-start; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px; font-size: 13px; font-weight: 500; line-height: 1.5; color: var(--muted); }
+.locked-row b { color: var(--ink); font-weight: 700; }
 #saju-alert-area { margin-top: 14px; }
-#saju-alert-area .wl-form { margin-top: 12px; }
+#saju-alert-area .ext-box { margin-top: 10px; }
 
-/* 만났을 때 썰 × 카톡 교차 분석 */
-.story-hints { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+/* 썰 × 카톡 교차 분석 */
+.story-hints { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
 .hint-chip {
-  min-height: 44px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
-  background: var(--surface-2); color: var(--muted); border: 1.5px solid transparent;
+  min-height: 44px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  background: var(--surface); color: var(--muted); border: 1px solid var(--line);
   transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out, border-color .15s ease-out;
 }
 .hint-chip:active { transform: scale(.96); }
-.hint-chip[aria-pressed="true"] { background: var(--yellow-soft); color: var(--ink); border-color: var(--yellow-line); font-weight: 800; }
-.story-hint-note { margin-top: 8px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; color: var(--muted); line-height: 1.5; }
-.story-box { margin-top: 10px; background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 18px; padding: 12px 12px 10px; }
+.hint-chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 700; }
+.story-hint-note { margin-top: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.story-box { margin-top: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 14px 10px; transition: border-color .15s ease-out; }
 .story-box:focus-within { border-color: var(--ink); }
 .story-input {
-  display: block; width: 100%; min-height: 172px; max-height: 46dvh; resize: vertical;
+  display: block; width: 100%; min-height: 168px; max-height: 44dvh; resize: vertical;
   border: none; background: transparent; outline: none; color: var(--ink);
-  font-size: 15px; line-height: 1.6; letter-spacing: -0.01em;
+  font-size: 15px; line-height: 1.65; letter-spacing: -0.01em;
 }
-.story-input::placeholder { color: var(--muted); opacity: .72; }
+.story-input::placeholder { color: var(--faint); }
 .story-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
-.story-count { font-size: 12px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
-.story-ok { font-size: 12px; font-weight: 800; color: var(--ok-fg); background: var(--ok-bg); border-radius: 999px; padding: 5px 9px; line-height: 1.2; white-space: nowrap; }
-.story-tools { margin-top: 4px; display: flex; align-items: center; justify-content: space-between; }
-.story-link { min-height: 44px; padding: 0 6px; font-size: 13px; font-weight: 800; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-.story-link-clear { color: var(--muted); font-weight: 700; }
+.story-count { font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.story-ok { font-size: 11.5px; font-weight: 700; color: var(--accent-ink); background: var(--accent-soft); border-radius: 999px; padding: 5px 9px; line-height: 1.2; white-space: nowrap; }
+.story-tools { margin-top: 2px; display: flex; align-items: center; justify-content: space-between; }
+.story-link { min-height: 44px; padding: 0 4px; font-size: 13px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.story-link-clear { color: var(--muted); font-weight: 500; }
 .story-link:active { opacity: .55; }
-#btn-story-analyze { margin-top: 4px; white-space: normal; line-height: 1.3; padding: 13px 16px; height: auto; }
+#btn-story-analyze { margin-top: 6px; white-space: normal; line-height: 1.3; padding: 13px 16px; height: auto; }
 #story-result { margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
-.xs-card { background: var(--surface); border: 1.5px solid var(--line); border-radius: 20px; padding: 14px 14px 13px; box-shadow: var(--shadow); }
+.xs-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 14px 14px; }
 .xs-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 8px; }
-.xs-badge { font-size: 13px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
-.xs-state { flex: none; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 5px 9px; line-height: 1.2; background: var(--surface-2); color: var(--muted); }
-.xs-state.cool { background: var(--up-bg); color: var(--up-fg); }
-.xs-state.hot { background: var(--yellow-soft); color: var(--ink); }
-.xs-metrics { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.xs-metrics > div { min-width: 0; background: var(--surface-2); border-radius: 12px; padding: 8px 8px 7px; }
-.xs-metrics b { display: block; font-family: "JetBrains Mono", Pretendard, ui-monospace, monospace; font-size: 17px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+.xs-badge { font-size: 14px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+.xs-state { flex: none; font-size: 11px; font-weight: 600; border-radius: 999px; padding: 5px 9px; line-height: 1.2; background: var(--surface-2); color: var(--muted); }
+.xs-state.cool { background: var(--red-bg); color: var(--red); }
+.xs-state.hot { background: var(--accent-soft); color: var(--accent-ink); }
+.xs-metrics { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.xs-metrics > div { min-width: 0; background: var(--surface-2); border-radius: 12px; padding: 10px 10px 9px; }
+.xs-metrics b { display: block; font-size: 17px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
 .xs-metrics b.sm { font-size: 14px; }
-.xs-metrics b small { font-size: 11px; margin-left: 1px; }
+.xs-metrics b small { font-size: 11px; margin-left: 1px; color: var(--muted); font-weight: 700; }
 .xs-metrics span { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; color: var(--muted); line-height: 1.3; }
-.xs-sigs { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
-.xs-sig-group { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; max-width: 100%; border-radius: 12px; padding: 6px 7px; font-size: 11.5px; font-weight: 800; line-height: 1.3; }
+.xs-sigs { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.xs-sig-group { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; max-width: 100%; border-radius: 10px; padding: 5px 7px; font-size: 11.5px; font-weight: 700; line-height: 1.3; }
 .xs-sig-group b { flex: none; padding-right: 2px; }
-.xs-sig-group.xs-pos { background: var(--ok-bg); color: var(--ok-fg); }
-.xs-sig-group.xs-neg { background: var(--up-bg); color: var(--up-fg); }
+.xs-sig-group.xs-pos { background: var(--accent-soft); color: var(--accent-ink); }
+.xs-sig-group.xs-neg { background: var(--red-bg); color: var(--red); }
 .xs-sig-group.xs-var { background: var(--surface-2); color: var(--muted); }
-.xs-word { font-weight: 700; background: var(--surface); border-radius: 6px; padding: 1px 5px; overflow-wrap: anywhere; }
+.xs-word { font-weight: 600; background: var(--surface); border-radius: 6px; padding: 1px 5px; overflow-wrap: anywhere; }
 .xs-sig-none { font-size: 12px; color: var(--muted); }
-.xs-lines { margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
-.xs-line { font-size: 13px; color: var(--muted); line-height: 1.55; }
-.xs-line.lead { font-size: 14px; font-weight: 800; color: var(--ink); letter-spacing: -0.015em; line-height: 1.5; }
-.xs-hook { background: var(--yellow-soft); border: 1.5px solid var(--yellow-line); border-radius: 20px; padding: 14px; }
-.xs-hook-kicker { font-size: 12px; font-weight: 800; color: var(--muted); }
-.xs-hook-text { margin-top: 5px; font-size: 14px; font-weight: 700; line-height: 1.55; }
-.xs-hook-text b { font-weight: 800; }
+.xs-lines { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.xs-line { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.xs-line.lead { font-size: 14px; font-weight: 700; color: var(--ink); letter-spacing: -0.015em; line-height: 1.55; }
+.xs-hook { background: var(--accent-soft); border-radius: 18px; padding: 16px 14px 14px; }
+.xs-hook-kicker { font-size: 12px; font-weight: 700; color: var(--accent-ink); }
+.xs-hook-text { margin-top: 5px; font-size: 14px; font-weight: 500; line-height: 1.6; }
+.xs-hook-text b { font-weight: 700; }
 .xs-hook .btn { margin-top: 12px; white-space: normal; line-height: 1.3; padding: 13px 16px; height: auto; }
 #off-email-area { margin-top: 12px; }
-#off-email-area .m-coupon { margin-top: 0; }
-#off-email-area .wl-form { margin-top: 0; }
+#off-email-area .ext-box { margin-top: 0; }
+#off-email-area .m-coupon { background: var(--surface); }
+#off-email-area .ext-note { color: var(--ink); opacity: .78; }
 
 /* ── 토스트 ────────────────────────────────── */
 .toast {
   position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); transform: translate(-50%, 14px);
-  background: #1A1A1A; color: #F7F6F2; font-size: 13.5px; font-weight: 600; line-height: 1.45;
+  background: #191F28; color: #F7F7F5; font-size: 13.5px; font-weight: 500; line-height: 1.45;
   padding: 12px 16px; border-radius: 14px; max-width: min(360px, calc(100vw - 36px)); text-align: center;
   opacity: 0; pointer-events: none; transition: opacity .18s ease-out, transform .18s ease-out; z-index: 90;
   box-shadow: 0 8px 28px rgba(0, 0, 0, .24);
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
-
 @media (prefers-color-scheme: dark) {
-  .toast { background: #F4F3ED; color: #1A1A1A; }
-  .gb-fill.top { border-color: #1A1A1A; }
+  .toast { background: #F2F4F6; color: #191F28; }
 }
-/* ── 프라이버시 안내 · 푸터 · 정책 모달 ───────── */
-.privacy-note {
-  margin-top: 12px; display: flex; align-items: flex-start; gap: 6px;
-  background: var(--ok-bg); color: var(--ok-fg);
-  border-radius: 14px; padding: 11px 13px;
-  font-size: 12.5px; font-weight: 700; line-height: 1.5; letter-spacing: -0.01em;
-}
-.privacy-note.upload-privacy { margin-top: 14px; }
+
+/* ── 푸터 · 정책 모달 ──────────────────────── */
 .site-foot {
-  margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line);
-  text-align: center; font-size: 11.5px; color: var(--muted); line-height: 1.6;
+  margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line);
+  text-align: center; font-size: 11.5px; color: var(--faint); line-height: 1.7;
 }
-.foot-links { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
-.foot-link {
-  min-height: 36px; padding: 0 4px; font-size: 12px; font-weight: 700; color: var(--ink);
-  text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong);
-}
-.foot-note { margin-top: 2px; }
-.foot-copy { margin-top: 2px; opacity: .82; }
+.foot-links { display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap; }
+.foot-link { min-height: 44px; padding: 0 8px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.foot-link:active { opacity: .55; }
+.foot-sep { color: var(--faint); }
+.foot-note { margin-top: 0; }
+.foot-copy { margin-top: 0; opacity: .85; }
 
 .policy-body { padding: 4px 2px 0; }
-.policy-title { font-size: 23px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.2; padding-right: 34px; }
-.policy-updated { margin-top: 6px; font-size: 11.5px; color: var(--muted); font-weight: 600; }
-.policy-sec { margin-top: 16px; }
-.policy-sec h3 { font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
-.policy-sec p, .policy-sec li { margin-top: 5px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+.policy-title { font-size: 21px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.25; padding-right: 38px; }
+.policy-updated { margin-top: 6px; font-size: 11.5px; color: var(--faint); font-weight: 500; }
+.policy-sec { margin-top: 18px; }
+.policy-sec h3 { font-size: 14px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; }
+.policy-sec p, .policy-sec li { margin-top: 5px; font-size: 13px; color: var(--muted); line-height: 1.65; }
 .policy-sec ul { padding-left: 17px; }
 .policy-sec li { margin-top: 3px; }
-.policy-sec b { color: var(--ink); font-weight: 800; }
-.policy-box { margin-top: 14px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 13px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
-.policy-box b { color: var(--ink); }
-.policy-tbd { margin-top: 14px; border: 1.5px dashed var(--line-strong); border-radius: 14px; padding: 12px 13px; font-size: 12px; color: var(--muted); line-height: 1.55; }
-.policy-tbd b { color: var(--ink); }
-.policy-close-btn { margin-top: 18px; }
+.policy-sec b { color: var(--ink); font-weight: 700; }
+.policy-box { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+.policy-box b { color: var(--ink); font-weight: 700; }
+.policy-tbd { margin-top: 14px; border: 1px dashed var(--line-strong); border-radius: 14px; padding: 12px 14px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.policy-tbd b { color: var(--ink); font-weight: 700; }
+.policy-close-btn { margin-top: 20px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
@@ -647,11 +614,12 @@ a { color: inherit; }
  * 카톡 판독기 설정 — 배포·유료화 시 여기만 바꾸면 됩니다.
  * - GA4_MEASUREMENT_ID: 지금은 오공레와 같은 속성 + service:'tok_check'로 구분.
  *   별도 GA4 속성을 만들면 이 값만 교체하면 돼요.
- * - WAITLIST_*: 얼리버드 이메일을 받는 Google Form(fields: 이메일).
+ * - WAITLIST_*: 얼리버드 이메일을 받는 Google Form(필드: 이메일).
  * ============================================================ */
 window.TOK_CONFIG = {
   SERVICE: 'tok_check',
   PAGE_TITLE: '카톡 판독기',
+  ANALYTICS: true,
   GA4_MEASUREMENT_ID: 'G-FZWT0B7XDR',
   WAITLIST_FORM_ACTION: 'https://docs.google.com/forms/d/e/1FAIpQLSdKRpifDrXH7nLTEXijbregbYeja98sVlT6MrGti_62m7vhFg/formResponse',
   WAITLIST_EMAIL_ENTRY: 'entry.1625168875',
@@ -662,10 +630,6 @@ window.TOK_CONFIG = {
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
   if (!c.GA4_MEASUREMENT_ID) return;
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(c.GA4_MEASUREMENT_ID);
-  document.head.appendChild(s);
   window.gtag('js', new Date());
   window.gtag('config', c.GA4_MEASUREMENT_ID, { send_page_view: false });
   window.gtag('event', 'page_view', {
@@ -682,112 +646,105 @@ window.TOK_CONFIG = {
   <!-- ═════════════ STEP 1 · 홈 ═════════════ -->
   <section class="screen" id="screen-home" aria-label="카톡 판독기 홈">
     <header class="home-head">
-      <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 2.5h12v19l-2.5-1.7-2.3 1.7-2.4-1.7-2.3 1.7L6 19.8z"/>
-          <path d="M9.2 7.3h5.6M9.2 11h5.6M9.2 14.7h3.2"/>
-        </svg>
-      </div>
-      <div>
-        <h1>카톡 판독기</h1>
-        <p class="home-sub">대화 파일 하나로 우리 사이 온도 읽기</p>
-      </div>
+      <h1 class="wordmark">카톡 판독기</h1>
+      <p class="home-sub">대화 파일 하나로, 우리 사이 온도 읽기</p>
     </header>
 
-    <div class="trust-chip" role="note">🔒 서버 전송 0 · 100% 로컬 분석 · 창 닫으면 삭제</div>
-
-    <p class="privacy-note" role="note">🔒 대화 파일(.txt)은 서버로 절대 전송되지 않아요. 기기 안에서만 분석돼요.</p>
+    <p class="privacy-line" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/></svg>
+      대화 파일은 기기 안에서만 분석돼요. 서버로 보내지 않아요.
+    </p>
 
     <div class="cat-list">
       <button type="button" class="cat-card" id="cat-love" data-cat="love">
-        <span class="cat-emoji" aria-hidden="true">💛</span>
         <span class="cat-main">
           <span class="cat-title">썸·호감 판독기</span>
           <span class="cat-desc">“이 사람, 나 좋아하는 거 맞아?”</span>
-          <span class="cat-meta"><span class="pill pill-free">무료</span><span class="cat-format">카톡 .txt · 인스타 DM .json</span></span>
+          <span class="cat-meta">카톡 .txt · 인스타 DM .json</span>
         </span>
-        <span class="cat-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        <span class="cat-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
       </button>
 
       <button type="button" class="cat-card" id="cat-group" data-cat="group">
-        <span class="cat-emoji" aria-hidden="true">👥</span>
         <span class="cat-main">
           <span class="cat-title">단톡방 판독기</span>
           <span class="cat-desc">“우리 방 1등·읽씹 장인·투명인간은?”</span>
-          <span class="cat-meta"><span class="pill pill-free">무료</span><span class="cat-format">3명 이상 · 카톡 .txt</span></span>
+          <span class="cat-meta">3명 이상 · 카톡 .txt</span>
         </span>
-        <span class="cat-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        <span class="cat-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
       </button>
 
       <button type="button" class="cat-card" id="cat-reunion" data-cat="reunion">
-        <span class="cat-emoji" aria-hidden="true">🥀</span>
         <span class="cat-main">
           <span class="cat-title">재회 판독기</span>
           <span class="cat-desc">“미련 남았을까? 연락해도 될까?”</span>
-          <span class="cat-meta"><span class="pill pill-free">무료 기본</span><span class="pill pill-paid">정밀 유료</span><span class="cat-format">이별·연락두절 .txt</span></span>
+          <span class="cat-meta">이별·연락두절 .txt · 정밀 리포트 준비 중</span>
         </span>
-        <span class="cat-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        <span class="cat-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
       </button>
     </div>
 
-    <p class="home-foot">파일은 기기 밖으로 나가지 않아요<br>재미로 보는 통계 기반 분석이에요</p>
+    <p class="home-foot">재미로 보는 통계 기반 분석이에요</p>
   </section>
 
   <!-- ═════════════ STEP 2 · 업로드 ═════════════ -->
   <section class="screen" id="screen-upload" aria-label="대화 올리기" hidden>
     <button type="button" class="back-btn" id="btn-upload-back">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
       홈으로
     </button>
 
     <header class="up-head">
-      <h1 class="up-title" id="up-title">💛 썸·호감 판독기</h1>
+      <h1 class="up-title" id="up-title">썸·호감 판독기</h1>
       <p class="up-sub" id="up-sub">카톡 .txt를 올리면 호감도와 온도 추이를 바로 읽어줘요.</p>
     </header>
-
-    <p class="privacy-note upload-privacy" role="note">🔒 대화 파일(.txt)은 서버로 절대 전송되지 않아요. 기기 안에서만 분석돼요.</p>
 
     <section class="upload-card" aria-label="대화 파일 올리기">
       <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="대화 파일 고르기">
         <div class="dz-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 15.5V4.5m0 0L8 8.5m4-4l4 4"/>
             <path d="M4.5 15.5v3A2.5 2.5 0 0 0 7 21h10a2.5 2.5 0 0 0 2.5-2.5v-3"/>
           </svg>
         </div>
         <div class="dz-title" id="dz-title">카톡 .txt 파일을 여기로</div>
-        <div class="dz-sub">끌어다 놓거나 아래 버튼으로 파일 고르기</div>
-        <button type="button" class="btn btn-yellow btn-lg" id="btn-pick">대화 파일 고르기</button>
+        <div class="dz-sub">끌어다 놓거나 버튼으로 파일 고르기</div>
+        <button type="button" class="btn btn-primary btn-lg" id="btn-pick">대화 파일 고르기</button>
         <div class="dz-formats" id="dz-formats">카톡 PC · Android · iPhone (한글 깨짐 자동 복구)</div>
       </div>
       <input type="file" id="file-input" accept=".txt,text/plain" hidden>
       <div class="error-box" id="error-box" role="alert" hidden></div>
 
       <details class="paste-box" id="paste-box">
-        <summary>빠른 복붙으로 넣기</summary>
+        <summary>카톡에서 복사한 대화 붙여넣기</summary>
         <div class="paste-inner">
           <p class="paste-hint">카톡에서 복사한 대화를 그대로 붙여넣거나, <code>이름: 메시지</code> 한 줄씩 형식으로 붙여넣어도 돼요.</p>
           <label class="sr-only" for="paste-input">대화 붙여넣기</label>
           <textarea id="paste-input" class="paste-area" placeholder="지은: 오늘 뭐 했어?&#10;현우: 그냥 집에서 쉬었어 ㅋㅋ 너는?&#10;지은: 나도 집에 있었지 ㅎㅎ"></textarea>
           <div class="paste-actions">
-            <button type="button" class="btn btn-yellow" id="btn-paste-run">이 텍스트로 분석</button>
-            <button type="button" class="btn btn-ghost" id="btn-paste-clear">지우기</button>
+            <button type="button" class="btn btn-primary" id="btn-paste-run">이 텍스트로 분석</button>
+            <button type="button" class="btn btn-soft" id="btn-paste-clear">지우기</button>
           </div>
         </div>
       </details>
     </section>
 
-    <section class="samples" aria-label="샘플로 1초 테스트">
-      <div class="samples-label">1초 테스트용 샘플</div>
+    <section class="samples" aria-label="샘플로 바로 보기">
+      <div class="samples-label">샘플로 바로 보기</div>
       <div class="sample-list" id="sample-list"></div>
     </section>
+
+    <p class="privacy-line" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/></svg>
+      대화 파일은 기기 안에서만 분석돼요. 서버로 보내지 않아요.
+    </p>
   </section>
 
   <!-- ═════════════ STEP 3 · 결과 ═════════════ -->
   <section class="screen" id="screen-result" aria-label="판독 결과" hidden>
     <div class="res-bar">
       <button type="button" class="back-btn" id="btn-reupload">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
         다시 올리기
       </button>
       <div class="me-toggle" id="me-toggle" role="group" aria-label="나 선택"></div>
@@ -798,12 +755,12 @@ window.TOK_CONFIG = {
     <div id="res-pair">
       <article class="receipt" id="receipt-dom" aria-label="핵심 영수증 카드"></article>
       <div class="res-actions">
-        <button type="button" class="btn btn-yellow btn-lg" id="btn-save">이미지로 저장 (PNG)</button>
+        <button type="button" class="btn btn-primary btn-lg" id="btn-save">영수증 이미지 저장</button>
       </div>
       <div class="export-fallback" id="export-fallback" hidden>
         <p class="ef-note" id="export-note">영수증 이미지를 만들었어요. 저장이 안 되면 아래 이미지를 길게 눌러 저장해 주세요.</p>
         <img id="export-img" alt="카톡 판독기 영수증 이미지">
-        <a id="export-download" class="btn btn-ghost btn-lg" download="카톡판독기_영수증.png" href="#">이미지 다시 내려받기</a>
+        <a id="export-download" class="btn btn-soft btn-lg" download="카톡판독기_영수증.png" href="#">이미지 다시 내려받기</a>
       </div>
 
       <article class="card" id="trend-card">
@@ -835,15 +792,15 @@ window.TOK_CONFIG = {
         <div class="gb-list" id="group-bars"></div>
       </article>
 
-      <article class="receipt" id="group-receipt-dom" aria-label="단톡방 서열 영수증"></article>
+      <article class="receipt" id="group-receipt-dom" aria-label="단톡방 서열 영수증" style="margin-top:20px"></article>
       <div class="res-actions">
-        <button type="button" class="btn btn-yellow btn-lg" id="btn-group-save">이미지로 저장 (PNG)</button>
-        <button type="button" class="btn btn-ghost btn-lg" id="btn-group-summary">텍스트 요약 보기</button>
+        <button type="button" class="btn btn-primary btn-lg" id="btn-group-save">서열 영수증 이미지 저장</button>
+        <button type="button" class="btn btn-soft btn-lg" id="btn-group-summary">텍스트 요약 보기</button>
       </div>
       <div class="export-fallback" id="group-export-fallback" hidden>
         <p class="ef-note">서열 영수증 이미지를 만들었어요. 저장이 안 되면 아래 이미지를 길게 눌러 주세요.</p>
         <img id="group-export-img" alt="단톡방 서열 영수증 이미지">
-        <a id="group-export-download" class="btn btn-ghost btn-lg" download="단톡방_서열_영수증.png" href="#">이미지 다시 내려받기</a>
+        <a id="group-export-download" class="btn btn-soft btn-lg" download="단톡방_서열_영수증.png" href="#">이미지 다시 내려받기</a>
       </div>
       <pre class="summary-text" id="group-summary-text" hidden></pre>
     </div>
@@ -853,16 +810,16 @@ window.TOK_CONFIG = {
     <!-- 유료 훅 (단톡방) -->
     <section class="upsell" id="upsell-group" aria-label="더 깊게 파고들기" hidden></section>
 
-    <p class="res-foot">🔒 서버 전송 0 · 100% 로컬 분석 · 창 닫으면 삭제<br>재미로 보는 통계 기반 분석이에요</p>
+    <p class="res-foot">서버 전송 0 · 기기 안에서만 분석 · 창 닫으면 삭제<br>재미로 보는 통계 기반 분석이에요</p>
   </section>
 
   <footer class="site-foot" aria-label="서비스 정보">
     <div class="foot-links">
       <button type="button" class="foot-link" id="foot-service">서비스 안내</button>
-      <span aria-hidden="true">·</span>
+      <span class="foot-sep" aria-hidden="true">·</span>
       <button type="button" class="foot-link" id="foot-privacy">개인정보처리방침</button>
     </div>
-    <p class="foot-note">대화 파일은 100% 로컬 처리 · 서버 저장 없음</p>
+    <p class="foot-note">대화 파일 100% 로컬 처리 · 서버 저장 없음</p>
     <p class="foot-copy">© 2026 카톡 판독기</p>
   </footer>
 </div>
@@ -871,7 +828,7 @@ window.TOK_CONFIG = {
 <div class="modal" id="modal" hidden>
   <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
     <button type="button" class="modal-x" id="modal-close" aria-label="닫기">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
     <div id="modal-body"></div>
   </div>
@@ -2593,7 +2550,7 @@ window.TOK_CONFIG = {
     sajuResult: null
   };
 
-  /* ---------- GA4 / dataLayer 훅 ---------- */
+  /* ---------- 이벤트 기록 (기기 안에서만 — 외부 전송 없음) ---------- */
   function track(eventName, params) {
     try {
       var cfg = window.TOK_CONFIG || {};
@@ -2607,7 +2564,7 @@ window.TOK_CONFIG = {
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push(Object.assign({ event: eventName }, payload));
       }
-    } catch (e) { /* 분석 실패는 화면을 막지 않는다 */ }
+    } catch (e) { /* 기록 실패는 화면을 막지 않는다 */ }
   }
 
   /* ---------- 유틸 ---------- */
@@ -2640,7 +2597,7 @@ window.TOK_CONFIG = {
    * ════════════════════════════════════════════ */
   const CATS = {
     love: {
-      title: '💛 썸·호감 판독기',
+      title: '썸·호감 판독기',
       sub: '카톡 .txt 또는 인스타 DM .json을 올리면 호감도와 온도 추이를 바로 읽어줘요.',
       dzTitle: '카톡 .txt · 인스타 DM .json을 여기로',
       formats: '카톡 PC · Android · iPhone · 인스타 DM message_1.json 자동 인식 (한글 깨짐 자동 복구)',
@@ -2648,7 +2605,7 @@ window.TOK_CONFIG = {
       pastePh: '지은: 오늘 뭐 했어?\n현우: 그냥 집에서 쉬었어 ㅋㅋ 너는?\n지은: 나도 집에 있었지 ㅎㅎ'
     },
     group: {
-      title: '👥 단톡방 판독기',
+      title: '단톡방 판독기',
       sub: '3명 이상이 나누는 카톡 .txt를 올리면 서열 타이틀 6종을 바로 뽑아줘요.',
       dzTitle: '단톡방 카톡 .txt를 여기로',
       formats: '카톡 PC · Android · iPhone (한글 깨짐 자동 복구) · 3명 이상 대화',
@@ -2656,7 +2613,7 @@ window.TOK_CONFIG = {
       pastePh: '민준: 얘들아 연말에 모임 언제 할지 정하자 ㅋㅋ\n지호: 좋다 좋다 다들 언제 시간 돼?\n서연: 나는 아무 때나 좋아 ㅋㅋㅋㅋ'
     },
     reunion: {
-      title: '🥀 재회 판독기',
+      title: '재회 판독기',
       sub: '이별·연락두절 전후의 카톡 .txt를 올리면 마지막 온도와 흐름을 읽어줘요.',
       dzTitle: '카톡 .txt 파일을 여기로',
       formats: '카톡 PC · Android · iPhone (한글 깨짐 자동 복구) · 이별·연락두절 대화',
@@ -2721,7 +2678,7 @@ window.TOK_CONFIG = {
           <span class="sb-name">${escapeHtml(s.filename)}</span>
           <span class="sb-meta">${escapeHtml(s.meta || '샘플 대화')}</span>
         </span>
-        <span class="sb-go">불러오기 →</span>
+        <span class="sb-go">보기</span>
       </button>`).join('');
     $$('.sample-btn', el).forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -3064,24 +3021,25 @@ window.TOK_CONFIG = {
     const el = $('#receipt-dom');
     el.innerHTML = `
       <div class="r-top">
-        <div class="r-logo">카톡 판독기 <span>RECEIPT</span></div>
+        <div class="r-logo">카톡 판독기<span>RECEIPT</span></div>
         <div class="r-no">NO. ${escapeHtml(meta.no)}<br>${escapeHtml(meta.dateStr)}</div>
       </div>
       <div class="r-dash"></div>
       <div class="r-headline">${isReu ? '재회 판독기 영수증' : '썸·호감 영수증'}</div>
-      <div class="r-names">나 · <b>${escapeHtml(a.me)}</b> &nbsp;↔&nbsp; 상대 · <b>${escapeHtml(a.other)}</b></div>
+      <div class="r-names"><b>${escapeHtml(a.me)}</b> (나) <span class="r-arrow">↔</span> <b>${escapeHtml(a.other)}</b> (상대)</div>
       <div class="r-period">${escapeHtml(a.period.startDot)} ~ ${escapeHtml(a.period.endDot)} · ${a.period.days}일 · 대화한 날 ${a.period.activeDays}일</div>
       <div class="r-dash"></div>
 
       <div class="r-score">
-        <div class="r-score-top"><span class="r-score-label">${escapeHtml(info.label)}</span><span class="r-score-note">${escapeHtml(info.note)}</span></div>
         <div class="r-score-row">
           <div class="r-score-num"><span id="score-num-val">${info.value}</span><small>%</small></div>
           <div class="r-score-side">
+            <div class="r-score-label">${escapeHtml(info.label)}</div>
             <div class="r-score-band">${escapeHtml(info.band)}</div>
-            <div class="r-meter" role="img" aria-label="${escapeHtml(info.label)} ${info.value}%"><span style="width:${info.value}%"></span></div>
           </div>
         </div>
+        <div class="r-meter" role="img" aria-label="${escapeHtml(info.label)} ${info.value}%"><span style="width:${info.value}%"></span></div>
+        <div class="r-score-note">${escapeHtml(info.note)}</div>
         ${isReu && r ? `<div class="r-reu-line">연락 끊긴 기간 <b>${escapeHtml(r.daysLabel)}</b> · 마지막 대화 <b>${escapeHtml(r.lastDateDot)}</b> · 초반 대비 <b>${r.drop > 0 ? '-' + r.drop : r.drop < 0 ? '+' + Math.abs(r.drop) : '0'}°</b></div>` : ''}
       </div>
       <div class="r-dash"></div>
@@ -3105,7 +3063,7 @@ window.TOK_CONFIG = {
 
       <div class="r-barcode" id="r-barcode" aria-hidden="true"></div>
       <div class="r-code">${escapeHtml(meta.code)}</div>
-      <div class="r-footer">🔒 서버 전송 0 · 100% 로컬 분석 · 창 닫으면 삭제<br>재미로 보는 통계 기반 분석이에요</div>
+      <div class="r-footer">서버 전송 0 · 기기 안에서만 분석 · 창 닫으면 삭제<br>재미로 보는 통계 기반 분석이에요</div>
     `;
 
     const bc = $('#r-barcode', el);
@@ -3145,7 +3103,7 @@ window.TOK_CONFIG = {
     [lo, Math.round((lo + hi) / 2), hi].forEach((g) => {
       const y = yOf(g).toFixed(1);
       grid += `<line x1="${pl}" y1="${y}" x2="${W - pr}" y2="${y}" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>`
-        + `<text x="${pl - 6}" y="${(Number(y) + 3.4).toFixed(1)}" text-anchor="end" font-size="9.5" fill="var(--muted)" font-family="JetBrains Mono, monospace">${g}°</text>`;
+        + `<text x="${pl - 6}" y="${(Number(y) + 3.4).toFixed(1)}" text-anchor="end" font-size="9.5" fill="var(--faint)" font-family="Pretendard, sans-serif">${g}°</text>`;
     });
 
     const pts = segs.map((s, i) => `${xOf(i).toFixed(1)},${yOf(s.temp).toFixed(1)}`);
@@ -3155,18 +3113,19 @@ window.TOK_CONFIG = {
     let dots = '';
     segs.forEach((s, i) => {
       const cx = xOf(i), cy = yOf(s.temp);
-      const lx = Math.min(W - 22, Math.max(22, cx));
-      const isLast = i === segs.length - 1;
-      dots += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isLast ? 5.4 : 4.2}" fill="var(--yellow)" stroke="#1A1A1A" stroke-width="1.8"/>`
-        + `<text x="${lx.toFixed(1)}" y="${Math.max(13, cy - 10).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor" font-family="JetBrains Mono, Pretendard, monospace">${s.temp}°</text>`
-        + `<text x="${lx.toFixed(1)}" y="${H - 25}" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">${escapeHtml(s.label)}</text>`
-        + `<text x="${lx.toFixed(1)}" y="${H - 9}" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="JetBrains Mono, monospace">${escapeHtml(s.range)}</text>`;
+      const isFirst = i === 0, isLast = i === segs.length - 1;
+      const anchor = segs.length > 1 && isFirst ? 'start' : (segs.length > 1 && isLast ? 'end' : 'middle');
+      const lx = anchor === 'start' ? Math.max(2, cx - 5) : anchor === 'end' ? Math.min(W - 2, cx + 5) : cx;
+      dots += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isLast ? 5 : 4}" fill="${isLast ? 'var(--accent)' : 'var(--surface)'}" stroke="var(--accent)" stroke-width="2"/>`
+        + `<text x="${lx.toFixed(1)}" y="${Math.max(13, cy - 11).toFixed(1)}" text-anchor="${anchor}" font-size="13" font-weight="700" fill="currentColor" font-family="Pretendard, sans-serif">${s.temp}°</text>`
+        + `<text x="${lx.toFixed(1)}" y="${H - 25}" text-anchor="${anchor}" font-size="11" font-weight="700" fill="currentColor" font-family="Pretendard, sans-serif">${escapeHtml(s.label)}</text>`
+        + `<text x="${lx.toFixed(1)}" y="${H - 9}" text-anchor="${anchor}" font-size="9" fill="var(--faint)" font-family="Pretendard, sans-serif">${escapeHtml(s.range)}</text>`;
     });
 
     return `<svg class="trend-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(trend.summary)}">
       ${grid}
-      <path d="${areaPath}" fill="rgba(254, 229, 0, 0.24)"/>
-      <path d="${linePath}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="${areaPath}" fill="rgba(31, 122, 92, 0.10)"/>
+      <path d="${linePath}" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
       ${dots}
     </svg>`;
   }
@@ -3238,29 +3197,62 @@ window.TOK_CONFIG = {
   }
 
   /* ════════════════════════════════════════════
-   * 결과 4) 유료 정밀 리포트 훅 (5종)
+   * 결과 4) 유료 정밀 리포트 훅 — 모드별 5종
+   *   썸·호감(카톡 온도·그린라이트·타이밍) / 단톡방(서열·소외·갈등) / 재회(균열·미련·골든타임)
    * ════════════════════════════════════════════ */
-  const UPSELLS = [
-    { key: 'saju', emoji: '🔮', title: '사주 궁합과 함께 보기',
-      copy: (c) => c.isReu ? `재회 온도 ${c.score}%… 사주랑 겹쳐 보면 다시 이어질 조합일까?` : `카톡 온도 ${c.score}%… 사주랑 겹쳐 보면 어떤 조합일까?` },
-    { key: 'cooled', emoji: '🧊', title: '어느 부분에서 마음이 식었는지 보기',
-      copy: (c) => c.cooledDate ? `${c.cooledDate} 전후로 온도가 뚝 떨어진 진짜 이유 찾기` : '대화가 멈춘 그 순간, 온도가 뚝 떨어진 진짜 이유 찾기' },
-    { key: 'greenlight', emoji: '🟢', title: '그린라이트가 가장 강했던 순간 보기',
+  const LOVE_UPSELLS = [
+    { key: 'saju', tag: '무료', title: '사주 궁합과 함께 보기',
+      copy: (c) => `카톡 온도 ${c.score}%… 사주랑 겹쳐 보면 어떤 조합일까?` },
+    { key: 'greenlight', tag: '', title: '그린라이트가 가장 강했던 순간 보기',
       copy: () => '상대가 제일 흔들렸던 결정적 문장 TOP 3 뽑기' },
-    { key: 'coach', emoji: '🎯', title: '앞으로 어떻게 행동할지 코치받기',
+    { key: 'cooled', tag: '', title: '호감이 애매해진 구간 찾기',
+      copy: () => '답장 간격·말투가 살짝 꺾인 진짜 시점 확인' },
+    { key: 'coach', tag: '', title: '약속·고백 타이밍 코치받기',
       copy: () => '지금 보내면 먹히는 답장 3개 & 절대 금지 멘트' },
-    { key: 'offline', emoji: '📝', title: '만났을 때 썰 추가해서 정밀 리포트',
+    { key: 'offline', tag: '무료', title: '만났을 때 썰 추가해서 정밀 리포트',
       copy: () => '만난 날 얘기를 길게 적어 주면 카톡 대화와 엮어서 분석해 줘요' }
   ];
 
+  const GROUP_UPSELLS = [
+    { key: 'group_secret', tag: '', title: '우리 방 진짜 실세·서열표 보기',
+      copy: () => '호응률·선톡·화제 전환력까지 종합한 역할 분석' },
+    { key: 'group_ice', tag: '', title: '은근한 소외·읽씹 패턴 찾기',
+      copy: () => '리액션 격차랑 답장이 끊기는 구간 한눈에 보기' },
+    { key: 'group_conflict', tag: '', title: '분위기 싸해진 시점 & 갈등 시그널',
+      copy: () => '말투가 차가워졌던 대화 흐름과 원인 짚기' },
+    { key: 'group_saju', tag: '무료', title: '사주로 보는 방 찰떡 콤비·상극 조합',
+      copy: () => '잘 맞는 페어 vs 부딪히기 쉬운 조합 확인' },
+    { key: 'group_offline', tag: '무료', title: '오프라인 모임 썰 × 단톡방 교차 분석',
+      copy: () => '실제 모임 분위기를 적어 주면 단톡방 온도와 엮어서 봐 드려요' }
+  ];
+
+  const REUNION_UPSELLS = [
+    { key: 'reu_crack', tag: '', title: '마음이 식었던 결정적 균열 시점 보기',
+      copy: (c) => c.cooledDate ? `${c.cooledDate} 전후로 온도가 뚝 떨어진 진짜 이유 찾기` : '대화가 멈춘 그 순간, 온도가 뚝 떨어진 진짜 이유 찾기' },
+    { key: 'reu_lingering', tag: '', title: '아직 미련 남았는지 시그널 판독',
+      copy: () => '후회·여지·습관적 연락이 섞인 문장 TOP 3 뽑기' },
+    { key: 'reu_coach', tag: '', title: '재회 골든타임 & 연락 타이밍 코치',
+      copy: () => '먼저 보내면 먹히는 연락 3개 & 망하는 연락' },
+    { key: 'reu_saju', tag: '무료', title: '사주로 보는 재회·인연 흐름',
+      copy: () => '같은 이유로 또 어긋날지, 다시 붙을 타이밍인지 확인' },
+    { key: 'reu_offline', tag: '무료', title: '이별·만남 썰 추가해서 정밀 리포트',
+      copy: () => '이별 당시 상황을 적어 주면 카톡 흔적과 엮어서 분석해 줘요' }
+  ];
+
+  const UPSELL_HEAD = {
+    love: { title: '더 깊게 보기', sub: '정밀 리포트는 오픈 준비 중이에요. 궁금한 것만 골라 눌러 보세요.', foot: '사주 궁합과 만난 날 썰은 지금 무료로 맛볼 수 있어요' },
+    reunion: { title: '더 깊게 보기', sub: '재회 정밀 리포트는 오픈 준비 중이에요. 궁금한 것만 골라 눌러 보세요.', foot: '사주 인연 흐름과 이별 썰은 지금 무료로 맛볼 수 있어요' },
+    group: { title: '더 깊게 파고들기', sub: '우리 방에 어울리는 것만 다섯 개 골라봤어요. 정밀 리포트는 오픈 준비 중이에요.', foot: '사주 궁합과 모임 썰은 지금 무료로 맛볼 수 있어요' }
+  };
+
   function upCardHtml(u, copy) {
     return `<button type="button" class="up-card" data-offer="${u.key}">
-      <span class="up-emoji" aria-hidden="true">${u.emoji}</span>
       <span class="up-body">
         <span class="up-title">${escapeHtml(u.title)}</span>
         <span class="up-copy">${escapeHtml(copy)}</span>
       </span>
-      <span class="up-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      ${u.tag ? `<span class="up-meta">${escapeHtml(u.tag)}</span>` : ''}
+      <span class="up-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
     </button>`;
   }
 
@@ -3272,32 +3264,36 @@ window.TOK_CONFIG = {
 
   function renderUpsellPair(a) {
     const ctx = curCtx();
+    const isReu = state.category === 'reunion';
+    const list = isReu ? REUNION_UPSELLS : LOVE_UPSELLS;
+    const head = UPSELL_HEAD[isReu ? 'reunion' : 'love'];
     const el = $('#upsell-pair');
+    el.dataset.mode = isReu ? 'reunion' : 'love';
     el.innerHTML = `
       <div class="upsell-head">
-        <h2 class="upsell-title" id="upsell-pair-title">🔒 더 깊게 파고들기 · 유료 정밀 리포트</h2>
-        <p class="upsell-sub">무료 리포트보다 한 단계 더 — 궁금한 것만 골라 열어보세요.</p>
+        <h2 class="upsell-title" id="upsell-pair-title">${head.title}</h2>
+        <p class="upsell-sub">${head.sub}</p>
       </div>
       <div class="up-list">
-        ${UPSELLS.map((u) => upCardHtml(u, u.copy(ctx))).join('')}
+        ${list.map((u) => upCardHtml(u, u.copy(ctx))).join('')}
       </div>
-      <p class="up-foot">유료 리포트는 오픈 준비 중이에요 · 앞의 두 개(사주 궁합 · 만난 날 썰)는 무료 맛보기가 열려 있어요</p>
+      <p class="up-foot">${head.foot}</p>
     `;
     bindUpsellCards(el);
   }
 
   const OFFER_EVENT = {
-    saju: 'click_upsell_saju', cooled: 'click_upsell_cooled', greenlight: 'click_upsell_greenlight',
-    coach: 'click_upsell_coach', offline: 'click_upsell_offline',
-    group_secret: 'click_upsell_group_secret', group_meme: 'click_upsell_group_meme'
+    saju: 'click_upsell_saju', greenlight: 'click_upsell_greenlight', cooled: 'click_upsell_cooled', coach: 'click_upsell_coach', offline: 'click_upsell_offline',
+    group_secret: 'click_upsell_group_secret', group_ice: 'click_upsell_group_ice', group_conflict: 'click_upsell_group_conflict', group_saju: 'click_upsell_group_saju', group_offline: 'click_upsell_group_offline',
+    reu_crack: 'click_upsell_reu_crack', reu_lingering: 'click_upsell_reu_lingering', reu_coach: 'click_upsell_reu_coach', reu_saju: 'click_upsell_reu_saju', reu_offline: 'click_upsell_reu_offline'
   };
 
   function handleOfferClick(offer) {
     if (!offer) return;
     track('click_paid_report', { offer, category: state.category, score: currentScore() });
     track(OFFER_EVENT[offer] || 'click_upsell', { offer, category: state.category, score: currentScore() });
-    if (offer === 'saju') openSajuModal();
-    else if (offer === 'offline') openOfflineModal();
+    if (offer === 'saju' || offer === 'group_saju' || offer === 'reu_saju') openSajuModal();
+    else if (offer === 'offline' || offer === 'group_offline' || offer === 'reu_offline') openOfflineModal();
     else openEarlyAccess(offer);
   }
 
@@ -3347,7 +3343,7 @@ window.TOK_CONFIG = {
     $('#group-titles').innerHTML = g.titles.map((t) => {
       const detail = (noTime && (t.key === 'ice' || t.key === 'night')) ? '복붙 모드라 시간 통계는 참고용' : t.detail;
       return `<div class="title-card">
-        <div class="tc-top"><span class="tc-emoji" aria-hidden="true">${t.emoji}</span><span>${escapeHtml(t.label)}</span></div>
+        <div class="tc-top">${escapeHtml(t.label)}</div>
         <div class="tc-name">${escapeHtml(t.name)}</div>
         <div class="tc-detail">${escapeHtml(detail)}</div>
       </div>`;
@@ -3375,7 +3371,6 @@ window.TOK_CONFIG = {
     const titleRows = g.titles.map((t) => {
       const detail = (noTime && (t.key === 'ice' || t.key === 'night')) ? '시간 정보 없음' : t.detail;
       return `<div class="r-grow">
-        <span class="r-gemoji" aria-hidden="true">${t.emoji}</span>
         <span class="r-gbody"><span class="r-glabel">${escapeHtml(t.label)}</span><span class="r-gname">${escapeHtml(t.name)}</span></span>
         <span class="r-gdetail">${escapeHtml(detail)}</span>
       </div>`;
@@ -3403,44 +3398,40 @@ window.TOK_CONFIG = {
       <div class="r-subhead">메시지 점유율 순위</div>
       ${rankRows}
       <div class="r-dash"></div>
-      <div class="r-footer">🔒 서버 전송 0 · 100% 로컬 분석 · 창 닫으면 삭제<br>재미로 보는 통계 기반 분석이에요</div>
+      <div class="r-footer">서버 전송 0 · 기기 안에서만 분석 · 창 닫으면 삭제<br>재미로 보는 통계 기반 분석이에요</div>
     `;
   }
 
   function buildGroupSummaryText(g) {
     const noTime = state.groupNoTime;
     const lines = [
-      `👥 단톡방 서열 영수증 — ${g.participantCount}명 · ${g.total}개 메시지`,
+      `단톡방 서열 영수증 — ${g.participantCount}명 · ${g.total}개 메시지`,
       `기간: ${g.period.startDot} ~ ${g.period.endDot} (대화한 날 ${g.period.activeDays}일)`,
       ''
     ];
     g.titles.forEach((t) => {
       const detail = (noTime && (t.key === 'ice' || t.key === 'night')) ? '시간 정보 없음' : t.detail;
-      lines.push(`${t.emoji} ${t.label}: ${t.name} (${detail})`);
+      lines.push(`${t.label}: ${t.name} (${detail})`);
     });
-    lines.push('', '📊 메시지 순위');
+    lines.push('', '메시지 순위');
     g.participants.forEach((p, i) => {
       lines.push(`${i + 1}. ${p.name} — ${p.count}개 (${p.sharePct}%) · 질문 ${p.qPct}% · ㅋㅋ ${p.tPct}%${noTime ? '' : ' · 심야 ' + p.nightPct + '%'}`);
     });
-    lines.push('', '🔒 100% 로컬 분석 · 카톡 판독기');
+    lines.push('', '100% 로컬 분석 · 카톡 판독기');
     return lines.join('\n');
   }
 
-  const GROUP_UPSELLS = [
-    { key: 'group_secret', emoji: '🔒', title: '우리 방 진짜 속마음 · 서열 역전 포인트 보기',
-      copy: (g) => `이 방에서 누가 누구를 제일 신경 쓸까? 1위 ${g.titles[0].name}과 투명인간 ${g.titles[1].name} 사이 숨은 라인 찾기` },
-    { key: 'group_meme', emoji: '🖼️', title: '단톡방 팩폭 밈 카드팩 받기',
-      copy: (g) => `우리 방 멤버별 1짤 팩폭 카드 ${g.participantCount}장, 단톡방에 바로 박아 넣기` }
-  ];
-
   function renderUpsellGroup(g) {
     const el = $('#upsell-group');
+    const head = UPSELL_HEAD.group;
+    el.dataset.mode = 'group';
     el.innerHTML = `
       <div class="upsell-head">
-        <h2 class="upsell-title">🔒 더 깊게 파고들기 · 유료 정밀 리포트</h2>
-        <p class="upsell-sub">우리 방에 어울리는 것만 두 개 골라봤어요.</p>
+        <h2 class="upsell-title">${head.title}</h2>
+        <p class="upsell-sub">${head.sub}</p>
       </div>
       <div class="up-list">${GROUP_UPSELLS.map((u) => upCardHtml(u, u.copy(g))).join('')}</div>
+      <p class="up-foot">${head.foot}</p>
     `;
     bindUpsellCards(el);
   }
@@ -3506,7 +3497,7 @@ window.TOK_CONFIG = {
     const canvas = document.createElement('canvas');
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#F7F6F2';
+    ctx.fillStyle = '#F7F7F5';
     ctx.fillRect(0, 0, W, H);
     ctx.save();
     ctx.shadowColor = 'rgba(40, 34, 10, 0.16)';
@@ -3585,9 +3576,9 @@ window.TOK_CONFIG = {
     const L = PAPER_X + PAD_X, R = PAPER_X + PAPER_W - PAD_X, IW = R - L;
     const consts = {
       L, R, IW,
-      INK: '#1A1A1A', MUTED: '#6B685F', LINE: '#D6D2C6', YELLOW: '#FEE500', RED: '#D8432A', PAPER: '#FFFDF8', SOFT: '#F4F1E6'
+      INK: '#191F28', MUTED: '#656B74', LINE: '#E3E5E7', YELLOW: '#1F7A5C', ACCENT_SOFT: '#EAF4EF', RED: '#B44235', PAPER: '#FFFFFF', SOFT: '#F5F6F6'
     };
-    const { INK, MUTED, YELLOW, PAPER, SOFT } = consts;
+    const { INK, MUTED, YELLOW, ACCENT_SOFT, PAPER, SOFT } = consts;
     const ops = [];
     let y = PAPER_Y + 62;
     const text = (str, x, yy, o) => { ops.push(Object.assign({ kind: 'text', str: String(str), x, y: yy, align: 'left', color: INK, size: 26, weight: 600, mono: false }, o || {})); };
@@ -3607,7 +3598,7 @@ window.TOK_CONFIG = {
     // 제목
     text(isReu ? '재회 판독기 영수증' : '썸·호감 영수증', L, y + 24, { size: 41, weight: 800 });
     y += 70;
-    text(`나 · ${a.me}   ↔   상대 · ${a.other}`, L, y, { size: 24, weight: 500, color: '#4A4841' });
+    text(`나 · ${a.me}   ↔   상대 · ${a.other}`, L, y, { size: 24, weight: 500, color: '#3D434B' });
     y += 36;
     text(`${a.period.startDot} ~ ${a.period.endDot} · ${a.period.days}일 · 대화한 날 ${a.period.activeDays}일`, L, y, { size: 22, weight: 500, color: MUTED });
     y += 14; pushDash();
@@ -3622,12 +3613,12 @@ window.TOK_CONFIG = {
     text('%', L + nw + 6, y + 94, { size: 52, weight: 800 });
     const rx = L + nw + 130, rw = R - rx;
     text(info.band, rx, y + 52, { size: 40, weight: 800 });
-    ops.push({ kind: 'rect', x: rx, y: y + 76, w: rw, h: 22, r: 11, fill: '#EFEBE0', stroke: INK, lw: 2 });
-    ops.push({ kind: 'rect', x: rx + 3, y: y + 79, w: Math.max(4, (rw - 6) * info.value / 100), h: 16, r: 8, fill: YELLOW });
+    ops.push({ kind: 'rect', x: rx, y: y + 76, w: rw, h: 22, r: 11, fill: '#ECEEF0' });
+    ops.push({ kind: 'rect', x: rx, y: y + 76, w: Math.max(8, rw * info.value / 100), h: 22, r: 11, fill: YELLOW });
     y += 126;
     if (isReu && r) {
       ops.push({ kind: 'rect', x: L, y: y - 14, w: IW, h: 44, r: 10, fill: SOFT });
-      text(`연락 끊긴 지 ${r.daysLabel} · 마지막 대화 ${r.lastDateDot}`, L + 16, y + 14, { size: 22, weight: 700, color: '#3B3933' });
+      text(`연락 끊긴 지 ${r.daysLabel} · 마지막 대화 ${r.lastDateDot}`, L + 16, y + 14, { size: 22, weight: 700, color: '#3D434B' });
       y += 52;
     }
     pushDash();
@@ -3654,8 +3645,8 @@ window.TOK_CONFIG = {
     // 한 줄 팩폭
     const tagTxt = '한 줄 팩폭';
     const tagW = measure(tagTxt, { size: 22, weight: 800 }) + 26;
-    ops.push({ kind: 'rect', x: L, y: y - 26, w: tagW, h: 38, r: 8, fill: YELLOW });
-    text(tagTxt, L + 13, y + 2, { size: 22, weight: 800 });
+    ops.push({ kind: 'rect', x: L, y: y - 26, w: tagW, h: 38, r: 8, fill: ACCENT_SOFT });
+    text(tagTxt, L + 13, y + 2, { size: 22, weight: 800, color: YELLOW });
     y += 44;
     wrap(info.oneLiner, { size: 29, weight: 600 }, IW).forEach((ln) => {
       text(ln, L, y + 6, { size: 29, weight: 600 });
@@ -3683,7 +3674,7 @@ window.TOK_CONFIG = {
     y += bcH + 34;
     text(meta.code, W / 2, y, { size: 19, weight: 600, mono: true, color: MUTED, align: 'center' });
     y += 30;
-    text('🔒 서버 전송 0 · 100% 로컬 분석 · 창 닫으면 삭제', W / 2, y, { size: 19, weight: 500, color: MUTED, align: 'center' });
+    text('서버 전송 0 · 기기 안에서만 분석 · 창 닫으면 삭제', W / 2, y, { size: 19, weight: 500, color: MUTED, align: 'center' });
     y += 28;
     text('재미로 보는 통계 기반 분석이에요 · 카톡 판독기', W / 2, y, { size: 18, weight: 500, color: MUTED, align: 'center' });
 
@@ -3700,9 +3691,9 @@ window.TOK_CONFIG = {
     const L = PAPER_X + PAD_X, R = PAPER_X + PAPER_W - PAD_X, IW = R - L;
     const consts = {
       L, R, IW,
-      INK: '#1A1A1A', MUTED: '#6B685F', LINE: '#D6D2C6', YELLOW: '#FEE500', RED: '#D8432A', PAPER: '#FFFDF8', SOFT: '#F4F1E6'
+      INK: '#191F28', MUTED: '#656B74', LINE: '#E3E5E7', YELLOW: '#1F7A5C', ACCENT_SOFT: '#EAF4EF', RED: '#B44235', PAPER: '#FFFFFF', SOFT: '#F5F6F6'
     };
-    const { INK, MUTED, YELLOW, PAPER, SOFT } = consts;
+    const { INK, MUTED, YELLOW, ACCENT_SOFT, PAPER, SOFT } = consts;
     const ops = [];
     let y = PAPER_Y + 62;
     const text = (str, x, yy, o) => { ops.push(Object.assign({ kind: 'text', str: String(str), x, y: yy, align: 'left', color: INK, size: 26, weight: 600, mono: false }, o || {})); };
@@ -3721,9 +3712,8 @@ window.TOK_CONFIG = {
     const noTime = state.groupNoTime;
     g.titles.forEach((t) => {
       const detail = (noTime && (t.key === 'ice' || t.key === 'night')) ? '시간 정보 없음' : t.detail;
-      text(t.emoji, L, y + 30, { size: 34, weight: 600 });
-      text(t.label, L + 56, y + 4, { size: 20, weight: 600, color: MUTED });
-      text(t.name, L + 56, y + 38, { size: 32, weight: 800 });
+      text(t.label, L, y + 4, { size: 20, weight: 600, color: MUTED });
+      text(t.name, L, y + 38, { size: 32, weight: 800 });
       const ds = kit.fitSize(detail, { size: 20, weight: 500 }, IW * 0.46, 14);
       text(detail, R, y + 38, { size: ds, weight: 500, color: MUTED, align: 'right' });
       y += 66;
@@ -3737,14 +3727,14 @@ window.TOK_CONFIG = {
     g.participants.forEach((p, i) => {
       text(`${i + 1}`, L, y + 14, { size: 22, weight: 700, mono: true, color: MUTED });
       text(p.name, L + 38, y + 14, { size: 26, weight: 800 });
-      ops.push({ kind: 'rect', x: L + 190, y: y - 4, w: barW, h: 18, r: 9, fill: '#EFEBE0' });
-      ops.push({ kind: 'rect', x: L + 190, y: y - 4, w: Math.max(6, barW * (p.count / maxCount)), h: 18, r: 9, fill: i === 0 ? YELLOW : INK, stroke: i === 0 ? INK : null, lw: 1.5 });
+      ops.push({ kind: 'rect', x: L + 190, y: y - 4, w: barW, h: 18, r: 9, fill: '#ECEEF0' });
+      ops.push({ kind: 'rect', x: L + 190, y: y - 4, w: Math.max(6, barW * (p.count / maxCount)), h: 18, r: 9, fill: i === 0 ? YELLOW : '#C2C7CD' });
       text(`${p.count}개 · ${p.sharePct}%`, R, y + 14, { size: 23, weight: 700, mono: true, align: 'right' });
       y += 44;
     });
     y += 8; pushDash();
 
-    text('🔒 서버 전송 0 · 100% 로컬 분석 · 창 닫으면 삭제', W / 2, y + 6, { size: 19, weight: 500, color: MUTED, align: 'center' });
+    text('서버 전송 0 · 기기 안에서만 분석 · 창 닫으면 삭제', W / 2, y + 6, { size: 19, weight: 500, color: MUTED, align: 'center' });
     y += 28;
     text('재미로 보는 통계 기반 분석이에요 · 카톡 판독기', W / 2, y + 6, { size: 18, weight: 500, color: MUTED, align: 'center' });
 
@@ -3863,14 +3853,15 @@ window.TOK_CONFIG = {
 
   /* ---------- 서비스 안내 · 개인정보처리방침 모달 ---------- */
   function policyCloseBtn() {
-    return '<button type="button" class="btn btn-yellow btn-lg policy-close-btn" id="policy-ok">확인</button>';
+    return '<button type="button" class="btn btn-primary btn-lg policy-close-btn" id="policy-ok">확인</button>';
   }
   function openPolicyModal(kind) {
     const isPrivacy = kind === 'privacy';
+    const hasAnalytics = !!(window.TOK_CONFIG && window.TOK_CONFIG.ANALYTICS);
     const html = isPrivacy ? `
       <div class="policy-body">
         <h2 class="policy-title" id="modal-title">개인정보처리방침</h2>
-        <p class="policy-updated">시행일 2026.12.21 · 요약본</p>
+        <p class="policy-updated">시행일 2026.12.29 · 요약본</p>
         <div class="policy-box"><b>가장 중요한 한 가지</b><br>대화 파일(.txt/.json)과 그 안의 메시지는 <b>서버로 절대 전송되지 않고</b> 사용자의 기기(브라우저) 안에서만 분석돼요.</div>
         <div class="policy-sec">
           <h3>1. 대화 파일 · 분석 데이터</h3>
@@ -3881,9 +3872,9 @@ window.TOK_CONFIG = {
           </ul>
         </div>
         <div class="policy-sec">
-          <h3>2. 얼리버드 알림 신청(이메일)</h3>
+          <h3>2. 오픈 알림 신청(외부 설문지 링크)</h3>
           <ul>
-            <li>이메일을 남기면 <b>이메일 주소만</b> Google Forms(Google LLC)로 전송되어 오픈 알림·얼리버드 쿠폰 발송 목적으로만 보관돼요.</li>
+            <li>알림 신청 버튼을 누르면 외부 Google Forms 페이지가 <b>새 창</b>으로 열리고, 이메일 주소는 그 설문지에만 입력돼요.</li>
             <li>대화 내용·파일은 함께 전송되지 않아요.</li>
             <li>원치 않으면 언제든 삭제를 요청할 수 있고, 제3자에게 판매·제공하지 않아요.</li>
           </ul>
@@ -3891,23 +3882,27 @@ window.TOK_CONFIG = {
         <div class="policy-sec">
           <h3>3. 기기 브라우저에 저장되는 것</h3>
           <ul>
-            <li>알림 신청 이메일, 무료 맛보기용 생년월일, 직접 적은 '만난 날 썰'은 편의를 위해 <b>이 브라우저의 localStorage</b>에만 저장돼요.</li>
+            <li>무료 맛보기용 생년월일과 직접 적은 '만난 날 썰'은 편의를 위해 <b>이 브라우저의 localStorage</b>에만 저장돼요.</li>
             <li>브라우저의 사이트 데이터를 지우면 즉시 삭제돼요.</li>
           </ul>
         </div>
         <div class="policy-sec">
-          <h3>4. 이용 통계(GA4)</h3>
-          <ul>
+          <h3>4. ${hasAnalytics ? '이용 통계(GA4) · 광고(AdSense)' : '이용 통계 · 외부 요청'}</h3>
+          ${hasAnalytics ? `<ul>
             <li>Google Analytics 4로 페이지 방문·모드 선택·분석 완료·유료 리포트 클릭·알림 신청 같은 이용 이벤트만 수집해요(서비스 구분값 service=tok_check).</li>
-            <li>대화 내용·파일·이메일 주소는 분석 도구로 보내지 않아요(알림 신청 시 이메일 도메인만 전송).</li>
-          </ul>
+            <li>대화 내용·파일·이메일 주소는 분석 도구로 보내지 않아요.</li>
+            <li>이 사이트에는 Google AdSense 광고가 표시될 수 있고, Google이 광고 제공을 위해 쿠키를 사용할 수 있어요. 대화 파일은 광고 시스템에도 전송되지 않아요.</li>
+          </ul>` : `<ul>
+            <li>이 페이지 안에서는 분석 도구(GA4) 등 외부로 보내는 이용 통계를 수집하지 않아요.</li>
+            <li>외부로 나가는 건 오픈 알림 버튼을 눌러 여는 Google Forms 링크뿐이에요.</li>
+          </ul>`}
         </div>
         <div class="policy-tbd"><b>유료 결제 오픈 시 보강됩니다</b><br>사업자 등록정보 · 결제대행사 위탁 정보 · 개인정보 보관 기간 · 이용약관 · 환불 규정 · 개인정보 보호책임자 및 연락처</div>
         ${policyCloseBtn()}
       </div>` : `
       <div class="policy-body">
         <h2 class="policy-title" id="modal-title">서비스 안내</h2>
-        <p class="policy-updated">최종 업데이트 2026.12.21</p>
+        <p class="policy-updated">최종 업데이트 2026.12.29</p>
         <div class="policy-sec">
           <h3>카톡 판독기란</h3>
           <p>카톡 .txt·인스타 DM .json 대화 파일을 올리면 답장 텐션·호감도·온도 추이·단톡방 서열을 통계로 읽어 주는 무료 웹 도구예요. 재미로 보는 통계 기반 분석이며, 상대방의 실제 마음이나 심리를 사실대로 판단하지 않아요.</p>
@@ -3916,7 +3911,7 @@ window.TOK_CONFIG = {
           <h3>요금 안내</h3>
           <ul>
             <li><b>무료</b> — 썸·호감 판독기, 단톡방 판독기, 재회 판독기 기본 결과와 영수증 이미지</li>
-            <li><b>유료 정밀 리포트</b> — 오픈 준비 중이에요. 지금은 클릭하면 오픈 알림을 이메일로 신청할 수 있어요.</li>
+            <li><b>유료 정밀 리포트</b> — 오픈 준비 중이에요. 지금은 누르면 오픈 알림 신청 페이지로 연결돼요.</li>
           </ul>
         </div>
         <div class="policy-sec">
@@ -3926,7 +3921,7 @@ window.TOK_CONFIG = {
         <div class="policy-tbd"><b>유료 결제 오픈 시 이곳에 표기됩니다</b><br>사업자 등록정보 · 이용약관 · 환불 규정 · 유료 상품 가격과 제공 범위</div>
         <div class="policy-sec">
           <h3>문의</h3>
-          <p>서비스 문의·버그 제보·이메일 삭제 요청은 공식 문의 채널로 받을 예정이며, 오픈 전까지는 알림 신청 이메일 회신으로 안내드려요.</p>
+          <p>서비스 문의·버그 제보·이메일 삭제 요청은 공식 문의 채널로 받을 예정이며, 오픈 전까지는 오픈 알림 신청에 남긴 이메일로 회신해 안내드려요.</p>
         </div>
         ${policyCloseBtn()}
       </div>`;
@@ -3938,132 +3933,136 @@ window.TOK_CONFIG = {
   $('#foot-service').addEventListener('click', () => openPolicyModal('service'));
   $('#foot-privacy').addEventListener('click', () => openPolicyModal('privacy'));
 
-  /* ---------- 이메일 알림 블록 (Early Access) ---------- */
-  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  /* ---------- 오픈 알림 — 외부 구글 폼 링크 (내부 네트워크 요청 없음) ---------- */
+  const WAITLIST_FORM_FALLBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdKRpifDrXH7nLTEXijbregbYeja98sVlT6MrGti_62m7vhFg/viewform';
 
-  function submitWaitlistEmail(email) {
+  function emailBlockHtml(offer, withCoupon, ctaText) {
     const cfg = window.TOK_CONFIG || {};
-    if (!cfg.WAITLIST_FORM_ACTION || !cfg.WAITLIST_EMAIL_ENTRY) return Promise.resolve('local');
-    const params = new URLSearchParams();
-    params.set(cfg.WAITLIST_EMAIL_ENTRY, email);
-    const ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
-    const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 9000) : null;
-    return fetch(cfg.WAITLIST_FORM_ACTION, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-      body: params.toString(),
-      signal: ctrl ? ctrl.signal : undefined
-    }).then(() => {
-      if (timer) clearTimeout(timer);
-      return 'remote';
-    }, (err) => {
-      if (timer) clearTimeout(timer);
-      throw err;
-    });
-  }
-
-  function doneHtml(email) {
-    return `<div class="wl-done">
-      <div class="wl-done-emoji" aria-hidden="true">✅</div>
-      <p class="wl-done-title">알림 신청 완료!</p>
-      <p class="wl-done-desc"><b>${escapeHtml(email)}</b>로 오픈 소식을 보내드릴게요.<br>오픈하면 첫 1회 무료 / 1,000원 할인 쿠폰을 보내드려요.</p>
+    const url = cfg.WAITLIST_FORM_URL || WAITLIST_FORM_FALLBACK_URL;
+    const cta = ctaText || '오픈 알림 신청하기';
+    const coupon = withCoupon ? `<div class="m-coupon">오픈하면 <b>얼리버드 첫 1회 무료 · 1,000원 할인 쿠폰</b>을 보내드려요.</div>` : '';
+    return coupon + `<div class="ext-box">
+      <p class="ext-note">알림 신청은 Google 설문지로 받고 있어요. 아래 버튼을 누르면 새 창에서 설문지가 열려요.</p>
+      <a class="btn btn-primary btn-lg" href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(cta)}</a>
+      <p class="wl-small">알림 용도로만 사용 · 대화 파일은 보내지 않아요</p>
     </div>`;
   }
 
-  function emailBlockHtml(offer, withCoupon) {
-    const saved = storeGet('tok_v3_email');
-    if (saved && EMAIL_RE.test(saved)) return doneHtml(saved);
-    const coupon = withCoupon ? `<div class="m-coupon">🎁 이메일 남기면 <b>얼리버드 첫 1회 무료 / 1,000원 할인 쿠폰</b> 발송!</div>` : '';
-    return coupon + `<form class="wl-form" id="wl-form" novalidate>
-      <label class="wl-label" for="wl-email">이메일 주소</label>
-      <input class="wl-input" id="wl-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
-      <p class="wl-error" id="wl-error" role="alert" hidden></p>
-      <button type="submit" class="btn btn-yellow btn-lg wl-submit">얼리버드 오픈 알림 받기</button>
-      <p class="wl-small">알림 용도로만 사용 · 이메일만 안전하게 저장 · 대화 파일은 서버로 보내지 않아요</p>
-    </form>`;
-  }
-
-  function bindEmailForm(container, offer) {
-    const form = $('#wl-form', container);
-    if (!form) return;
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const input = $('#wl-email', container);
-      const err = $('#wl-error', container);
-      const submitBtn = form.querySelector('.wl-submit');
-      const email = input.value.trim();
-      if (!EMAIL_RE.test(email)) {
-        err.textContent = '이메일 주소를 한 번 더 확인해 주세요 (예: you@example.com)';
-        err.hidden = false;
-        input.setAttribute('aria-invalid', 'true');
-        try { input.focus(); } catch (e2) {}
-        return;
-      }
-      if (submitBtn && submitBtn.disabled) return;
-      err.hidden = true;
-      input.removeAttribute('aria-invalid');
-      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '신청 중…'; }
-      track('submit_waitlist', { offer, category: state.category, score: currentScore(), email_domain: email.split('@')[1] || '' });
-      submitWaitlistEmail(email).then(() => {
-        storeSet('tok_v3_email', email);
-        storeSet('tok_v3_email_at', new Date().toISOString());
-        storeSet('tok_v3_email_offer', offer);
-        track('submit_waitlist_done', { offer, category: state.category, transport: 'google_form' });
-        const area = form.parentElement;
-        if (area) area.innerHTML = doneHtml(email);
-      }).catch(() => {
-        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '얼리버드 오픈 알림 받기'; }
-        err.textContent = '알림 신청을 보내지 못했어요. 잠시 후 다시 시도해 주세요.';
-        err.hidden = false;
-      });
-    });
-  }
-
-  /* ---------- 사전 오픈(Early Access) 모달 ---------- */
+  /* ---------- 사전 오픈(Early Access) 모달 — 모드별 문구 ---------- */
   const OFFERS = {
-    cooled: {
-      emoji: '🧊', title: '어느 부분에서 마음이 식었는지 보기',
-      lead: (c) => c.cooledDate
-        ? `${c.cooledDate} 전후로 온도가 뚝 떨어진 그 구간의 대화를 다시 읽고, 진짜 이유를 짚어드릴 준비를 하고 있어요.`
-        : '대화가 식어가던 그 구간의 대화를 다시 읽고, 진짜 이유를 짚어드릴 준비를 하고 있어요.'
-    },
+    /* 썸·호감 */
     greenlight: {
-      emoji: '🟢', title: '그린라이트가 가장 강했던 순간 보기',
-      lead: () => '상대가 제일 흔들렸던 결정적 문장 TOP 3를 뽑는 정밀 분석을 준비하고 있어요.'
+      title: '그린라이트가 가장 강했던 순간 보기',
+      lead: () => '상대가 제일 흔들렸던 결정적 문장 TOP 3를 뽑고, 왜 그 문장이 신호였는지 짚어드릴 준비를 하고 있어요.',
+      points: ['상대가 먼저 흔들린 결정적 문장 TOP 3', '그 문장이 나온 대화 맥락과 직전 반응', '비슷한 순간을 다시 만들려면 건네야 할 한 마디'],
+      cta: '그린라이트 TOP 3 오픈 알림 받기'
+    },
+    cooled: {
+      title: '호감이 애매해진 구간 찾기',
+      lead: (c) => c.cooledDate
+        ? `${c.cooledDate} 전후로 답장 간격·말투가 살짝 꺾인 그 구간을 다시 읽고, 진짜 시점을 짚어드릴 준비를 하고 있어요.`
+        : '대화가 식어가던 그 구간을 다시 읽고, 답장 간격·말투가 꺾인 진짜 시점을 짚어드릴 준비를 하고 있어요.',
+      points: ['답장 텀·문장 길이가 눈에 띄게 달라진 날짜', '그 구간에서 오간 말 중 호감이 빠진 표현', '다시 밀어올릴 수 있는 가벼운 화제 제안'],
+      cta: '애매해진 구간 리포트 오픈 알림 받기'
     },
     coach: {
-      emoji: '🎯', title: '앞으로 어떻게 행동할지 코치받기',
-      lead: () => '지금 보내면 먹히는 답장 3개와 절대 금지 멘트를 이 대화에 맞춰 뽑아드릴 준비를 하고 있어요.'
+      title: '약속·고백 타이밍 코치받기',
+      lead: () => '지금 보내면 먹히는 답장 3개와 절대 금지 멘트를 이 대화에 맞춰 뽑아드릴 준비를 하고 있어요.',
+      points: ['지금 보내면 먹히는 답장 3개', '약속·고백 타이밍을 잡는 신호와 피해야 할 순간', '이 대화에서 절대 금지 멘트'],
+      cta: '타이밍 코치 오픈 알림 받기'
     },
+    /* 단톡방 */
     group_secret: {
-      emoji: '🔒', title: '우리 방 진짜 속마음 · 서열 역전 포인트 보기',
-      lead: () => '누가 누구를 제일 신경 쓰고 있는지, 1위와 투명인간 사이 숨은 라인을 찾는 정밀 분석을 준비하고 있어요.'
+      title: '우리 방 진짜 실세·서열표 보기',
+      lead: () => '호응률·선톡·화제 전환력까지 종합해서 우리 방 진짜 실세와 숨은 서열을 가려드릴 준비를 하고 있어요.',
+      points: ['호응률·선톡·화제 전환력을 합친 진짜 서열표', '말 많은 1위와 투명인간 사이 숨은 라인', '화제를 끊는 사람 vs 맞장구 치는 사람'],
+      cta: '진짜 실세·서열표 오픈 알림 받기'
     },
-    group_meme: {
-      emoji: '🖼️', title: '단톡방 팩폭 밈 카드팩 받기',
-      lead: () => '우리 방 멤버별 1짤 팩폭 카드를 만들어드릴 준비를 하고 있어요.'
+    group_ice: {
+      title: '은근한 소외·읽씹 패턴 찾기',
+      lead: () => '리액션 격차와 답장이 끊기는 구간을 찾아서, 누가 어떤 메시지에만 반응했는지 짚어드릴 준비를 하고 있어요.',
+      points: ['리액션 격차가 큰 멤버·메시지', '답장이 끊기는 구간과 다시 이어진 계기', '은근히 묻혀 버리는 말투 패턴'],
+      cta: '소외·읽씹 패턴 리포트 오픈 알림 받기'
+    },
+    group_conflict: {
+      title: '분위기 싸해진 시점 & 갈등 시그널',
+      lead: () => '말투가 차가워졌던 대화 흐름과 그 원인이 된 대화를 짚어드릴 준비를 하고 있어요.',
+      points: ['말투가 차가워진 시점과 직전 대화', '답장이 사라진 멤버와 다시 말을 건 사람', '싸해지기 전에 넘길 수 있는 한 마디'],
+      cta: '갈등 시그널 리포트 오픈 알림 받기'
+    },
+    /* 재회 */
+    reu_crack: {
+      title: '마음이 식었던 결정적 균열 시점 보기',
+      lead: (c) => c.cooledDate
+        ? `${c.cooledDate} 전후로 온도가 뚝 떨어진 그 구간을 다시 읽고, 진짜 이유를 짚어드릴 준비를 하고 있어요.`
+        : '온도가 뚝 떨어진 그 구간의 대화를 다시 읽고, 진짜 이유를 짚어드릴 준비를 하고 있어요.',
+      points: ['온도가 가장 크게 떨어진 날짜와 직전 대화', '그날 나온 말 중 균열의 시작이 된 문장', '그때와 지금 사이에 달라진 점'],
+      cta: '균열 시점 리포트 오픈 알림 받기'
+    },
+    reu_lingering: {
+      title: '아직 미련 남았는지 시그널 판독',
+      lead: () => '후회·여지·습관적 연락이 섞인 문장을 찾아내서, 미련이 남았는지 짚어드릴 준비를 하고 있어요.',
+      points: ['후회·여지·습관적 연락이 섞인 문장 TOP 3', '마지막에 상대가 남긴 말의 진심 해석', '다시 연락이 올 수 있는 신호'],
+      cta: '미련 시그널 리포트 오픈 알림 받기'
+    },
+    reu_coach: {
+      title: '재회 골든타임 & 연락 타이밍 코치',
+      lead: () => '먼저 보내면 먹히는 연락 3개와 망하는 연락을 이 대화에 맞춰 뽑아드릴 준비를 하고 있어요.',
+      points: ['먼저 보내면 먹히는 연락 3개', '재회 골든타임과 피해야 할 시점', '지금은 절대 보내면 안 되는 연락'],
+      cta: '재회 골든타임 코치 오픈 알림 받기'
     }
   };
 
   function openEarlyAccess(offer) {
     const o = OFFERS[offer] || OFFERS.cooled;
     const ctx = curCtx();
+    const points = (o.points || []).map((p) => `<li>${escapeHtml(p)}</li>`).join('');
     const body = `
       <div class="m-hero">
-        <div class="m-emoji" aria-hidden="true">🎉</div>
-        <h2 class="m-title" id="modal-title">오픈 준비 중이에요!</h2>
-        <div class="m-offer">${o.emoji} ${escapeHtml(o.title)}</div>
+        <h2 class="m-title" id="modal-title">${escapeHtml(o.title)}</h2>
+        <div class="m-offer">유료 정밀 리포트 · 오픈 준비 중</div>
         <p class="m-lead">${escapeHtml(o.lead(ctx))}</p>
-        <div class="m-coupon">🎁 이메일 남기면 <b>얼리버드 첫 1회 무료 / 1,000원 할인 쿠폰</b> 발송!</div>
       </div>
-      <div id="ea-email-area">${emailBlockHtml(offer)}</div>
+      ${points ? `<ul class="m-list">${points}</ul>` : ''}
+      <div id="ea-email-area">${emailBlockHtml(offer, true, o.cta)}</div>
     `;
     openModal(body, offer);
-    bindEmailForm($('#ea-email-area'), offer);
   }
 
-  /* ---------- 🔮 사주 궁합 무료 맛보기 모달 ---------- */
+  /* ---------- 사주 궁합 무료 맛보기 모달 (모드별 문구) ---------- */
+  const SAJU_MODES = {
+    love: {
+      offer: 'saju',
+      title: '사주 궁합과 함께 보기',
+      lead: '생년월일만 넣으면 <b>오행 · 띠 · 별자리 궁합</b>을 바로 보여드려요. 2027 월별 타이밍은 정밀 리포트에서 열려요.',
+      meLabel: '나 생년월일 (양력)', otherLabel: '상대 생년월일 (양력)',
+      previewBtn: '무료 맛보기 보기', missingMsg: '나와 상대의 생년월일을 모두 넣어 주세요.',
+      locked: '2027 월별 연애 타이밍 · 두 사람이 갈라지는 달 · 카톡 온도 교차 리포트는 <b>정밀 리포트</b>에서 열려요.',
+      whoA: '나', whoB: '상대', crossLabel: '교차 판정 맛보기',
+      cta: '정밀 리포트 오픈 알림 받기'
+    },
+    group: {
+      offer: 'group_saju',
+      title: '사주로 보는 방 찰떡 콤비·상극 조합',
+      lead: '멤버 두 명의 생년월일을 넣으면 <b>오행 · 띠 · 별자리</b>로 잘 맞는 페어인지 부딪히기 쉬운 조합인지 바로 보여드려요.',
+      meLabel: '멤버 1 생년월일 (양력)', otherLabel: '멤버 2 생년월일 (양력)',
+      previewBtn: '궁합 맛보기 보기', missingMsg: '두 멤버의 생년월일을 모두 넣어 주세요.',
+      locked: '방 전체 멤버별 궁합 지도 · 부딪히기 쉬운 페어 · 모임에서 찰떡인 짝은 <b>정밀 리포트</b>에서 열려요.',
+      whoA: '멤버 1', whoB: '멤버 2', crossLabel: '',
+      cta: '단톡방 정밀 리포트 오픈 알림 받기'
+    },
+    reunion: {
+      offer: 'reu_saju',
+      title: '사주로 보는 재회·인연 흐름',
+      lead: '두 사람의 생년월일로 <b>오행 · 띠 · 별자리</b> 인연 흐름을 바로 보여드려요. 다시 붙을 타이밍은 정밀 리포트에서 열려요.',
+      meLabel: '나 생년월일 (양력)', otherLabel: '그 사람 생년월일 (양력)',
+      previewBtn: '인연 흐름 맛보기 보기', missingMsg: '나와 그 사람의 생년월일을 모두 넣어 주세요.',
+      locked: '같은 이유로 또 어긋날 달 · 다시 이어질 수 있는 달 · 카톡 흔적 교차 리포트는 <b>정밀 리포트</b>에서 열려요.',
+      whoA: '나', whoB: '그 사람', crossLabel: '교차 판정 맛보기',
+      cta: '재회 정밀 리포트 오픈 알림 받기'
+    }
+  };
+
   function parseDateInput(val) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(val || ''));
     if (!m) return null;
@@ -4071,31 +4070,31 @@ window.TOK_CONFIG = {
   }
 
   function openSajuModal() {
+    const m = SAJU_MODES[state.category] || SAJU_MODES.love;
     const savedMe = storeGet('tok_v3_saju_me') || '';
     const savedOther = storeGet('tok_v3_saju_other') || '';
     const body = `
       <div class="m-hero">
-        <div class="m-emoji" aria-hidden="true">🔮</div>
-        <h2 class="m-title" id="modal-title">사주 궁합과 함께 보기</h2>
-        <p class="m-lead">생년월일만 넣으면 <b>오행 · 띠 · 별자리 궁합 무료 맛보기</b>를 바로 보여드려요. 2027 월별 타이밍은 오픈 알림으로 연결돼요.</p>
+        <h2 class="m-title" id="modal-title">${escapeHtml(m.title)}</h2>
+        <div class="m-offer">무료 맛보기</div>
+        <p class="m-lead">${m.lead}</p>
       </div>
       <div class="saju-form">
         <div class="field-row">
-          <label class="field"><span>나 생년월일 (양력)</span><input type="date" id="saju-me-bday" value="${escapeHtml(savedMe)}" min="1900-01-01" max="2100-12-31"></label>
-          <label class="field"><span>상대 생년월일 (양력)</span><input type="date" id="saju-other-bday" value="${escapeHtml(savedOther)}" min="1900-01-01" max="2100-12-31"></label>
+          <label class="field"><span>${escapeHtml(m.meLabel)}</span><input type="date" id="saju-me-bday" value="${escapeHtml(savedMe)}" min="1900-01-01" max="2100-12-31"></label>
+          <label class="field"><span>${escapeHtml(m.otherLabel)}</span><input type="date" id="saju-other-bday" value="${escapeHtml(savedOther)}" min="1900-01-01" max="2100-12-31"></label>
         </div>
         <p class="wl-error" id="saju-error" role="alert" hidden></p>
-        <button type="button" class="btn btn-yellow btn-lg" id="btn-saju-preview">무료 맛보기 보기</button>
+        <button type="button" class="btn btn-primary btn-lg" id="btn-saju-preview">${escapeHtml(m.previewBtn)}</button>
       </div>
       <div id="saju-preview" hidden></div>
       <div id="saju-alert-area" hidden>
-        <div class="locked-row"><span aria-hidden="true">🔒</span><span>2027 월별 연애 타이밍 · 두 사람이 갈라지는 달 · 카톡 온도 교차 리포트는 정밀 리포트에서 열려요.</span></div>
-        <div id="saju-email-area">${emailBlockHtml('saju', true)}</div>
+        <div class="locked-row"><span>${m.locked}</span></div>
+        <div id="saju-email-area">${emailBlockHtml(m.offer, true, m.cta)}</div>
       </div>
     `;
-    openModal(body, 'saju');
+    openModal(body, m.offer);
     $('#btn-saju-preview').addEventListener('click', runSajuPreview);
-    bindEmailForm($('#saju-email-area'), 'saju');
   }
 
   function runSajuPreview() {
@@ -4105,8 +4104,9 @@ window.TOK_CONFIG = {
     const otherV = $('#saju-other-bday').value;
     const a = parseDateInput(meV);
     const b = parseDateInput(otherV);
+    const sm = SAJU_MODES[state.category] || SAJU_MODES.love;
     if (!a || !b) {
-      err.textContent = '나와 상대의 생년월일을 모두 넣어 주세요.';
+      err.textContent = sm.missingMsg;
       err.hidden = false;
       return;
     }
@@ -4127,19 +4127,20 @@ window.TOK_CONFIG = {
     storeSet('tok_v3_saju_me', meV);
     storeSet('tok_v3_saju_other', otherV);
 
-    const score = currentScore();
+    const score = state.category === 'group' ? null : currentScore();
     let crossHtml = '';
     if (typeof score === 'number') {
       const v = E.crossVerdict(score, c.total);
-      crossHtml = `<div class="sp-cross"><span>${escapeHtml(v.combo)} 교차 판정 맛보기</span><b>${escapeHtml(v.title)}</b></div>`;
+      const combo = state.category === 'reunion' ? v.combo.replace(/^카톡 /, '재회 온도 ') : v.combo;
+      crossHtml = `<div class="sp-cross"><span>${escapeHtml(combo)} ${escapeHtml(sm.crossLabel)}</span><b>${escapeHtml(v.title)}</b></div>`;
     }
     $('#saju-preview').innerHTML = `
       <div class="sp-card">
         <div class="sp-top">
           <div class="sp-num"><b>${c.total}</b><small>%</small></div>
           <div class="sp-side">
-            <div class="sp-band">${c.band.emoji} ${escapeHtml(c.band.label)}</div>
-            <div class="sp-who">나 ${me.zodiac.emoji}${escapeHtml(me.zodiac.animal)}띠 · ${me.sign.emoji}${escapeHtml(me.sign.name)}<br>상대 ${other.zodiac.emoji}${escapeHtml(other.zodiac.animal)}띠 · ${other.sign.emoji}${escapeHtml(other.sign.name)}</div>
+            <div class="sp-band">${escapeHtml(c.band.label)}</div>
+            <div class="sp-who">${escapeHtml(sm.whoA)} ${escapeHtml(me.zodiac.animal)}띠 · ${escapeHtml(me.sign.name)}<br>${escapeHtml(sm.whoB)} ${escapeHtml(other.zodiac.animal)}띠 · ${escapeHtml(other.sign.name)}</div>
           </div>
         </div>
         <div class="sp-break">
@@ -4157,7 +4158,7 @@ window.TOK_CONFIG = {
     try { $('#saju-alert-area').scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'nearest' }); } catch (e) {}
   }
 
-  /* ---------- 📝 만났을 때 썰 × 카톡 교차 분석 모달 ---------- */
+  /* ---------- 만났을 때 썰 × 카톡 교차 분석 모달 ---------- */
   const STORY_KEY = 'tok_v3_offline_story';
   const STORY_MAX = 1500;
   const STORY_MIN = 20;
@@ -4172,6 +4173,87 @@ window.TOK_CONFIG = {
     { key: 'neg', label: '주의', cls: 'neg', re: /폰|스마트폰|피하|불편|일찍|먼저 가|피곤|바쁘|단답|늦어|읽씹|안 읽|차갑|표정|어색|연락 없/g },
     { key: 'var', label: '변수', cls: 'var', re: /술|취해|둘이|단체|친구|전애인|회사|동기|오랜만|첫 만남|밤|새벽/g }
   ];
+
+  const STORY_EXAMPLE_GROUP = '지난 주말에 단톡방 멤버 다섯 명이랑 홍대에서 모임했는데, 민준이가 먼저 방 잡고 분위기를 띄웠어요. 서연이는 처음엔 조용하다가 술 한잔 하니까 말이 많아졌고, 지호는 계속 폰만 봤어요. 헤어지기 전에 다음 모임 날짜를 정했는데, 끝나고 단톡방에 사진 올라오고 반응이 평소보다 뜨거웠어요.';
+  const STORY_EXAMPLE_REUNION = '헤어지기 일주일 전에 마지막으로 만났는데 그날은 평소보다 말이 적었어요. 계산은 내가 했고 헤어질 때 “연락할게”라고 했지만 그 뒤로 답장이 느려졌어요. 일주일 뒤에 내가 먼저 톡을 보냈는데 읽씹됐고, 그게 마지막 대화였어요.';
+  const STORY_HINTS_GROUP = [
+    { key: 'when', label: '언제·어디서 모였는지', note: '언제·어디서·몇 명이 모였는지, 어떤 자리였는지 적어 보세요.' },
+    { key: 'who', label: '누가 분위기를 띄웠는지', note: '분위기를 띄운 사람, 조용했던 사람, 먼저 나간 사람 등 기억에 남는 장면을 적어 보세요.' },
+    { key: 'after', label: '모임 뒤 단톡방 변화', note: '모임 뒤 사진·답장·다음 약속 얘기가 평소와 어떻게 달라졌는지 적어 보세요.' }
+  ];
+  const STORY_HINTS_REUNION = [
+    { key: 'when', label: '언제 헤어졌는지', note: '헤어진 시기와 마지막으로 만난 날, 그때 분위기를 적어 보세요.' },
+    { key: 'what', label: '마지막 대화에서 기억나는 말', note: '누가 먼저 연락을 끊었는지, 마지막에 오간 말을 적어 보세요.' },
+    { key: 'after', label: '헤어진 뒤 변화', note: '헤어진 뒤 서로의 연락·SNS 변화, 주변에서 들은 얘기를 적어 보세요.' }
+  ];
+
+  /* 썰 × 카톡(단톡방) 교차 분석 모달 — 모드별 문구 */
+  const STORY_MODES = {
+    love: {
+      offer: 'offline',
+      title: '만났을 때 썰 추가해서 정밀 리포트',
+      lead: '만난 날 있었던 일을 길게 썰로 풀어 주세요. 카톡에 안 보이는 현실 장면을 카톡 분석 결과와 엮어서 <b>교차 분석</b>해 드려요.',
+      example: STORY_EXAMPLE,
+      placeholder: '예) 저번 주 금요일에 밥 먹고 술 한잔 했는데 먼저 계산해 줬어요. 집 가는 길에 손등 스쳤는데 안 피했고 눈도 자주 마주쳤는데, 다음 날부터 갑자기 카톡 답장이 늦어졌어요...',
+      hints: STORY_HINTS,
+      analyzeBtn: '썰 × 카톡 교차 분석하기',
+      exampleBtn: '예시 썰 채워 보기',
+      storyNoun: '만난 날 얘기',
+      noResultMsg: '카톡 분석 결과가 없어서 교차 분석을 할 수 없어요. 대화를 다시 올려 주세요.',
+      cta: '정밀 리포트 오픈 알림 받기'
+    },
+    group: {
+      offer: 'group_offline',
+      title: '오프라인 모임 썰 × 단톡방 교차 분석',
+      lead: '실제 모임 분위기를 썰로 풀어 주세요. 누가 분위기를 띄웠는지, 누가 조용했는지 적어 주면 단톡방 온도와 엮어서 <b>교차 분석</b>해 드려요.',
+      example: STORY_EXAMPLE_GROUP,
+      placeholder: '예) 지난 주말에 단톡방 멤버들이랑 홍대에서 모임했는데 민준이가 먼저 방 잡고 분위기를 띄웠어요...',
+      hints: STORY_HINTS_GROUP,
+      analyzeBtn: '모임 썰 × 단톡방 교차 분석하기',
+      exampleBtn: '예시 모임 썰 채워 보기',
+      storyNoun: '모임 썰',
+      noResultMsg: '단톡방 분석 결과가 없어서 교차 분석을 할 수 없어요. 대화를 다시 올려 주세요.',
+      cta: '단톡방 정밀 리포트 오픈 알림 받기'
+    },
+    reunion: {
+      offer: 'reu_offline',
+      title: '이별·만남 썰 추가해서 정밀 리포트',
+      lead: '이별 당시 상황이나 마지막으로 만난 날의 썰을 적어 주세요. 카톡에 남은 흔적과 엮어서 <b>교차 분석</b>해 드려요.',
+      example: STORY_EXAMPLE_REUNION,
+      placeholder: '예) 헤어지기 일주일 전에 마지막으로 만났는데 그날은 말이 적었어요. 헤어질 때 “연락할게”라고 했지만 그 뒤로 답장이 느려졌어요...',
+      hints: STORY_HINTS_REUNION,
+      analyzeBtn: '이별 썰 × 카톡 흔적 교차 분석하기',
+      exampleBtn: '예시 이별 썰 채워 보기',
+      storyNoun: '이별 썰',
+      noResultMsg: '카톡 분석 결과가 없어서 교차 분석을 할 수 없어요. 대화를 다시 올려 주세요.',
+      cta: '재회 정밀 리포트 오픈 알림 받기'
+    }
+  };
+
+  /* 단톡방 모임 썰 × 단톡방 수치 교차 판정 */
+  function buildGroupStoryVerdict(text, g) {
+    const sig = detectStorySignals(text);
+    const pos = sig.pos, neg = sig.neg, vari = sig.var;
+    const top = g.participants[0];
+    const quiet = g.participants[g.participants.length - 1];
+    const lines = [];
+    if (pos.length && neg.length) {
+      lines.push('모임 썰에서 긍정 ' + storyKw(pos, 3) + ' / 주의 ' + storyKw(neg, 3) + ' 신호가 같이 잡혔어요.');
+    } else if (pos.length) {
+      lines.push('모임 썰에서 ' + storyKw(pos, 4) + ' 같은 긍정 신호가 잡혔어요.');
+    } else if (neg.length) {
+      lines.push('모임 썰에서 ' + storyKw(neg, 4) + ' 같은 주의 신호가 잡혔어요.');
+    } else {
+      lines.push('모임 썰에서 뚜렷한 긍정·주의 키워드는 못 찾았어요. 누가 분위기를 띄웠고 누가 조용했는지 적어 주면 더 잘 잡혀요.');
+    }
+    lines.push(`단톡방은 ${g.participantCount}명 · ${g.total}개 메시지, 1위 ${top.name}(${top.sharePct}%) · 조용한 쪽 ${quiet.name}(${quiet.sharePct}%) 흐름이에요. 모임에서 분위기를 띄운 사람과 단톡방 실세가 같은지 비교해 보세요.`);
+    if (vari.length) lines.push('특히 ' + storyKw(vari, 3) + ' 같은 상황 변수가 섞여 있어 해석이 갈리는 지점이에요.');
+    let stateKey = 'mid', stateLabel = '무난한 분위기';
+    if (pos.length > neg.length) { stateKey = 'hot'; stateLabel = '모임 신호 긍정'; }
+    else if (neg.length > pos.length) { stateKey = 'cool'; stateLabel = '모임 신호 주의'; }
+    const dir = (pos.length && neg.length) ? 'mixed' : pos.length ? 'pos' : neg.length ? 'neg' : vari.length ? 'var_only' : 'none';
+    return { sig, pos, neg, vari, top, quiet, participantCount: g.participantCount, state: stateKey, stateLabel, dir, lines };
+  }
 
   function numComma(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
@@ -4284,6 +4366,10 @@ window.TOK_CONFIG = {
   }
 
   function storyResultHtml(r, storyLen, msgCount) {
+    const cat = state.category;
+    const isGroup = cat === 'group';
+    const isReu = cat === 'reunion';
+    const sm = STORY_MODES[cat] || STORY_MODES.love;
     const groups = [
       { label: '긍정', cls: 'pos', words: r.pos },
       { label: '주의', cls: 'neg', words: r.neg },
@@ -4292,20 +4378,39 @@ window.TOK_CONFIG = {
     const sigHtml = groups.length
       ? groups.map((g) => '<span class="xs-sig-group xs-' + g.cls + '"><b>' + g.label + '</b>' + g.words.map((w) => '<span class="xs-word">' + escapeHtml(w) + '</span>').join('') + '</span>').join('')
       : '<span class="xs-sig-none">썰에서 감지된 키워드가 없어요</span>';
-    const deltaCell = r.delta === null ? '—' : (r.delta > 0 ? '+' : '') + r.delta + '<small>°</small>';
-    const replyCell = r.replyMin === null ? '—' : escapeHtml(E.fmtDuration(r.replyMin));
-    const gapCell = r.gap ? escapeHtml(r.gap) : '없음';
+
+    let badge, metricsHtml, hookKicker, hookText;
+    if (isGroup) {
+      badge = '모임 썰 × 단톡방 교차 판정';
+      metricsHtml = `
+          <div><b>${r.participantCount}<small>명</small></b><span>단톡방 인원</span></div>
+          <div><b>${msgCount}<small>개</small></b><span>단톡방 메시지</span></div>
+          <div><b class="sm">${escapeHtml(r.top.name)}</b><span>1위 ${r.top.sharePct}%</span></div>
+          <div><b class="sm">${escapeHtml(r.quiet.name)}</b><span>조용한 쪽 ${r.quiet.sharePct}%</span></div>`;
+      hookKicker = '2,900원 모임 썰 × 단톡방 정밀 리포트';
+      hookText = `방금 적어 주신 모임 썰(<b>${storyLen}자</b>)과 단톡방 <b>${msgCount}개</b> 메시지를 엮어서 — 우리 방 진짜 분위기, 숨은 라인, 모임에서 통하는 한 마디까지`;
+    } else {
+      badge = isReu ? '이별 썰 × 카톡 흔적 교차 판정' : '썰 × 카톡 교차 판정';
+      const deltaCell = r.delta === null ? '—' : (r.delta > 0 ? '+' : '') + r.delta + '<small>°</small>';
+      const replyCell = r.replyMin === null ? '—' : escapeHtml(E.fmtDuration(r.replyMin));
+      const gapCell = r.gap ? escapeHtml(r.gap) : '없음';
+      metricsHtml = `
+          <div><b>${r.score}<small>%</small></b><span>${isReu ? '재회 온도' : '카톡 온도'}</span></div>
+          <div><b>${deltaCell}</b><span>초반 대비 온도 변화</span></div>
+          <div><b class="sm">${replyCell}</b><span>상대 평균 답장 텀</span></div>
+          <div><b class="sm">${gapCell}</b><span>최장 무응답</span></div>`;
+      hookKicker = isReu ? '2,900원 이별 썰 × 카톡 정밀 리포트' : '2,900원 썰 × 카톡 정밀 리포트';
+      hookText = isReu
+        ? `방금 적어 주신 이별 썰(<b>${storyLen}자</b>)과 카톡 <b>${msgCount}개</b> 흔적을 문장 단위로 엮어서 — 미련의 진심, 다시 이어질 타이밍, 먼저 보내면 먹히는 한 마디까지`
+        : `방금 적어 주신 썰(<b>${storyLen}자</b>)과 카톡 <b>${msgCount}개</b>를 문장 단위로 엮어서 — 상대의 진짜 속마음, 어긋난 순간, 지금 보내면 먹히는 한 마디까지`;
+    }
     return `
       <section class="xs-card" aria-live="polite">
         <div class="xs-head">
-          <span class="xs-badge">📊 썰 × 카톡 교차 판정 맛보기</span>
+          <span class="xs-badge">${badge}</span>
           <span class="xs-state ${r.state}">${escapeHtml(r.stateLabel)}</span>
         </div>
-        <div class="xs-metrics">
-          <div><b>${r.score}<small>%</small></b><span>카톡 온도</span></div>
-          <div><b>${deltaCell}</b><span>초반 대비 온도 변화</span></div>
-          <div><b class="sm">${replyCell}</b><span>상대 평균 답장 텀</span></div>
-          <div><b class="sm">${gapCell}</b><span>최장 무응답</span></div>
+        <div class="xs-metrics">${metricsHtml}
         </div>
         <div class="xs-sigs">${sigHtml}</div>
         <div class="xs-lines">
@@ -4313,43 +4418,45 @@ window.TOK_CONFIG = {
         </div>
       </section>
       <section class="xs-hook" aria-label="유료 정밀 리포트 오픈 알림">
-        <p class="xs-hook-kicker">🔒 2,900원 썰×카톡 정밀 리포트</p>
-        <p class="xs-hook-text">방금 적어 주신 썰(<b>${storyLen}자</b>)과 카톡 <b>${msgCount}개</b>를 문장 단위로 엮어서 — 상대의 진짜 속마음, 어긋난 순간, 지금 보내면 먹히는 한 마디까지</p>
-        <button type="button" class="btn btn-yellow btn-lg" id="btn-story-upsell">2,900원 썰×카톡 정밀 리포트 오픈 알림 받기</button>
-        <div id="off-email-area" hidden>${emailBlockHtml('offline', true)}</div>
+        <p class="xs-hook-kicker">${hookKicker}</p>
+        <p class="xs-hook-text">${hookText}</p>
+        <button type="button" class="btn btn-primary btn-lg" id="btn-story-upsell">${escapeHtml(sm.cta)}</button>
+        <div id="off-email-area" hidden>${emailBlockHtml(sm.offer, true, sm.cta)}</div>
       </section>`;
   }
 
   function openOfflineModal() {
-    const savedStory = storeGet(STORY_KEY) || '';
+    const sm = STORY_MODES[state.category] || STORY_MODES.love;
+    const storyKey = state.category === 'love' ? STORY_KEY : STORY_KEY + '_' + state.category;
+    const savedStory = storeGet(storyKey) || '';
     state.offlineStoryDone = null;
     const body = `
       <div class="m-hero">
-        <div class="m-emoji" aria-hidden="true">📝</div>
-        <h2 class="m-title" id="modal-title">만났을 때 상황 추가 입력</h2>
-        <p class="m-lead">만난 날 있었던 일을 길게 썰로 풀어 주세요. 카톡에 안 보이는 현실 장면을 카톡 분석 결과와 엮어서 <b>교차 분석</b>해 드려요.</p>
+        <h2 class="m-title" id="modal-title">${escapeHtml(sm.title)}</h2>
+        <div class="m-offer">무료 맛보기</div>
+        <p class="m-lead">${sm.lead}</p>
       </div>
       <div class="story-hints" role="group" aria-label="썰 쓰기 도움말">
-        ${STORY_HINTS.map((h) => `<button type="button" class="hint-chip" data-hint="${h.key}" aria-pressed="false">${escapeHtml(h.label)}</button>`).join('')}
+        ${sm.hints.map((h) => `<button type="button" class="hint-chip" data-hint="${h.key}" aria-pressed="false">${escapeHtml(h.label)}</button>`).join('')}
       </div>
       <p class="story-hint-note" id="story-hint-note" aria-live="polite" hidden></p>
       <div class="story-box">
-        <label class="sr-only" for="story-input">만났을 때 있었던 일</label>
-        <textarea id="story-input" class="story-input" maxlength="${STORY_MAX}" placeholder="예) 저번 주 금요일에 밥 먹고 술 한잔 했는데 먼저 계산해 줬어요. 집 가는 길에 손등 스쳤는데 안 피했고 눈도 자주 마주쳤는데, 다음 날부터 갑자기 카톡 답장이 늦어졌어요..." aria-describedby="story-count"></textarea>
+        <label class="sr-only" for="story-input">${escapeHtml(sm.storyNoun)}</label>
+        <textarea id="story-input" class="story-input" maxlength="${STORY_MAX}" placeholder="${escapeHtml(sm.placeholder)}" aria-describedby="story-count"></textarea>
         <div class="story-meta">
           <span class="story-count" id="story-count">0 / 1,500자</span>
           <span class="story-ok" id="story-ok" hidden>분석 가능한 분량이에요 ✓</span>
         </div>
       </div>
       <div class="story-tools">
-        <button type="button" class="story-link" id="btn-story-example">예시 썰 채워 보기</button>
+        <button type="button" class="story-link" id="btn-story-example">${escapeHtml(sm.exampleBtn)}</button>
         <button type="button" class="story-link story-link-clear" id="btn-story-clear">지우기</button>
       </div>
       <p class="wl-error" id="story-error" role="alert" hidden></p>
-      <button type="button" class="btn btn-yellow btn-lg" id="btn-story-analyze">내 썰 × 카톡 교차 분석 맛보기 →</button>
+      <button type="button" class="btn btn-primary btn-lg" id="btn-story-analyze">${escapeHtml(sm.analyzeBtn)}</button>
       <div id="story-result" hidden></div>
     `;
-    openModal(body, 'offline');
+    openModal(body, sm.offer);
     const container = $('#modal-body');
     const ta = $('#story-input');
     const err = $('#story-error');
@@ -4380,7 +4487,7 @@ window.TOK_CONFIG = {
         const note = $('#story-hint-note');
         if (was) { note.hidden = true; note.textContent = ''; return; }
         chip.setAttribute('aria-pressed', 'true');
-        const h = STORY_HINTS.find((x) => x.key === chip.dataset.hint);
+        const h = sm.hints.find((x) => x.key === chip.dataset.hint);
         note.textContent = h ? h.note : '';
         note.hidden = !h;
       });
@@ -4388,15 +4495,15 @@ window.TOK_CONFIG = {
 
     ta.addEventListener('input', () => {
       const v = syncCounter();
-      storeSet(STORY_KEY, v);
+      storeSet(storyKey, v);
       err.hidden = true;
       if (state.offlineStoryDone !== null && v.trim() !== state.offlineStoryDone) hideResult();
     });
 
     $('#btn-story-example').addEventListener('click', () => {
-      ta.value = STORY_EXAMPLE;
+      ta.value = sm.example;
       const v = syncCounter();
-      storeSet(STORY_KEY, v);
+      storeSet(storyKey, v);
       err.hidden = true;
       hideResult();
       try { ta.focus(); } catch (e) {}
@@ -4404,7 +4511,7 @@ window.TOK_CONFIG = {
 
     $('#btn-story-clear').addEventListener('click', () => {
       ta.value = '';
-      try { localStorage.removeItem(STORY_KEY); } catch (e) {}
+      try { localStorage.removeItem(storyKey); } catch (e) {}
       syncCounter();
       err.hidden = true;
       hideResult();
@@ -4417,42 +4524,55 @@ window.TOK_CONFIG = {
       const len = Array.from(trimmed).length;
       if (len < STORY_MIN) {
         err.textContent = len === 0
-          ? '만난 날 얘기를 20자 이상 적어 주세요. 아직 안 써 봤다면 「예시 썰 채워 보기」로 바로 테스트해 볼 수 있어요.'
+          ? sm.storyNoun + '를 20자 이상 적어 주세요. 아직 안 써 봤다면 「' + sm.exampleBtn + '」로 바로 테스트해 볼 수 있어요.'
           : '조금만 더 적어 주세요! 지금 ' + len + '자 — 20자 이상이면 교차 분석이 가능해요.';
         err.hidden = false;
         try { ta.focus(); } catch (e) {}
         return;
       }
-      const a = state.analysis;
-      if (!a) {
-        err.textContent = '카톡 분석 결과가 없어서 교차 분석을 할 수 없어요. 대화를 다시 올려 주세요.';
+      const isGroup = state.category === 'group';
+      const a = isGroup ? null : state.analysis;
+      const g = isGroup ? state.groupAnalysis : null;
+      if (isGroup ? !g : !a) {
+        err.textContent = sm.noResultMsg;
         err.hidden = false;
         return;
       }
       err.hidden = true;
-      storeSet(STORY_KEY, v);
+      storeSet(storyKey, v);
       storeSet('tok_v3_offline_story_at', new Date().toISOString());
-      const r = buildStoryVerdict(trimmed, a);
-      result.innerHTML = storyResultHtml(r, len, a.total);
-      result.hidden = false;
-      state.offlineStoryDone = trimmed;
-      track('offline_story_analyze', {
-        category: state.category, score: r.score, story_len: len,
-        pos: r.pos.length, neg: r.neg.length, variable: r.vari.length,
-        verdict: r.dir + '_' + r.state
-      });
+      if (isGroup) {
+        const r = buildGroupStoryVerdict(trimmed, g);
+        result.innerHTML = storyResultHtml(r, len, g.total);
+        result.hidden = false;
+        state.offlineStoryDone = trimmed;
+        track('offline_story_analyze', {
+          category: 'group', participants: g.participantCount, story_len: len,
+          pos: r.pos.length, neg: r.neg.length, variable: r.vari.length,
+          verdict: r.dir + '_' + r.state
+        });
+      } else {
+        const r = buildStoryVerdict(trimmed, a);
+        result.innerHTML = storyResultHtml(r, len, a.total);
+        result.hidden = false;
+        state.offlineStoryDone = trimmed;
+        track('offline_story_analyze', {
+          category: state.category, score: r.score, story_len: len,
+          pos: r.pos.length, neg: r.neg.length, variable: r.vari.length,
+          verdict: r.dir + '_' + r.state
+        });
+      }
       const upsellBtn = $('#btn-story-upsell');
       if (upsellBtn) {
         upsellBtn.addEventListener('click', () => {
-          track('click_paid_report', { offer: 'offline', category: state.category, score: currentScore(), stage: 'story_hook' });
-          track('click_upsell_offline', { offer: 'offline', category: state.category, score: currentScore(), stage: 'story_hook' });
+          track('click_paid_report', { offer: sm.offer, category: state.category, score: currentScore(), stage: 'story_hook' });
+          track(OFFER_EVENT[sm.offer] || 'click_upsell_offline', { offer: sm.offer, category: state.category, score: currentScore(), stage: 'story_hook' });
           const area = $('#off-email-area');
           area.hidden = false;
           upsellBtn.hidden = true;
-          bindEmailForm(area, 'offline');
           try { area.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'nearest' }); } catch (e) {}
-          const inp = $('#off-email-area #wl-email');
-          if (inp) setTimeout(() => { try { inp.focus({ preventScroll: true }); } catch (e) {} }, 250);
+          const link = $('#off-email-area a.btn');
+          if (link) setTimeout(() => { try { link.focus({ preventScroll: true }); } catch (e) {} }, 250);
         });
       }
       try { result.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' }); } catch (e) {}
