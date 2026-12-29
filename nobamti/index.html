@@ -620,16 +620,80 @@ main{display:block;min-width:0}
 :root[data-mode="bamti"] .msh-close{background:#fff;border:2.5px solid #000}
 :root[data-mode="bamti"] .bp-fairy{display:none}
 
-/* 밤티요정 — 개밤티(OFF) 점보 배너에 크게 + 말풍선 (원본 apps/neujoh-radar/fairy.png 동일 아바타) */
-.pj-fairy{display:flex;align-items:center;justify-content:center;gap:4px;margin:0 0 2px;min-width:0}
-.pj-fairy-img{width:108px;height:108px;flex:none;border-radius:50%;border:3px solid #000;background:#fff;
-  box-shadow:4px 4px 0 #000;object-fit:cover;transform:rotate(-3deg)}
-.pj-fairy-say{position:relative;display:inline-block;max-width:min(64vw,250px);padding:8px 13px;background:#fff;border:3px solid #000;border-radius:16px;
-  box-shadow:3px 3px 0 #000;transform:rotate(1.5deg);
-  font-family:'Gungsuh','GungsuhChe','궁서','궁서체','Song Myung','Gowun Batang',serif;font-weight:900;
-  font-size:clamp(13.5px,3.6vw,16px);line-height:1.3;letter-spacing:-.01em;color:#000;text-align:center;word-break:keep-all}
-.pj-fairy-say::before{content:"";position:absolute;left:-10px;top:50%;width:13px;height:13px;background:#fff;
-  border-left:3px solid #000;border-bottom:3px solid #000;transform:translateY(-50%) rotate(45deg)}
+/* ✨ 밤티요정 마법 변신 오버레이 — 밤티 필터 ON(→ clean) 누를 때 약 1초 */
+.magic-overlay{position:fixed;inset:0;z-index:145;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  pointer-events:none;opacity:0;transition:opacity .14s ease;overflow:hidden}
+.magic-overlay[hidden]{display:none}
+.magic-overlay.is-on{opacity:1}
+.magic-overlay.is-out{opacity:0;transition:opacity .26s ease}
+.mo-veil{position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 44%, rgba(255,255,255,.94) 0%, rgba(255,250,246,.72) 30%, rgba(255,226,250,.42) 56%, rgba(226,214,255,.22) 100%);
+  -webkit-backdrop-filter:blur(8px) saturate(1.2);backdrop-filter:blur(8px) saturate(1.2)}
+.mo-stage{position:relative;z-index:1;width:240px;height:240px;display:flex;align-items:center;justify-content:center}
+.mo-ring{position:absolute;left:50%;top:50%;width:180px;height:180px;margin:-90px 0 0 -90px;border-radius:50%;
+  border:4px solid rgba(255,255,255,.95);box-shadow:0 0 20px rgba(255,214,102,.95),inset 0 0 16px rgba(255,255,255,.7);opacity:0}
+.mo-ring.r2{border-color:rgba(255,160,246,.92)}
+.mo-ring.r3{border-color:rgba(130,255,214,.92)}
+.magic-overlay.is-on .mo-ring{animation:moRing .86s cubic-bezier(.16,.72,.32,1) both}
+.magic-overlay.is-on .mo-ring.r2{animation-delay:.11s}
+.magic-overlay.is-on .mo-ring.r3{animation-delay:.22s}
+@keyframes moRing{0%{transform:scale(.32);opacity:.95}65%{opacity:.5}100%{transform:scale(2.5);opacity:0}}
+.mo-spark{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;fill:#FFB800;opacity:0;
+  filter:drop-shadow(0 0 6px rgba(255,206,80,.95));pointer-events:none}
+.mo-spark.s2{fill:#FF7AD9}
+.mo-spark.s3{fill:#2FCB9E}
+.mo-emo{width:auto;height:auto;margin:-14px 0 0 -14px;font-size:28px;line-height:1;fill:none;
+  font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;color:#FFB800;
+  filter:drop-shadow(0 0 6px rgba(255,206,80,.95))}
+.magic-overlay.is-on .mo-spark{animation:moSpark .92s cubic-bezier(.15,.78,.3,1) both}
+@keyframes moSpark{
+  0%{opacity:0;transform:translate(0,0) scale(.2) rotate(0deg)}
+  16%{opacity:1}
+  70%{opacity:1}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(var(--s,1)) rotate(160deg)}
+}
+.mo-fairy{position:relative;z-index:2;width:166px;height:166px;border-radius:50%;object-fit:cover;display:block;
+  border:4px solid #fff;background:#fff;
+  box-shadow:0 0 0 4px #FFD84D,0 0 0 10px rgba(255,255,255,.55),0 14px 36px rgba(150,100,220,.38),0 0 46px 10px rgba(255,232,140,.95);
+  opacity:0;transform:scale(.4)}
+.magic-overlay.is-on .mo-fairy{animation:moFairyPop 1.02s cubic-bezier(.2,1,.3,1) both}
+@keyframes moFairyPop{
+  0%{opacity:0;transform:scale(.4) rotate(-14deg)}
+  24%{opacity:1;transform:scale(1.15) rotate(5deg)}
+  42%{transform:scale(.96) rotate(-3deg)}
+  58%{transform:scale(1.05) rotate(2deg)}
+  74%{transform:scale(1) rotate(0deg)}
+  100%{opacity:1;transform:scale(1.06) rotate(0deg)}
+}
+.mo-wand{position:absolute;z-index:3;right:6px;bottom:10px;width:70px;height:70px;opacity:0;transform-origin:22% 86%;
+  filter:drop-shadow(0 0 6px rgba(255,216,77,.95)) drop-shadow(0 0 14px rgba(255,236,140,.85))}
+.magic-overlay.is-on .mo-wand{animation:moWand .95s ease-in-out .04s both}
+@keyframes moWand{
+  0%{opacity:0;transform:rotate(-40deg) scale(.5)}
+  18%{opacity:1;transform:rotate(12deg) scale(1.12)}
+  40%{transform:rotate(-16deg) scale(1)}
+  60%{transform:rotate(14deg) scale(1.06)}
+  78%{transform:rotate(-6deg) scale(1)}
+  100%{opacity:1;transform:rotate(6deg) scale(1)}
+}
+.mo-say{position:relative;z-index:2;margin-top:14px;padding:10px 22px;border-radius:999px;
+  background:#fff;border:3px solid #FFB800;color:#1D2024;
+  box-shadow:0 5px 0 rgba(0,0,0,.16),0 0 28px rgba(255,224,120,.95);
+  font-family:var(--sans);font-weight:900;font-size:clamp(19px,5.6vw,25px);letter-spacing:-.02em;white-space:nowrap;
+  opacity:0;transform:scale(.6) rotate(-4deg)}
+.magic-overlay.is-on .mo-say{animation:moSay 1s cubic-bezier(.2,1.35,.4,1) .1s both}
+@keyframes moSay{
+  0%{opacity:0;transform:scale(.5) rotate(-9deg)}
+  28%{opacity:1;transform:scale(1.09) rotate(2.5deg)}
+  46%{transform:scale(.97) rotate(-1.5deg)}
+  62%{transform:scale(1.04) rotate(1deg)}
+  78%{transform:scale(1) rotate(0deg)}
+  100%{opacity:1;transform:scale(1) rotate(0deg)}
+}
+.magic-overlay.is-out .mo-veil,.magic-overlay.is-out .mo-stage,.magic-overlay.is-out .mo-say{transition:opacity .22s ease;opacity:0}
+@media (prefers-reduced-motion: reduce){
+  .magic-overlay{display:none !important}
+}
 
 /* 분위기 사진 — ON(초깔끔 노밤티) 모드 카드 상단 썸네일 · OFF(개밤티)에서는 숨김 (성수·연남 비프랜차이즈) */
 .card-photo{position:relative;display:block;margin:0 0 2px;border-radius:12px;overflow:hidden;background:var(--card-2);
@@ -645,8 +709,6 @@ main{display:block;min-width:0}
   .pj-bubble{font-size:14.5px;padding:6px 11px}
   .pj-burst{width:112px;height:88px}
   .pj-burst b{font-size:12.5px}
-  .pj-fairy-img{width:92px;height:92px}
-  .pj-fairy-say{padding:7px 11px}
 }
 </style>
 </head>
@@ -726,10 +788,6 @@ main{display:block;min-width:0}
     <span class="pj-bubble">즐겁다!</span>
   </div>
   <p class="pj-sub">이거슨 서울 핫플을 소개하는 지도임니다</p>
-  <div class="pj-fairy">
-    <img class="pj-fairy-img" src="images/bamti-fairy.webp" alt="밤티요정" width="108" height="108" decoding="async">
-    <span class="pj-fairy-say">살려줘…<br>제발 밤티 좀 꺼줘</span>
-  </div>
   <button type="button" class="pj-btn" id="pptBigBtn" aria-label="밤티 필터 켜기 (눈 보호하기)">
     <svg class="pj-btn-burst" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><polygon points="150.0,4.0 164.3,23.8 185.4,6.8 192.0,28.2 218.8,15.0 217.3,36.8 248.1,28.1 238.6,49.1 271.8,45.5 254.8,64.3 288.4,66.0 265.0,81.6 296.9,88.4 268.4,100.0 296.9,111.6 265.0,118.4 288.4,134.0 254.8,135.7 271.8,154.5 238.6,150.9 248.1,171.9 217.3,163.2 218.8,185.0 192.0,171.8 185.4,193.2 164.3,176.2 150.0,196.0 135.7,176.2 114.6,193.2 108.0,171.8 81.2,185.0 82.7,163.2 51.9,171.9 61.4,150.9 28.2,154.5 45.2,135.7 11.6,134.0 35.0,118.4 3.1,111.6 31.6,100.0 3.1,88.4 35.0,81.6 11.6,66.0 45.2,64.3 28.2,45.5 61.4,49.1 51.9,28.1 82.7,36.8 81.2,15.0 108.0,28.2 114.6,6.8 135.7,23.8"/></svg>
     <span class="pj-btn-t">밤티 필터 ON <small>(눈 보호하기)</small></span>
@@ -873,6 +931,31 @@ main{display:block;min-width:0}
 </div>
 
 <div class="mode-fade" id="modeFade" aria-hidden="true" hidden></div>
+
+<div class="magic-overlay" id="magicOverlay" aria-hidden="true" hidden>
+  <div class="mo-veil"></div>
+  <div class="mo-stage">
+    <span class="mo-ring"></span><span class="mo-ring r2"></span><span class="mo-ring r3"></span>
+    <svg class="mo-spark" style="--dx:-118px;--dy:-96px;--s:1.25;animation-delay:.0s" viewBox="0 0 24 24"><path d="M12 1.5l2.4 8.1 8.1 2.4-8.1 2.4L12 22.5l-2.4-8.1L1.5 12l8.1-2.4z"/></svg>
+    <svg class="mo-spark s2" style="--dx:124px;--dy:-82px;--s:1.1;animation-delay:.06s" viewBox="0 0 24 24"><path d="M12 1.5l2.4 8.1 8.1 2.4-8.1 2.4L12 22.5l-2.4-8.1L1.5 12l8.1-2.4z"/></svg>
+    <svg class="mo-spark s3" style="--dx:-134px;--dy:36px;--s:.95;animation-delay:.1s" viewBox="0 0 24 24"><path d="M12 2.5l3 6.5 6.5 3-6.5 3-3 6.5-3-6.5L2.5 12l6.5-3z"/></svg>
+    <svg class="mo-spark" style="--dx:136px;--dy:56px;--s:.9;animation-delay:.04s" viewBox="0 0 24 24"><path d="M12 2.5l3 6.5 6.5 3-6.5 3-3 6.5-3-6.5L2.5 12l6.5-3z"/></svg>
+    <svg class="mo-spark s2" style="--dx:-44px;--dy:-136px;--s:.85;animation-delay:.14s" viewBox="0 0 24 24"><path d="M12 1.5l2.4 8.1 8.1 2.4-8.1 2.4L12 22.5l-2.4-8.1L1.5 12l8.1-2.4z"/></svg>
+    <svg class="mo-spark s3" style="--dx:48px;--dy:118px;--s:1;animation-delay:.08s" viewBox="0 0 24 24"><path d="M12 2.5l3 6.5 6.5 3-6.5 3-3 6.5-3-6.5L2.5 12l6.5-3z"/></svg>
+    <svg class="mo-spark" style="--dx:96px;--dy:-130px;--s:.8;animation-delay:.18s" viewBox="0 0 24 24"><path d="M12 1.5l2.4 8.1 8.1 2.4-8.1 2.4L12 22.5l-2.4-8.1L1.5 12l8.1-2.4z"/></svg>
+    <svg class="mo-spark s2" style="--dx:-92px;--dy:120px;--s:.8;animation-delay:.12s" viewBox="0 0 24 24"><path d="M12 2.5l3 6.5 6.5 3-6.5 3-3 6.5-3-6.5L2.5 12l6.5-3z"/></svg>
+    <span class="mo-spark mo-emo" style="--dx:-152px;--dy:-22px;--s:1;animation-delay:.03s">✨</span>
+    <span class="mo-spark mo-emo" style="--dx:150px;--dy:2px;--s:.9;animation-delay:.09s">✨</span>
+    <span class="mo-spark mo-emo" style="--dx:6px;--dy:-154px;--s:.95;animation-delay:.15s">✨</span>
+    <img class="mo-fairy" src="images/bamti-fairy.webp" alt="" width="240" height="240" decoding="async">
+    <svg class="mo-wand" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 56L40 24" stroke="#8A3FFC" stroke-width="3.2"/>
+      <path d="M46 8l2.6 6.4L55 17l-6.4 2.6L46 26l-2.6-6.4L37 17l6.4-2.6z" fill="#FFB800" stroke="#FFB800" stroke-width="2"/>
+      <path d="M54 36v8M50 40h8" stroke="#FF5CC8" stroke-width="3"/>
+    </svg>
+  </div>
+  <div class="mo-say" id="magicSay">밤티 컷! 뾰로롱~ ✨</div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
@@ -2190,9 +2273,65 @@ main{display:block;min-width:0}
 
   /* ================================================================
      밤티 필터 ON/OFF — OFF = 개밤티(보노보노 PPT) · ON = 깔끔 노밤티
+     OFF→ON 은 밤티요정이 마법을 부리는 ✨ 변신 오버레이(약 1초) 후 스르르 전환
      ================================================================ */
+  var magicTimers = [];
+  function clearMagicTimers(){
+    for (var i = 0; i < magicTimers.length; i++) clearTimeout(magicTimers[i]);
+    magicTimers = [];
+  }
+  function magicLater(fn, ms){ magicTimers.push(setTimeout(fn, ms)); }
+  function reduceMotion(){
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function applyMode(mode){
+    S.mode = mode;
+    lsSet('nobamti_bamti_on', mode === 'clean' ? '1' : '0');
+    renderModeUI();
+    loadRadar();
+    if (S.tab === 'course') renderCourseMap();
+    track('nobamti_bamti_toggle', { state: mode === 'clean' ? 'on' : 'off' });
+  }
+
+  function cleanDoneToast(){
+    var n = (S.radar && S.radar.chain_cut_count) || 0;
+    showToast('휴… 밤티 ' + n + '곳 컷 완료. 이제 좀 살 것 같네요.', 2600);
+  }
+
+  function openMagic(){
+    var ov = $('#magicOverlay');
+    if (!ov) return null;
+    ov.hidden = false;
+    ov.classList.remove('is-on', 'is-out');
+    void ov.offsetWidth;            // 애니메이션 재시작
+    ov.classList.add('is-on');
+    return ov;
+  }
+
+  function closeMagic(ov){
+    if (!ov) return;
+    ov.classList.remove('is-on', 'is-out');
+    ov.hidden = true;
+  }
+
   function setMode(mode){
     if (S.mode === mode) return;
+    var ov = $('#magicOverlay');
+    clearMagicTimers();
+
+    /* OFF → ON : 밤티요정이 요술봉을 흔들며 변신 (약 1.05초) */
+    if (mode === 'clean' && ov && !reduceMotion()){
+      openMagic();
+      magicLater(function(){ applyMode('clean'); }, 430);            // 뒤 배경 스르르 변신
+      magicLater(function(){ ov.classList.add('is-out'); }, 780);      // 오버레이 페이드아웃
+      magicLater(function(){ cleanDoneToast(); }, 840);                // 토스트 자연 연결
+      magicLater(function(){ closeMagic(ov); }, 1060);
+      return;
+    }
+
+    /* 밤티 다시 보기(ON→OFF) · reduced-motion : 짧게 0.35초 페이드 */
+    closeMagic(ov);
     var fade = $('#modeFade');
     if (fade){
       fade.hidden = false;
@@ -2201,12 +2340,7 @@ main{display:block;min-width:0}
       fade.style.opacity = '1';
       void fade.offsetWidth;
     }
-    S.mode = mode;
-    lsSet('nobamti_bamti_on', mode === 'clean' ? '1' : '0');
-    renderModeUI();
-    loadRadar();
-    if (S.tab === 'course') renderCourseMap();
-    track('nobamti_bamti_toggle', { state: mode === 'clean' ? 'on' : 'off' });
+    applyMode(mode);
     if (fade){
       fade.style.transition = 'opacity .35s ease';
       void fade.offsetWidth;
@@ -2214,8 +2348,7 @@ main{display:block;min-width:0}
       setTimeout(function(){ fade.hidden = true; fade.style.transition = 'none'; }, 380);
     }
     if (mode === 'clean'){
-      var n = (S.radar && S.radar.chain_cut_count) || 0;
-      showToast('휴… 밤티 ' + n + '곳 컷 완료. 이제 좀 살 것 같네요.', 2600);
+      cleanDoneToast();
     } else {
       showToast('개밤티 모드 부활… 눈 조심하세요', 2200);
     }
