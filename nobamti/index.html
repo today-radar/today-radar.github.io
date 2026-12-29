@@ -619,12 +619,34 @@ main{display:block;min-width:0}
 :root[data-mode="bamti"] .msh-t strong{font-family:'Batang','바탕','BatangChe','Gowun Batang','Noto Serif KR',serif;font-weight:900;color:#000}
 :root[data-mode="bamti"] .msh-close{background:#fff;border:2.5px solid #000}
 :root[data-mode="bamti"] .bp-fairy{display:none}
+
+/* 밤티요정 — 개밤티(OFF) 점보 배너에 크게 + 말풍선 (원본 apps/neujoh-radar/fairy.png 동일 아바타) */
+.pj-fairy{display:flex;align-items:center;justify-content:center;gap:4px;margin:0 0 2px;min-width:0}
+.pj-fairy-img{width:108px;height:108px;flex:none;border-radius:50%;border:3px solid #000;background:#fff;
+  box-shadow:4px 4px 0 #000;object-fit:cover;transform:rotate(-3deg)}
+.pj-fairy-say{position:relative;display:inline-block;max-width:min(64vw,250px);padding:8px 13px;background:#fff;border:3px solid #000;border-radius:16px;
+  box-shadow:3px 3px 0 #000;transform:rotate(1.5deg);
+  font-family:'Gungsuh','GungsuhChe','궁서','궁서체','Song Myung','Gowun Batang',serif;font-weight:900;
+  font-size:clamp(13.5px,3.6vw,16px);line-height:1.3;letter-spacing:-.01em;color:#000;text-align:center;word-break:keep-all}
+.pj-fairy-say::before{content:"";position:absolute;left:-10px;top:50%;width:13px;height:13px;background:#fff;
+  border-left:3px solid #000;border-bottom:3px solid #000;transform:translateY(-50%) rotate(45deg)}
+
+/* 분위기 사진 — ON(초깔끔 노밤티) 모드 카드 상단 썸네일 · OFF(개밤티)에서는 숨김 (성수·연남 비프랜차이즈) */
+.card-photo{position:relative;display:block;margin:0 0 2px;border-radius:12px;overflow:hidden;background:var(--card-2);
+  border:1px solid var(--hair);aspect-ratio:16/9;max-height:210px;min-width:0}
+.card-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.card-photo .photo-credit{position:absolute;right:6px;bottom:6px;display:inline-flex;align-items:center;gap:2px;padding:2px 6px;border-radius:6px;
+  background:rgba(20,24,28,.62);color:#fff;font-size:10px;font-weight:600;line-height:1.5;letter-spacing:.01em}
+:root[data-mode="bamti"] .card-photo{display:none}
+
 @media (max-width:400px){
   .pj-badges{gap:6px}
   .pj-oval{font-size:15px;padding:6px 12px}
   .pj-bubble{font-size:14.5px;padding:6px 11px}
   .pj-burst{width:112px;height:88px}
   .pj-burst b{font-size:12.5px}
+  .pj-fairy-img{width:92px;height:92px}
+  .pj-fairy-say{padding:7px 11px}
 }
 </style>
 </head>
@@ -704,6 +726,10 @@ main{display:block;min-width:0}
     <span class="pj-bubble">즐겁다!</span>
   </div>
   <p class="pj-sub">이거슨 서울 핫플을 소개하는 지도임니다</p>
+  <div class="pj-fairy">
+    <img class="pj-fairy-img" src="images/bamti-fairy.webp" alt="밤티요정" width="108" height="108" decoding="async">
+    <span class="pj-fairy-say">살려줘…<br>제발 밤티 좀 꺼줘</span>
+  </div>
   <button type="button" class="pj-btn" id="pptBigBtn" aria-label="밤티 필터 켜기 (눈 보호하기)">
     <svg class="pj-btn-burst" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><polygon points="150.0,4.0 164.3,23.8 185.4,6.8 192.0,28.2 218.8,15.0 217.3,36.8 248.1,28.1 238.6,49.1 271.8,45.5 254.8,64.3 288.4,66.0 265.0,81.6 296.9,88.4 268.4,100.0 296.9,111.6 265.0,118.4 288.4,134.0 254.8,135.7 271.8,154.5 238.6,150.9 248.1,171.9 217.3,163.2 218.8,185.0 192.0,171.8 185.4,193.2 164.3,176.2 150.0,196.0 135.7,176.2 114.6,193.2 108.0,171.8 81.2,185.0 82.7,163.2 51.9,171.9 61.4,150.9 28.2,154.5 45.2,135.7 11.6,134.0 35.0,118.4 3.1,111.6 31.6,100.0 3.1,88.4 35.0,81.6 11.6,66.0 45.2,64.3 28.2,45.5 61.4,49.1 51.9,28.1 82.7,36.8 81.2,15.0 108.0,28.2 114.6,6.8 135.7,23.8"/></svg>
     <span class="pj-btn-t">밤티 필터 ON <small>(눈 보호하기)</small></span>
@@ -1002,7 +1028,10 @@ main{display:block;min-width:0}
       maps_url: c.maps_url || '',
       kakao_url: c.kakao_url || '',
       naver_url: c.naver_url || '',
-      insta_profile_url: c.insta_url || c.insta_profile_url || ''
+      insta_profile_url: c.insta_url || c.insta_profile_url || '',
+      photo: c.photo || '',
+      photo_credit: c.photo_credit || '',
+      photo_source_url: c.photo_source_url || ''
     };
   }
 
@@ -1493,6 +1522,16 @@ main{display:block;min-width:0}
     renderRadar();
   }
 
+  /* ON(초깔끔 노밤티) 모드 카드 상단 분위기 사진 — 사진 없는 곳은 빈 문자열 (깨진 이미지 방지) */
+  function photoHtml(p){
+    if (!p || !p.photo) return '';
+    var credit = p.photo_credit || 'Google Maps';
+    var href = p.photo_source_url || p.maps_url || p.naver_url || ('https://map.naver.com/p/search/' + encodeURIComponent(p.name || ''));
+    return '<a class="card-photo" href="' + esc(href) + '" target="_blank" rel="noopener" aria-label="' + esc((p.name || '스팟') + ' 사진 출처 — ' + credit + '에서 보기') + '">' +
+      '<img src="' + esc(p.photo) + '" alt="' + esc((p.name || '스팟') + ' 분위기 사진') + '" width="480" height="270" loading="lazy" decoding="async">' +
+      '<span class="photo-credit">' + esc(credit) + ' ↗</span></a>';
+  }
+
   function spotCardHtml(p, isSelected){
     var dist = (p.distance_m != null) ? (fmtWalk(p.walk_min) + ' · ' + fmtDist(p.distance_m)) : '거리 미상';
     var rate = (p.rating != null)
@@ -1505,6 +1544,7 @@ main{display:block;min-width:0}
       : '<a class="act" href="' + esc(naver) + '" target="_blank" rel="noopener">' + icon('pin') + '<span>네이버</span></a>';
     var frBadge = p.is_franchise ? '<span class="fr-badge">' + esc(p.bamti_tag || '체인 · 밤티') + '</span>' : '';
     return '<article class="card spot' + (isSelected ? ' is-selected' : '') + (p.is_franchise ? ' is-franchise' : '') + '" data-id="' + esc(p.id) + '"' + (isSelected ? ' aria-current="true"' : '') + '>' +
+      photoHtml(p) +
       '<div class="spot-top"><span class="tag">' + esc(p.category_label || '스팟') + '</span>' +
         (isSelected ? '<span class="pick-flag">' + icon('pin') + '지도에서 선택</span>' : '') +
         frBadge +
@@ -1705,6 +1745,7 @@ main{display:block;min-width:0}
     return '<li class="stop" data-id="' + esc(s.id) + '">' +
       '<div class="stop-rail"><span class="stop-num">' + String(s.order).padStart(2, '0') + '</span></div>' +
       '<div class="card stop-card">' +
+        photoHtml(s) +
         '<span class="stop-slot">' + icon('pin') + esc(s.slot_label || s.category_label || '스팟') + '</span>' +
         '<h3 class="spot-name">' + esc(s.name) + '</h3>' +
         '<div class="spot-meta">' + rate + '<span class="stop-walk">' + esc(walkTxt) + '</span></div>' +
@@ -2015,7 +2056,8 @@ main{display:block;min-width:0}
       address: p.address || '', rating: (p.rating == null ? null : p.rating), reviews: (p.reviews == null ? null : p.reviews),
       lat: p.lat, lng: p.lng, distance_m: p.distance_m, walk_min: p.walk_min,
       maps_url: p.maps_url || '', kakao_url: p.kakao_url || '', naver_url: p.naver_url || '',
-      insta_profile_url: p.insta_profile_url || '', is_franchise: !!p.is_franchise, bamti_tag: p.bamti_tag || ''
+      insta_profile_url: p.insta_profile_url || '', is_franchise: !!p.is_franchise, bamti_tag: p.bamti_tag || '',
+      photo: p.photo || '', photo_credit: p.photo_credit || '', photo_source_url: p.photo_source_url || ''
     };
   }
 
@@ -2087,6 +2129,7 @@ main{display:block;min-width:0}
         ? '<a class="act" href="' + esc(f.insta_profile_url) + '" target="_blank" rel="noopener">' + icon('insta') + '<span>인스타</span></a>'
         : '<a class="act" href="' + esc(f.naver_url || ('https://map.naver.com/p/search/' + encodeURIComponent(f.name || ''))) + '" target="_blank" rel="noopener">' + icon('pin') + '<span>네이버</span></a>';
       favsHtml += '<article class="card saved-item' + (f.is_franchise ? ' is-franchise' : '') + '" data-id="' + esc(id) + '">' +
+        photoHtml(f) +
         '<div class="spot-top"><span class="tag">' + esc(f.category_label || '스팟') + '</span>' +
           (f.is_franchise ? '<span class="fr-badge">' + esc(f.bamti_tag || '체인 · 밤티') + '</span>' : '') +
           '<span class="spot-dist mono">' + (f.distance_m != null ? esc(fmtWalk(f.walk_min) + ' · ' + fmtDist(f.distance_m)) : '') + '</span></div>' +
@@ -2228,6 +2271,14 @@ main{display:block;min-width:0}
   $('#bamtiToggle').addEventListener('click', function(){ toggleMode(); });
   var bigBtn = $('#pptBigBtn');
   if (bigBtn) bigBtn.addEventListener('click', function(){ setMode('clean'); });
+  /* 사진 로드 실패 시 깨진 이미지 대신 썸네일 블록을 통째로 숨김 */
+  document.addEventListener('error', function(e){
+    var t = e.target;
+    if (t && t.tagName === 'IMG' && t.closest){
+      var ph = t.closest('.card-photo');
+      if (ph && ph.parentNode) ph.parentNode.removeChild(ph);
+    }
+  }, true);
 
   $$('.tab').forEach(function(t){
     t.addEventListener('click', function(){ setTab(t.dataset.tab); });
