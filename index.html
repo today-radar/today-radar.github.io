@@ -777,14 +777,14 @@
     <section class="hero">
       <div class="hero-top">
         <span class="badge-live"><span class="dot"></span>매일 18:30 업데이트</span>
-        <span class="hero-date" id="hero-date">2027.01.01 기준</span>
+        <span class="hero-date" id="hero-date">2027.01.02 기준</span>
       </div>
       <h1>오늘의 공짜 기프티콘 레이더</h1>
       <p>로그인·본인인증 없이 1분 안에 끝나는 공식 이벤트만 매일 자동 수집</p>
       <div class="stats-row">
         <div class="stat-pill">
           <div class="stat-label">참여 가능</div>
-          <div class="stat-val" id="stat-open">28<span>건</span></div>
+          <div class="stat-val" id="stat-open">33<span>건</span></div>
         </div>
         <div class="stat-pill">
           <div class="stat-label">오늘 완료</div>
@@ -804,7 +804,7 @@
     <label class="today-toggle" id="today-toggle">
       <input type="checkbox" id="today-only" />
       <span>오늘 새로 추가된 것만 보기</span>
-      <span class="today-count" id="today-count">9건</span>
+      <span class="today-count" id="today-count">5건</span>
     </label>
 
     <div class="grid" id="list"></div>
@@ -853,12 +853,97 @@
   <script>
     const EVENTS = [
       {
+        "id": "ev_seoul_council_crossword_jan",
+        "addedAt": "2027-01-02",
+        "title": "월간 <서울의회> 웹진 vol.291 가로세로 낱말퀴즈",
+        "source": "서울특별시의회 · Google Forms",
+        "prize": "🍰 투썸 떠먹는 아박+아메리카노 10명",
+        "dday": "D-22",
+        "urgent": false,
+        "category": "quiz",
+        "tags": [
+          "로그인 X",
+          "낱말 6칸",
+          "구글폼"
+        ],
+        "hint": "정답: 가로 ① 낙희낙희 ② 생태계 ③ 해맞이 / 세로 ① 맞춤형 ② 민생사업 ③ 이희동",
+        "url": "https://webzine.smc.seoul.kr/2027/01/event.html"
+      },
+      {
+        "id": "ev_kdn_ai_talk_ep6",
+        "addedAt": "2027-01-02",
+        "title": "KD&U 12월호 AI 톡톡 Ep.6 퀴즈 이벤트",
+        "source": "한전KDN · 네이버폼",
+        "prize": "☕ 커피 기프티콘 1만원 상당 10명",
+        "dday": "D-13",
+        "urgent": false,
+        "category": "quiz",
+        "tags": [
+          "로그인 X",
+          "객관식 3문항",
+          "후기 한 줄"
+        ],
+        "hint": "정답: ① 켄타우로스형(Centaur) ② AI 학습 활용을 비활성화했다면 승인 없이 내부자료 입력 ③ 참고자료(Source)",
+        "url": "https://form.naver.com/response/1MRbjaNBase"
+      },
+      {
+        "id": "ev_kdn_life_ep12",
+        "addedAt": "2027-01-02",
+        "title": "KD&U 12월호 KDN LIFE 탐구생활 Ep.12 퀴즈 이벤트",
+        "source": "한전KDN · 네이버폼",
+        "prize": "☕ 커피 기프티콘 1만원 상당 10명",
+        "dday": "D-13",
+        "urgent": false,
+        "category": "quiz",
+        "tags": [
+          "로그인 X",
+          "객관식 3문항",
+          "약 2분"
+        ],
+        "hint": "정답: ① 연결에서 전환으로, 다시 미래로 ② 12대 ESG 핵심이슈 ③ DIGITAL ESG로 열어가는 지속가능한 미래",
+        "url": "https://form.naver.com/response/KDYgEkmi1HF"
+      },
+      {
+        "id": "ev_gangnam_life_crossword_377",
+        "addedAt": "2027-01-02",
+        "title": "강남라이프 Vol.377 가로세로 낱말퀴즈",
+        "source": "서울 강남구 · 자체 웹진",
+        "prize": "🎁 선물 20명 추첨 (종류 미표기)",
+        "dday": "D-18",
+        "urgent": false,
+        "category": "quiz",
+        "tags": [
+          "로그인 X",
+          "낱말 4개",
+          "주소 입력"
+        ],
+        "hint": "정답: 가로 ① 봉은사 ② 페탕크 / 세로 ③ 은마아파트 ④ 스크린파크골프장",
+        "url": "https://www.gangnam.go.kr/gangnamlife/2026/html/vol377/sub02_06.html"
+      },
+      {
+        "id": "ev_chuncheon_bomnae_quiz_432",
+        "addedAt": "2027-01-02",
+        "title": "봄내퀴즈 432호",
+        "source": "강원 춘천시 · Google Forms",
+        "prize": "🎫 모바일 춘천사랑상품권 5,000원권 100명",
+        "dday": "D-18",
+        "urgent": false,
+        "category": "quiz",
+        "tags": [
+          "로그인 X",
+          "객관식 1문항",
+          "구글폼"
+        ],
+        "hint": "정답: ④ 서면대교 (제2경춘국도 교통량을 원도심으로 잇는 다리)",
+        "url": "https://docs.google.com/forms/d/e/1FAIpQLScKLVOHmlsOsdK6lXCOWbt7DX8A8Xqy0AZpLHRR8HJukAQ3yA/viewform"
+      },
+      {
         "id": "ev_kinfa_product_naming",
         "addedAt": "2027-01-01",
         "title": "신규 정책서민금융상품(가칭 민생지킴크레딧) 대국민 명칭 공모",
         "source": "서민금융진흥원 · 네이버폼",
         "prize": "🎫 온누리상품권 10만원 5명 · 5천원 100명",
-        "dday": "D-7",
+        "dday": "D-6",
         "urgent": false,
         "category": "quick",
         "tags": [
@@ -875,7 +960,7 @@
         "title": "[2026년 2차] i-Tube 홍보 콘텐츠 만족도 조사",
         "source": "한국산업기술진흥원(KIAT) · Google Forms",
         "prize": "🥪 이삭토스트 1만원권 60명",
-        "dday": "D-5",
+        "dday": "D-4",
         "urgent": false,
         "category": "quick",
         "tags": [
@@ -892,7 +977,7 @@
         "title": "하늘을 위한 초록빛 선택, SAF 퀴즈",
         "source": "한국항공협회·항공일자리센터 · 자체 퀴즈",
         "prize": "🎁 해피콘 모바일 금액권 5천원권 60명",
-        "dday": "D-13",
+        "dday": "D-12",
         "urgent": false,
         "category": "quiz",
         "tags": [
@@ -909,7 +994,7 @@
         "title": "팔공메아리 2027년 1월호 퀴즈",
         "source": "대구광역시 동구 · 자체 퀴즈",
         "prize": "🎁 소정의 선물 추첨",
-        "dday": "D-9",
+        "dday": "D-8",
         "urgent": false,
         "category": "quiz",
         "tags": [
@@ -926,7 +1011,7 @@
         "title": "행복나눔 2027년 1월호 퀴즈퀴즈 '부키의 돋보기'",
         "source": "대구광역시 북구 · 네이버폼",
         "prize": "🎟️ 문화상품권 1만원 상당 10명",
-        "dday": "D-10",
+        "dday": "D-9",
         "urgent": false,
         "category": "quiz",
         "tags": [
@@ -943,7 +1028,7 @@
         "title": "2026 성북소리 가장 기억에 남는 표지 투표",
         "source": "성북구 · 네이버폼",
         "prize": "🎁 모바일 쿠폰 1매 20명",
-        "dday": "D-10",
+        "dday": "D-9",
         "urgent": false,
         "category": "quick",
         "tags": [
@@ -960,7 +1045,7 @@
         "title": "2026년 중구소식지 만족도 설문조사",
         "source": "대전광역시 중구청 · Google Forms",
         "prize": "🎫 중구통 포인트 5천원 50명",
-        "dday": "D-21",
+        "dday": "D-20",
         "urgent": false,
         "category": "quick",
         "tags": [
@@ -977,7 +1062,7 @@
         "title": "「특수교육 실태조사 데이터 활용 시스템」 이용자 만족도 조사",
         "source": "국립특수교육원 · 자체 설문",
         "prize": "🎁 모바일 교환권 1만원 상당 50명",
-        "dday": "D-7",
+        "dday": "D-6",
         "urgent": false,
         "category": "quick",
         "tags": [
@@ -994,7 +1079,7 @@
         "title": "[크레존] 시범 오픈 기념 이벤트 — 의견 남기고 커피 받자",
         "source": "한국과학창의재단 크레존 · Google Forms",
         "prize": "☕ 투썸 아메리카노 매일 5명 · 총 150명",
-        "dday": "D-19",
+        "dday": "D-18",
         "urgent": false,
         "category": "quick",
         "tags": [
@@ -1011,8 +1096,8 @@
         "title": "2026년 인천교통공사 Highlights Report 의견 조사",
         "source": "인천교통공사 · 네이버 폼",
         "prize": "☕ 스타벅스 모바일 교환권 1만원 10명",
-        "dday": "D-2",
-        "urgent": false,
+        "dday": "D-1",
+        "urgent": true,
         "category": "quick",
         "tags": [
           "로그인 X",
@@ -1028,7 +1113,7 @@
         "title": "성북소리 1월호 독자퀴즈",
         "source": "성북구 · 네이버 폼",
         "prize": "🎁 모바일 쿠폰 1매 20명",
-        "dday": "D-9",
+        "dday": "D-8",
         "urgent": false,
         "category": "quiz",
         "tags": [
@@ -1045,7 +1130,7 @@
         "title": "2026년 한국벤처투자(KVIC) 기관 만족도 조사",
         "source": "한국벤처투자 · Google Forms",
         "prize": "💳 네이버페이 포인트 3천원 30명",
-        "dday": "D-9",
+        "dday": "D-8",
         "urgent": false,
         "category": "quick",
         "tags": [
@@ -1062,7 +1147,7 @@
         "title": "동래고을 366호 얼쑤동래퀴즈",
         "source": "부산 동래구 · 자체 폼",
         "prize": "🎁 협찬 상품 추첨 (우편 발송)",
-        "dday": "D-13",
+        "dday": "D-12",
         "urgent": false,
         "category": "quiz",
         "tags": [
@@ -1079,8 +1164,8 @@
         "title": "청소년 도박 예방 웹드라마 시청자 퀴즈 이벤트",
         "source": "강원특별자치도교육청·강원경찰청 · Google Forms",
         "prize": "💳 네이버페이 1만원권 100명",
-        "dday": "D-2",
-        "urgent": false,
+        "dday": "D-1",
+        "urgent": true,
         "category": "quiz",
         "tags": [
           "로그인 X",
@@ -1096,7 +1181,7 @@
         "title": "2026년 12월 강서구보 QUIZ EVENT",
         "source": "부산광역시 강서구 · Google Forms",
         "prize": "🎁 모바일 상품권 2만원권 10명",
-        "dday": "D-9",
+        "dday": "D-8",
         "urgent": false,
         "category": "quiz",
         "tags": [
@@ -1112,7 +1197,7 @@
         "title": "《미디어 이슈&트렌드》 77호 독자 퀴즈 이벤트",
         "source": "한국방송통신전파진흥원(KCA) · 네이버폼",
         "prize": "☕ 메가MGC커피 아메리카노 100명",
-        "dday": "D-30",
+        "dday": "D-29",
         "urgent": false,
         "category": "quiz",
         "tags": [
@@ -1128,7 +1213,7 @@
         "title": "2026년 《미디어 이슈&트렌드》 웹진 만족도 조사",
         "source": "한국방송통신전파진흥원(KCA) · 네이버폼",
         "prize": "🎁 소정의 선물 30명",
-        "dday": "D-30",
+        "dday": "D-29",
         "urgent": false,
         "category": "quick",
         "tags": [
@@ -1144,8 +1229,8 @@
         "title": "금주의 QUIZ 제385회 — 2027년 대구형 대중교통 요금 할인제 이름은?",
         "source": "대구광역시 · 자체 퀴즈",
         "prize": "🎁 모바일 상품권 5천원 10명",
-        "dday": "D-2",
-        "urgent": false,
+        "dday": "D-1",
+        "urgent": true,
         "category": "quiz",
         "tags": [
           "로그인 X",
@@ -1160,7 +1245,7 @@
         "title": "국민 눈높이 기준 예산 운용 적정성 평가",
         "source": "우체국물류지원단 · 네이버폼",
         "prize": "🎁 소정의 경품 추첨 (품목 미공지)",
-        "dday": "D-7",
+        "dday": "D-6",
         "urgent": false,
         "category": "quick",
         "tags": [
@@ -1176,7 +1261,7 @@
         "title": "「특수교육 실태조사 데이터 활용 시스템」 명칭 공모전",
         "source": "국립특수교육원 · 자체 설문",
         "prize": "🎁 상품권 최우수 20만원 · 우수 5만원",
-        "dday": "D-3",
+        "dday": "D-2",
         "urgent": false,
         "category": "other",
         "tags": [
@@ -1192,7 +1277,7 @@
         "title": "웹진 2026 Vol.442 겨울호 「독립 타임라인을 맞혀라!」",
         "source": "독립기념관 · 네이버폼",
         "prize": "☕ 커피 기프티콘 10명",
-        "dday": "D-21",
+        "dday": "D-20",
         "urgent": false,
         "category": "quiz",
         "tags": [
@@ -1208,7 +1293,7 @@
         "title": "「인천의정소식」 166호 독자 설문조사",
         "source": "인천광역시의회 · 자체 설문",
         "prize": "☕ 커피 기프티콘 추첨",
-        "dday": "D-29",
+        "dday": "D-28",
         "urgent": false,
         "category": "quick",
         "tags": [
@@ -1223,7 +1308,7 @@
         "title": "2026 생물지기 겨울호 이모지 퀴즈",
         "source": "국립생물자원관 · 웹진 이벤트",
         "prize": "🎁 컬쳐랜드 2만원권 15명",
-        "dday": "D-56",
+        "dday": "D-55",
         "urgent": false,
         "category": "quiz",
         "tags": [
@@ -1239,8 +1324,8 @@
         "title": "한국지역정보개발원 초성퀴즈 이벤트",
         "source": "한국지역정보개발원 · Google Forms",
         "prize": "🍕 도미노피자 기프티콘 6명",
-        "dday": "D-2",
-        "urgent": false,
+        "dday": "D-1",
+        "urgent": true,
         "category": "quiz",
         "tags": [
           "로그인 X",
@@ -1255,7 +1340,7 @@
         "title": "KIGAM e-소식지·공식 SNS 채널 만족도 조사",
         "source": "한국지질자원연구원 · 네이버폼",
         "prize": "💳 네이버페이 1만원 30명",
-        "dday": "D-6",
+        "dday": "D-5",
         "urgent": false,
         "category": "quick",
         "tags": [
@@ -1270,7 +1355,7 @@
         "title": "인천광역시의회 「의회 속 숨은 공간 찾기」",
         "source": "인천광역시의회 · 누리집 퀴즈",
         "prize": "🎁 소정의 상품 6명",
-        "dday": "D-29",
+        "dday": "D-28",
         "urgent": false,
         "category": "quiz",
         "tags": [
@@ -1286,7 +1371,7 @@
         "title": "「녹녹, 자연을 두드리다」 사보 만족도 평가",
         "source": "한국수목원정원관리원 · Google Forms",
         "prize": "🥤 투썸 아메리카노 20명",
-        "dday": "D-7",
+        "dday": "D-6",
         "urgent": false,
         "category": "quick",
         "tags": [
@@ -1301,7 +1386,7 @@
         "title": "2027년 광명시 시민과의 대화 사전 설문조사",
         "source": "광명시 · 네이버폼",
         "prize": "☕ 커피 쿠폰 50명",
-        "dday": "D-7",
+        "dday": "D-6",
         "urgent": false,
         "category": "quick",
         "tags": [
@@ -1312,7 +1397,7 @@
       }
     ];
 
-    const TODAY_DATE = "2027-01-01";
+    const TODAY_DATE = "2027-01-02";
 
     let currentFilter = "all";
     let todayOnly = false;
